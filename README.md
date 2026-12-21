@@ -1,6 +1,6 @@
 # techne — your business's content engine
 
-A website where a marketer describes their business once, picks one of 46 content types (social, ads, web & SEO, email, sales, video & audio, print & events, brand & strategy) and generates the piece on the page.
+A website where a marketer describes their business once, picks one of 198 content types across 16 channels (every Google Ads format with all its assets, LinkedIn, Meta, TikTok, YouTube, email, sales, PR, print and more) and generates the piece. A full-screen studio shows every asset as its own field with a live character counter against the platform's limit. The marketer edits by hand or asks the assistant to rewrite, shorten, translate or convert the piece into another content type.
 
 Part of Ilia Paraskevopoulos's AI Lab, next to [Topoi](https://iliaparaskevopoulos.github.io/topoi/) and [Hexis](https://iliaparaskevopoulos.github.io/hexis/).
 
@@ -8,7 +8,8 @@ Part of Ilia Paraskevopoulos's AI Lab, next to [Topoi](https://iliaparaskevopoul
 
 | Path | What it is |
 |---|---|
-| `index.html` | The whole website: one file, no build step |
+| `index.html` | The website and studio, no build step |
+| `types.js` | The content library: every type with its fields, counts and character limits. Add or change types here. |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are |
 | `worker/worker.js` | The generation backend (Cloudflare Worker) |
 | `worker/wrangler.toml` | Settings for the backend |
@@ -27,7 +28,7 @@ To show it under your own domain later (e.g. `techne.iliaparaskevopoulos.com`), 
 
 ## 2. Switch on generation (the backend)
 
-GitHub Pages only serves files, and an API key in a public page can be copied by anyone. So generation runs through a small backend that keeps the key secret. Until it is connected, the site works up to the Generate button and offers "Copy the brief" instead.
+GitHub Pages only serves files, and an API key in a public page can be copied by anyone. So generation and the studio assistant run through a small backend that keeps the key secret. Until it is connected, the site works up to the Generate button and offers "Copy the brief" instead.
 
 1. Create an API key in the Anthropic Console (console.anthropic.com) and add billing.
 2. Install Node.js, then in a terminal:
@@ -40,8 +41,29 @@ GitHub Pages only serves files, and an API key in a public page can be copied by
 3. Wrangler prints a URL such as `https://techne-api.<your-name>.workers.dev`.
 4. In `index.html`, set `const TECHNE_API = 'https://techne-api.<your-name>.workers.dev';`, commit and push.
 
-## 3. Before charging money
+## 3. Launch checklist
 
-- Sign-in and a credits balance per user (e.g. Supabase), checked in `worker.js` before each generation.
-- Stripe subscriptions for the plans on the pricing section.
-- A privacy policy and terms; the site already tells visitors that content is written with AI.
+**Accounts and data**
+- [ ] Sign-in (magic link or Google) and a database: users, workspaces/brands, company briefs, saved pieces with versions, credit balance, usage log. Supabase (Postgres + auth + storage) covers all of it; pick its EU region.
+- [ ] Move saved pieces from the browser (localStorage) to the database so they follow the user across devices and team members.
+- [ ] File storage for uploads: logos, brand guidelines, reference documents, generated images.
+
+**Money**
+- [ ] Stripe subscriptions for the plans, a customer portal, and webhooks that top up credits each month.
+- [ ] Deduct credits in `worker.js` before each generation; studio edits free but rate-limited.
+
+**The engine**
+- [ ] Build prompts on the server, not in the page, so they can't be copied and the endpoint can't be abused.
+- [ ] Rate limiting and bot protection (Cloudflare Turnstile) on the free plan.
+- [ ] A test set: 3 sample companies × every content type, scored for limits and quality, rerun whenever prompts change.
+- [ ] Recheck platform limits in `types.js` every quarter.
+- [ ] Image generation for creative briefs (an image model API) and, later, video.
+- [ ] Brand kit per workspace: colours, fonts, logo, tone examples, banned words.
+
+**Legal and trust**
+- [ ] Privacy policy, terms, cookie notice; Swiss nFADP and EU GDPR; data processing agreements with the AI provider, Supabase and Stripe.
+- [ ] Clear AI disclosure (already on the site).
+
+**Growth**
+- [ ] Custom domain, analytics (Plausible or GA4), transactional email (Resend or Postmark), error monitoring (Sentry).
+- [ ] Later: publish straight to LinkedIn, Meta and Google Ads through their APIs.
