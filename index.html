@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>techne — your business's content engine</title>
+<meta name="claude:search" content="techne is a content engine web app for marketers: a business describes itself once, picks from 46 content types across social, ads, web and SEO, email, sales, video, print and brand, adds a topic, and generates the piece on the page. It includes a list of all content types, an animated diagram of inputs becoming posts, reels, articles, ads and emails, and a pricing section with free, starter, growth and agency plans. White and Byzantine purple with gold accents in Montserrat.">
+<meta name="description" content="Your business's content engine for marketing content and material: LinkedIn posts, Google ads, reels, blog posts, sales kits and more, in your voice.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--p:#702963;--pa:light-dark(#702963,#dc9bd0);--gold:#e3b04b;--bg:light-dark(#fff,#141015);--ink:light-dark(#1f1a1e,#f3edf2);--mu:light-dark(#6b6168,#b5a9b2);--line:light-dark(#e8e3e0,#352b32);--tint:light-dark(#f6f1f5,#231a22);--card:light-dark(#fff,#1c161b);--band:light-dark(#702963,#3a1534);--gt:light-dark(#fbf0d9,#3b2f17)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+.w{max-width:1240px;margin:0 auto;padding-inline:clamp(16px,4vw,32px)}
+h1,h2,h3{line-height:1.08;margin:0;letter-spacing:-.02em}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-weight:600;font-size:15px;cursor:pointer;text-decoration:none;color:var(--ink)}
+.btn.p{background:var(--p);border-color:var(--p);color:#fff}.btn.p:hover{background:#5a1f4f}.btn:hover{border-color:var(--pa)}.btn:disabled{opacity:.5;cursor:default}
+.ic{width:24px;height:24px;fill:none;stroke:var(--pa);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.tg{display:inline-block;font-size:11.5px;font-weight:600;border-radius:4px;padding:1px 7px;white-space:nowrap}
+.tg.r{background:var(--tint);color:var(--pa)}.tg.i{background:var(--gt);color:light-dark(#7a5a12,#f0cf86)}.tg.s{border:1px solid var(--line);color:var(--mu)}.tg.t{background:var(--p);color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.band{background:var(--band);color:#fff}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:20px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:22px;text-decoration:none;color:#fff;letter-spacing:-.02em}
+.brand svg{width:34px;height:34px}
+.gk{font:italic 500 16px Montserrat,sans-serif;color:#e9c9e3}
+.tag{font-size:13px;font-weight:600;color:#3a1534;background:var(--gold);border-radius:999px;padding:3px 10px;letter-spacing:0}
+.top nav{display:flex;gap:6px 22px;font-size:14px;flex-wrap:wrap}
+.top nav a{color:#ecd6e8;text-decoration:none;padding-block:10px}.top nav a:hover{color:#fff}
+.top nav .by{color:#fff;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,56px);align-items:start;padding-block:clamp(16px,4vw,48px) clamp(48px,7vw,96px)}
+@media(max-width:940px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(32px,4vw,48px);font-weight:700}
+.lede{font-size:17px;max-width:48ch;color:#f3e3f0;margin:18px 0 20px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;font-weight:600;padding:0;list-style:none;margin:0 0 18px}
+.facts li{display:flex;align-items:center;gap:8px}.facts li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.motor{width:100%;height:auto;display:block;margin:0 0 18px}
+.motor .flow{stroke:rgba(255,255,255,.28);stroke-width:1.4;fill:none}
+.motor .in circle{fill:rgba(255,255,255,.1);stroke:rgba(255,255,255,.4)}
+.motor .in path{fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.motor .in>g,.motor .out{transform-box:fill-box;transform-origin:center;animation:pop 6s ease-in-out infinite}
+@keyframes pop{0%,100%{opacity:.45;transform:scale(.92)}8%{opacity:1;transform:scale(1.06)}14%,70%{opacity:1;transform:scale(1)}}
+.motor .ring{transform-origin:240px 150px;animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.name{font:italic 400 15px/1.65 Montserrat,sans-serif;color:#ead3e6;max-width:46ch;margin:0}
+</style>
+<div class="band">
+  <header class="w top">
+    <a class="brand" href="#" aria-label="techne home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="5" width="8" height="8" rx="2" fill="#fff" opacity=".45"/><rect x="2" y="16" width="8" height="8" rx="2" fill="#fff" opacity=".7"/><rect x="2" y="27" width="8" height="8" rx="2" fill="#fff"/><path d="M10 9c8 0 9 11 16 11M10 20h16M10 31c8 0 9-11 16-11" stroke="#fff" stroke-width="1.6" fill="none" opacity=".8"/><circle cx="30" cy="20" r="8" fill="#e3b04b"/></svg>
+      <span>techne</span><span class="gk" lang="grc">τέχνη</span><span class="tag">content engine</span>
+    </a>
+    <nav><a href="#types">Content types</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a class="by" href="https://iliaparaskevopoulos.com">by Ilia Paraskevopoulos</a></nav>
+  </header>
+
+  <section class="w hero" id="build">
+    <div>
+      <h1>Your business's content engine for marketing content and material.</h1>
+      <p class="lede">Run a robust commercial system by outsourcing your marketing content to techne. Rely on us for volume and, above all, for quality. Looking for an intelligent organic LinkedIn presence, a thoughtful blog post or a sales kit? Add your input, and techne guides you to the output you need.</p>
+      <ul class="facts"><li>46 content types</li><li>8 channels</li><li>Free to start</li></ul>
+      <svg class="motor" id="motor" viewBox="0 0 520 300" role="img" aria-label="Your company, buyers, voice and proof flow into techne, which turns them into LinkedIn posts, reels, blog articles, search ads and emails">
+        <g id="paths">
+          <path class="flow" id="i1" d="M68 60C140 60 150 150 200 150"/><path class="flow" id="i2" d="M68 120C140 120 150 150 200 150"/><path class="flow" id="i3" d="M68 180C140 180 150 150 200 150"/><path class="flow" id="i4" d="M68 240C140 240 150 150 200 150"/>
+          <path class="flow" id="o1" d="M280 150C310 150 315 60 340 60"/><path class="flow" id="o2" d="M280 150H352"/><path class="flow" id="o3" d="M280 150C310 150 315 240 340 240"/><path class="flow" id="o4" d="M280 150C320 150 330 104 404 104H428"/><path class="flow" id="o5" d="M280 150C320 150 330 196 404 196H428"/>
+        </g>
+        <g fill="#e3b04b">
+          <circle r="3"><animateMotion dur="2.4s" repeatCount="indefinite" begin="0s"><mpath href="#i1"/></animateMotion></circle>
+          <circle r="3"><animateMotion dur="2.4s" repeatCount="indefinite" begin=".6s"><mpath href="#i2"/></animateMotion></circle>
+          <circle r="3"><animateMotion dur="2.4s" repeatCount="indefinite" begin="1.2s"><mpath href="#i3"/></animateMotion></circle>
+          <circle r="3"><animateMotion dur="2.4s" repeatCount="indefinite" begin="1.8s"><mpath href="#i4"/></animateMotion></circle>
+          <circle r="3"><animateMotion dur="1.8s" repeatCount="indefinite" begin=".3s"><mpath href="#o1"/></animateMotion></circle>
+          <circle r="3"><animateMotion dur="1.8s" repeatCount="indefinite" begin=".9s"><mpath href="#o2"/></animateMotion></circle>
+          <circle r="3"><animateMotion dur="1.8s" repeatCount="indefinite" begin="1.5s"><mpath href="#o3"/></animateMotion></circle>
+          <circle r="3"><animateMotion dur="2.2s" repeatCount="indefinite" begin=".6s"><mpath href="#o4"/></animateMotion></circle>
+          <circle r="3"><animateMotion dur="2.2s" repeatCount="indefinite" begin="1.2s"><mpath href="#o5"/></animateMotion></circle>
+        </g>
+        <g class="in">
+          <g style="animation-delay:0s"><circle cx="46" cy="60" r="22"/><path transform="translate(34 48)" d="M4 21V5h10v16 M14 9h6v12 M7 9h2 M7 13h2 M7 17h2 M17 13h.01 M17 17h.01 M2 21h20"/></g>
+          <g style="animation-delay:.4s"><circle cx="46" cy="120" r="22"/><path transform="translate(34 108)" d="M9 11a3 3 0 1 0 0-6a3 3 0 1 0 0 6z M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6 M16 5a3 3 0 0 1 0 6 M18 14c2 1 3 3 3 6"/></g>
+          <g style="animation-delay:.8s"><circle cx="46" cy="180" r="22"/><path transform="translate(34 168)" d="M4 10v4 M8 7v10 M12 4v16 M16 7v10 M20 10v4"/></g>
+          <g style="animation-delay:1.2s"><circle cx="46" cy="240" r="22"/><path transform="translate(34 228)" d="M12 14a5 5 0 1 0 0-10a5 5 0 1 0 0 10z M9 13l-2 8 5-3 5 3-2-8 M10 9l1.5 1.5L14 8"/></g>
+        </g>
+        <circle class="ring" cx="240" cy="150" r="52" fill="none" stroke="#e3b04b" stroke-width="1.5" stroke-dasharray="4 7" opacity=".7"/>
+        <circle cx="240" cy="150" r="40" fill="#e3b04b"/>
+        <g transform="translate(222 132) scale(.9)"><rect x="2" y="5" width="8" height="8" rx="2" fill="#3a1534" opacity=".45"/><rect x="2" y="16" width="8" height="8" rx="2" fill="#3a1534" opacity=".7"/><rect x="2" y="27" width="8" height="8" rx="2" fill="#3a1534"/><path d="M10 9c8 0 9 11 16 11M10 20h16M10 31c8 0 9-11 16-11" stroke="#3a1534" stroke-width="1.6" fill="none"/><circle cx="30" cy="20" r="8" fill="#fff"/></g>
+        <g class="out" style="animation-delay:1.6s"><rect x="340" y="28" width="64" height="64" rx="8" fill="#fff"/><circle cx="352" cy="40" r="5" fill="#702963"/><rect x="361" y="36" width="32" height="3" rx="1.5" fill="#cbb9c6"/><rect x="361" y="42" width="20" height="3" rx="1.5" fill="#e3d7e0"/><rect x="348" y="52" width="48" height="24" rx="3" fill="#e9c9e3"/><path d="M356 70l8-9 6 6 4-4 8 7" stroke="#702963" stroke-width="1.5" fill="none"/><rect x="348" y="81" width="30" height="3" rx="1.5" fill="#e3d7e0"/></g>
+        <g class="out" style="animation-delay:2s"><rect x="352" y="113" width="40" height="74" rx="8" fill="#fff"/><rect x="356" y="121" width="32" height="56" rx="3" fill="#702963"/><path d="M367 141l10 8-10 8z" fill="#fff"/><rect x="359" y="168" width="18" height="2.5" rx="1" fill="#e3b04b"/></g>
+        <g class="out" style="animation-delay:2.4s"><rect x="340" y="208" width="64" height="64" rx="8" fill="#fff"/><rect x="348" y="217" width="40" height="5" rx="2" fill="#702963"/><rect x="348" y="228" width="48" height="3" rx="1.5" fill="#cbb9c6"/><rect x="348" y="235" width="44" height="3" rx="1.5" fill="#cbb9c6"/><rect x="348" y="242" width="48" height="3" rx="1.5" fill="#e3d7e0"/><rect x="348" y="252" width="22" height="3" rx="1.5" fill="#702963" opacity=".6"/><rect x="348" y="259" width="46" height="3" rx="1.5" fill="#e3d7e0"/></g>
+        <g class="out" style="animation-delay:2.8s"><rect x="428" y="72" width="66" height="64" rx="8" fill="#fff"/><rect x="436" y="81" width="15" height="9" rx="2" fill="#e3b04b"/><path d="M439.5 88l2-5 2 5 M440.3 86.3h2.6 M446 83v5h1.5a2.5 2.5 0 0 0 0-5z" stroke="#3a1534" stroke-width=".9" fill="none"/><rect x="455" y="83" width="30" height="4" rx="2" fill="#702963"/><rect x="436" y="96" width="50" height="3" rx="1.5" fill="#cbb9c6"/><rect x="436" y="103" width="42" height="3" rx="1.5" fill="#e3d7e0"/><rect x="436" y="115" width="34" height="4" rx="2" fill="#702963" opacity=".35"/><rect x="436" y="123" width="48" height="3" rx="1.5" fill="#efe7ec"/></g>
+        <g class="out" style="animation-delay:3.2s"><rect x="428" y="164" width="66" height="64" rx="8" fill="#fff"/><rect x="439" y="180" width="44" height="30" rx="3" fill="none" stroke="#702963" stroke-width="1.8"/><path d="M439 182l22 15 22-15" fill="none" stroke="#702963" stroke-width="1.8"/><circle cx="483" cy="180" r="6" fill="#e3b04b"/></g>
+      </svg>
+      <p class="name"><span lang="grc">Τέχνη</span>, techne, is Aristotle's word for craft: the know-how of making something well, by reasoning and not by luck.</p>
+    </div>
+
+    <style>
+    .bd{background:var(--card);color:var(--ink);border-radius:14px;padding:clamp(18px,3vw,28px);box-shadow:0 30px 70px -30px rgba(20,0,20,.55);min-height:600px}
+    .steps{display:flex;gap:6px;list-style:none;padding:0;margin:0 0 22px;flex-wrap:wrap}
+    .steps button{display:flex;align-items:center;gap:8px;border:0;background:var(--tint);border-radius:999px;padding:8px 14px 8px 8px;min-height:40px;font-size:14px;font-weight:600;cursor:pointer;color:var(--mu)}
+    .steps button:disabled{cursor:default;opacity:.6}
+    .steps b{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--bg);font-size:12px}
+    .steps .on{background:var(--p);color:#fff}.steps .on b{background:var(--gold);color:#3a1534}
+    .ph{font-size:clamp(20px,2.4vw,26px);margin-bottom:6px}
+    .sub{color:var(--mu);margin:0 0 18px;font-size:15px}
+    .f{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+    .f label,.f .lab{display:grid;gap:6px;font-size:13px;font-weight:600;align-content:start}
+    .f .full{grid-column:1/-1}
+    .f input,.f select,.f textarea,.srch{width:100%;font-size:16px;font-weight:400;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);min-height:44px}
+    .f textarea{resize:vertical}
+    .f input:focus,.f select:focus,.f textarea:focus,.srch:focus{border-color:var(--pa);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--pa) 25%,transparent)}
+    .hint{font-weight:400;color:var(--mu)}
+    @media(max-width:560px){.f{grid-template-columns:minmax(0,1fr)}}
+    .chips{display:flex;flex-wrap:wrap;gap:8px}
+    .chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 13px;min-height:38px;cursor:pointer;font-size:14px;font-weight:500}
+    .chip[aria-pressed=true]{background:var(--p);border-color:var(--p);color:#fff}
+    .row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:22px}
+    .row .btn.g{border-color:transparent;background:none;color:var(--mu)}
+    .samp{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--tint);border-radius:8px;padding:8px 12px;font-size:13px;margin:0 0 16px}
+    .samp button{border:0;background:none;color:var(--pa);font-weight:700;cursor:pointer;padding:6px 0;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+    .err{color:#c0362c;font-size:14px;font-weight:600;margin:0}
+    .tl{max-height:380px;overflow:auto;margin-top:12px;border-top:1px solid var(--line);overscroll-behavior:contain}
+    .to{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:11px 6px;cursor:pointer}
+    .to:hover{background:var(--tint)}
+    .to[aria-pressed=true]{background:var(--tint);box-shadow:inset 3px 0 0 var(--p)}
+    .to strong{font-size:15px}.to small{grid-column:2;font-size:13px;color:var(--mu)}
+    .to .tg{grid-row:1/3;grid-column:3}
+    .cr{font-size:12px;color:var(--mu);font-weight:600}
+    .sel{display:flex;gap:12px;align-items:center;background:var(--tint);border-radius:10px;padding:12px 14px;margin-bottom:16px}
+    .sel div{flex:1}.sel strong{display:block}.sel span{font-size:13px;color:var(--mu)}
+    .sel button{border:0;background:none;color:var(--pa);font-weight:700;cursor:pointer;font-size:13px;min-height:40px;text-decoration:underline;text-underline-offset:3px}
+    .out{margin-top:18px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+    .obar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--tint);font-size:13px;color:var(--mu)}
+    .obar .acts{display:flex;gap:6px;flex-wrap:wrap}
+    .obar .btn{min-height:38px;padding:6px 12px;font-size:13px}
+    .doc{padding:16px 18px;max-height:520px;overflow:auto;font-size:15px}
+    .doc h4,.doc h5{margin:16px 0 6px;font-size:16px;color:var(--pa)}.doc h4:first-child{margin-top:0}
+    .doc p{margin:0 0 10px}.doc ul,.doc ol{margin:0 0 10px;padding-left:22px}
+    .doc table{border-collapse:collapse;width:100%;font-size:13.5px;margin:0 0 12px}
+    .doc td,.doc th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+    .doc th{background:var(--tint)}
+    .doc code{background:var(--tint);padding:1px 4px;border-radius:3px}
+    .doc .tw{overflow-x:auto}
+    .wait{color:var(--mu)}
+    .src{padding:10px 18px 14px;font-size:13px;border-top:1px solid var(--line)}.src a{color:var(--pa);display:block;overflow-wrap:anywhere}
+    .disc{font-size:12.5px;color:var(--mu);margin:10px 0 0}
+    .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
+    .toast.on{opacity:1}
+    </style>
+    <div class="bd" id="bd" aria-live="polite">
+      <ol class="steps" id="steps"><li><button class="on"><b>1</b>Company</button></li><li><button disabled><b>2</b>Content</button></li><li><button disabled><b>3</b>Create</button></li></ol>
+      <div id="pane"><h2 class="ph">Tell techne about your company</h2><p class="sub">Loading…</p></div>
+    </div>
+  </section>
+</div>
+
+<style>
+.sec{padding-block:clamp(48px,7vw,96px)}
+.sec h2{font-size:clamp(30px,3.6vw,44px);color:var(--pa);max-width:24ch}
+.sec .intro{color:var(--mu);font-size:17px;max-width:62ch;margin:14px 0 24px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14px;color:var(--mu);margin:0 0 28px;padding:0;list-style:none}
+.legend li{display:flex;gap:8px;align-items:center}
+.grp{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.gc button .tg{flex:none}
+.gc{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--card)}
+.gc h3{display:flex;align-items:center;gap:10px;font-size:18px;margin-bottom:10px}
+.gc h3 span{margin-left:auto;font-size:13px;color:var(--mu);font-weight:600}
+.gc button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;border:0;border-top:1px solid var(--line);background:none;padding:9px 2px;min-height:42px;font-size:14.5px;font-weight:500;text-align:left;cursor:pointer}
+.gc button:hover{color:var(--pa)}
+</style>
+<section class="w sec" id="types">
+  <h2>Everything techne makes: 46 content types.</h2>
+  <p class="intro">From a Google search ad to a reel script, a blog post or a full sales kit. Pick any one and techne writes it from your company brief, in your voice.</p>
+  <ul class="legend">
+    <li><span class="tg r">Ready to use</span> Copy you can publish after review</li>
+    <li><span class="tg i">Copy + image brief</span> The words, plus art direction for your designer or image tool</li>
+    <li><span class="tg s">Script</span> Scenes, shots, voiceover and on-screen text</li>
+    <li><span class="tg t">Strategy</span> The thinking your content is built on</li>
+  </ul>
+  <div class="grp" id="grp"></div>
+</section>
+
+<style>
+.how{background:var(--tint)}
+.hs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+@media(max-width:780px){.hs{grid-template-columns:minmax(0,1fr)}}
+.hs div{display:grid;gap:8px;align-content:start}
+.hs .dot{width:44px;height:44px;border-radius:50%;background:var(--p);display:grid;place-items:center}
+.hs .dot svg{stroke:#fff;width:22px;height:22px}
+.hs h3{font-size:21px}
+.hs p{margin:0;color:var(--mu)}
+.trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(36px,5vw,56px)}
+@media(max-width:900px){.trust{grid-template-columns:minmax(0,1fr)}}
+.trust div{background:var(--card);border-radius:12px;padding:20px}
+.trust b{display:block;font-size:17px;margin-bottom:4px}
+.trust p{margin:0;color:var(--mu);font-size:15px}
+</style>
+<section class="how sec" id="how">
+  <div class="w">
+    <h2>Input in, finished material out.</h2>
+    <p class="intro">Everything happens on this page. No prompts to write, no tools to juggle.</p>
+    <div class="hs">
+      <div><span class="dot"><svg class="ic" viewBox="0 0 24 24"><path d="M4 21V5h10v16 M14 9h6v12 M7 9h2 M7 13h2 M7 17h2 M2 21h20"/></svg></span><h3>Describe your business</h3><p>What you sell, who buys it, how you sound, and the proof you can stand behind. Once.</p></div>
+      <div><span class="dot"><svg class="ic" viewBox="0 0 24 24"><path d="M4 4h7v7H4z M13 4h7v7h-7z M4 13h7v7H4z M13 13h7v7h-7z"/></svg></span><h3>Pick what you need</h3><p>Any of 46 content types, from a LinkedIn post to a press release. Add a topic or paste your notes.</p></div>
+      <div><span class="dot"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12l4 4L19 6"/></svg></span><h3>Generate, refine, publish</h3><p>Your draft appears here in seconds. Make it shorter, run it again, copy it or download it.</p></div>
+    </div>
+    <div class="trust">
+      <div><b>Your brief stays yours.</b><p>Your company details are saved on your device and sent only when you generate a piece.</p></div>
+      <div><b>No invented facts.</b><p>techne writes from the proof points you give it. Where a number or quote is missing, it marks the gap instead of making one up.</p></div>
+      <div><b>Made with AI, checked by you.</b><p>techne writes with AI. Every draft is a draft: read it, change it and approve it before it goes out.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:1000px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.plans{grid-template-columns:minmax(0,1fr)}}
+.pl{border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:10px;background:var(--card)}
+.pl.hot{border:2px solid var(--p);position:relative}
+.pl.hot::before{content:"Most popular";position:absolute;top:-12px;left:20px;background:var(--gold);color:#3a1534;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px}
+.pl h3{font-size:19px}
+.pl .pr,.dwy .pr{font-size:40px;font-weight:700;line-height:1;color:var(--pa);margin:0}.pr small{font-size:15px;color:var(--mu);font-weight:500}
+.pl>p{margin:0;color:var(--mu);font-size:14px}
+.pl ul{margin:0;padding:0;list-style:none;display:grid;gap:7px;font-size:14px}
+.pl li{display:flex;gap:8px}.pl li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--gold);margin-top:7px}
+.pl .btn{margin-top:auto}
+.dwy{margin-top:16px;background:var(--band);color:#fff;border-radius:12px;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:center}
+@media(max-width:760px){.dwy{grid-template-columns:minmax(0,1fr)}}
+.dwy h3{font-size:clamp(22px,2.4vw,28px)}.dwy p{margin:8px 0 0;color:#f0dcec;max-width:62ch}
+.dwy .pr{color:var(--gold)}.dwy .pr small{color:#ead3e6}
+.fine{font-size:13px;color:var(--mu);margin:16px 0 0}
+</style>
+<section class="w sec" id="pricing">
+  <h2>Pricing that grows with your output.</h2>
+  <p class="intro">Every plan has all 46 content types. Plans differ in how much you make and for how many brands. A short piece uses 1 credit; long-form pieces like blog posts, case studies and strategy documents use 3.</p>
+  <div class="plans" id="plans"></div>
+  <div class="dwy">
+    <div><h3>Done with you</h3><p>For volume and quality without the work. A senior B2B marketer sets up your brief, reviews and edits every piece techne writes, and hands you a ready-to-publish monthly content plan.</p></div>
+    <div><p class="pr">$490<small> / month</small></p><a class="btn p" style="margin-top:12px;background:var(--gold);border-color:var(--gold);color:#3a1534" href="https://iliaparaskevopoulos.com">Book a call</a></div>
+  </div>
+  <p class="fine">Prices in USD, excluding VAT. Annual billing: two months free. Unused credits do not roll over.</p>
+</section>
+
+<style>
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:32px;font-size:14px;color:var(--mu);border-top:1px solid var(--line)}
+.foot nav{display:flex;gap:18px;flex-wrap:wrap}
+.foot a{color:var(--mu);text-decoration:none}.foot a:hover{color:var(--pa)}
+</style>
+<footer class="w foot">
+  <span>techne is part of Ilia Paraskevopoulos's AI Lab. Content is generated with AI.</span>
+  <nav><a href="https://iliaparaskevopoulos.github.io/topoi/">Topoi</a><a href="https://iliaparaskevopoulos.github.io/hexis/">Hexis</a><a href="https://iliaparaskevopoulos.com">iliaparaskevopoulos.com</a></nav>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+/* Backend for the live site: a server endpoint that holds the API key, checks credits and streams text back.
+   Leave empty to use the in-preview generator (when available). See README.md and worker/. */
+const TECHNE_API = '';
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const IND = ['B2B SaaS','Life sciences & pharma','Nutraceuticals & supplements','Industrial & manufacturing','Healthcare & medtech','Professional services','Consumer brand & e-commerce','Hospitality & real estate','Other'];
+const VOICES = ['Expert','Plain-spoken','Warm','Bold','Witty','Technical'];
+const LANGS = ['English','German','French','Italian','Spanish','Greek','Dutch'];
+const LENS = ['Short','Standard','Long'];
+const SAMPLE = {name:'Lumio',site:'lumio.example',cat:'Inventory forecasting software',sells:'Forecasts what each store will sell next month, so retailers stop over-ordering.',ind:'B2B SaaS',aud:'Operations leads at mid-size retailers',voice:['Expert','Plain-spoken'],proof:'Cuts overstock by about a fifth in the first quarter\nLive in two weeks, no data team needed',rivals:'Spreadsheets, ERP add-ons',lang:'English'};
+const BLANK = {name:'',site:'',cat:'',sells:'',ind:'B2B SaaS',aud:'',voice:['Plain-spoken'],proof:'',rivals:'',lang:'English'};
+
+const GROUPS = [
+ ['social','Social media','M4 5h12v8H8l-4 3z M10 15v1h6l4 3v-9h-2'],
+ ['ads','Ads','M4 10v4h3l7 4V6l-7 4H4z M18 9a4 4 0 0 1 0 6'],
+ ['web','Web & SEO','M3 5h18v14H3z M3 9h18 M6 7h.01 M8.5 7h.01'],
+ ['email','Email','M3 6h18v12H3z M3 6l9 7 9-7'],
+ ['sales','Sales','M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18z M12 7a5 5 0 1 0 0 10a5 5 0 1 0 0-10z M12 11.5v1'],
+ ['video','Video & audio','M3 6h13v12H3z M16 10l5-3v10l-5-3'],
+ ['print','Print & events','M6 3h12v6H6z M4 9h16v8H4z M7 14h10v7H7z'],
+ ['brand','Brand & strategy','M4 20h16 M12 3l8 5H4z M7 8v12 M12 8v12 M17 8v12']
+];
+const KIND = {r:['Ready to use','r'],i:['Copy + image brief','i'],s:['Script','s'],t:['Strategy','t']};
+/* [group, name, kind, what you get, instructions, credits, web research] */
+const TYPES = [
+ ['social','LinkedIn post','r','Hook, body and a first comment','A LinkedIn post of 120 to 220 words: a hook under 12 words, short lines, one idea, a plain call to action. Then a suggested first comment, then two alternative hooks.',1],
+ ['social','LinkedIn carousel','i','8–10 slides of copy with design notes','A LinkedIn carousel of 8 to 10 slides. For each slide: headline (max 10 words), body (max 25 words) and a one-line visual direction. Slide 1 states the payoff; the last slide is a soft call to action.',1],
+ ['social','LinkedIn article','r','Long-form thought leadership','A LinkedIn article of 700 to 1,000 words with a strong title, a short intro, 3 or 4 subheaded sections and a closing question.',3],
+ ['social','Instagram post','i','Caption, hashtags and image brief','An Instagram post: caption under 150 words whose first line hooks, 8 to 12 relevant hashtags, and an image brief (subject, composition, mood, colours, text overlay).',1],
+ ['social','Instagram or TikTok reel','s','Script, shot list and on-screen text','A 30 to 45 second vertical reel: a hook in the first 2 seconds, then a shot-by-shot table with timing, visual, on-screen text and voiceover. Add a caption and 5 hashtags.',1],
+ ['social','YouTube Short','s','A 60-second script with shots','A YouTube Short script under 60 seconds: hook, three beats, call to action, with shot notes and a title under 60 characters.',1],
+ ['social','X or Threads thread','r','A thread of 6–9 posts','A thread of 6 to 9 posts, each under 270 characters. Post 1 hooks; the last points to a next step.',1],
+ ['social','Facebook post','r','Post with a call to action and image idea','A Facebook post of 60 to 120 words with a clear call to action, plus a one-line image brief.',1],
+ ['social','Social media calendar','t','A month of posts across channels','A 4-week social media calendar as a table: week, day, channel, format, topic, hook, goal. Mix education, proof, opinion and behind the scenes.',3],
+ ['ads','Google Search ads','r','15 headlines, 4 descriptions, keywords','A Google responsive search ad: 15 headlines (max 30 characters each, show the count), 4 descriptions (max 90 characters each, show the count), 4 sitelinks, and 15 keywords grouped by match type.',1],
+ ['ads','Google Display ads','i','Copy and image briefs per banner size','Google Display ad copy: 5 short headlines (max 30 characters), 1 long headline (max 90), 5 descriptions (max 90), plus an image brief for square, landscape and portrait sizes.',1],
+ ['ads','Meta ads','i','Primary text, headlines and creative','Meta (Facebook and Instagram) ads: 3 primary texts (short, medium and story-led), 5 headlines (max 40 characters) and a creative brief for one image and one 15-second video.',1],
+ ['ads','LinkedIn sponsored post','i','B2B ad copy and creative','LinkedIn sponsored content: 3 variants, each with intro text (max 150 characters), headline (max 70 characters) and an image brief, aimed at the buyer in the brief.',1],
+ ['ads','Ad image concepts','i','Art direction for 5 ad visuals','5 ad visual concepts. For each: the idea, composition, subject, colours, text overlay (max 6 words), and a ready-to-paste prompt for an image generator.',1],
+ ['ads','Ad landing page','r','A page that matches the ad','Landing page copy for a paid campaign: headline, subhead, 3 benefit blocks with proof, a 4-question FAQ that handles objections, form intro and call to action.',1],
+ ['web','Blog post','r','An SEO article with meta tags','A blog post of 1,200 to 1,600 words: SEO title, meta description (max 155 characters), an intro that answers the question in 100 words, H2 and H3 sections with examples, a conclusion and 3 FAQs.',3],
+ ['web','SEO topic cluster','t','A pillar page plus 8 articles','An SEO topic cluster: one pillar topic and 8 supporting articles, each with working title, target keyword, search intent and internal links. Say which to write first and why.',3,1],
+ ['web','Website homepage','r','Hero, sections and calls to action','Homepage copy: hero headline and subhead, 3 value sections, a proof band, how it works in 3 steps, FAQ and a final call to action.',3],
+ ['web','Product page','r','Benefits, specs and FAQ','A product page: headline, one-paragraph summary, 4 benefits with proof, key specs as a list, use cases, 5 FAQs and a call to action.',1],
+ ['web','FAQ page','r','10 questions buyers actually ask','10 FAQs with plain answers under 70 words each, grouped by topic.',1],
+ ['web','Meta titles and descriptions','r','SEO tags for your key pages','For each page named in the notes, or for 5 likely key pages if none are named: meta title (max 60 characters) and meta description (max 155 characters), with character counts.',1],
+ ['email','Newsletter','r','A newsletter your buyers open','A newsletter: 3 subject lines, a preheader, an intro, 3 to 5 short sections with one link each, and a sign-off.',1],
+ ['email','Market news digest','r',"This week's market news, explained",'A digest of 5 recent news stories in this market: what happened in one line, why it matters to our buyers, and the source link. End with one take in our voice.',3,1],
+ ['email','Cold outreach sequence','r','4 emails that start conversations','A 4-step cold email sequence (day 1, 3, 7, 14). Each under 120 words with one ask, personalisation placeholders in [brackets], and a subject line.',1],
+ ['email','Nurture sequence','r','5 emails from lead to sales call','A 5-email nurture sequence for new leads: goal, subject, preheader and body for each, building from problem to proof to a call.',3],
+ ['email','Product announcement email','r','Launch news for customers','A product announcement email: 3 subject lines, what is new, why it matters, how to start, one call to action.',1],
+ ['sales','Sales one-pager','i','One printable page per buyer','A sales one-pager: a headline on the outcome, 3 benefits each with proof, how it works, a proof strip and a call to action. Add layout notes.',1],
+ ['sales','Sales battlecard','t','How to win against a competitor','A sales battlecard against the first competitor in the brief, or one named in the notes: their pitch, where we win, where we lose, landmines to set, questions to ask, proof to use.',3,1],
+ ['sales','Objection handling guide','r','Answers to the top 10 objections','The 10 most likely objections from our buyers, each answered in under 60 words: acknowledge, reframe, prove, ask.',1],
+ ['sales','Sales deck outline','t','12 slides with a talk track','A 12-slide sales deck outline: for each slide, the title, the one message, a visual idea and a 2-line talk track.',3],
+ ['sales','Case study','r','A customer story from your notes','A case study: a title with the result, challenge, solution, a results box, a pull quote and a 2-sentence version for sales. Use only facts from the notes and leave [blanks] where facts are missing.',3],
+ ['sales','Proposal email','r','A follow-up that moves the deal','A proposal email after a sales call: recap of their problem, proposed solution, scope, and a next step with a date. Under 200 words.',1],
+ ['video','Explainer video script','s','90 seconds that explain what you do','A 90-second explainer video script as a table of scenes with visuals, voiceover and on-screen text: hook, problem, solution, proof, call to action.',3],
+ ['video','Product demo script','s',"A demo that follows the buyer's story",'A product demo script of about 5 minutes: an opening question, 3 use-case moments with what to show and what to say, and a close.',3],
+ ['video','Webinar outline','t','45 minutes, slides and promotion','A 45-minute webinar plan: title options, agenda with timings, key slides, poll questions and 3 promotion posts.',3],
+ ['video','Podcast episode outline','s','Questions, segments and show notes','A podcast episode plan: title, guest angle, 10 questions in 3 segments, and show notes.',1],
+ ['print','Brochure','i','Tri-fold copy, panel by panel','Tri-fold brochure copy, panel by panel (cover, 3 inside panels, 2 back panels), with image direction for each panel.',3],
+ ['print','Flyer','i','One page, one message','A flyer: headline, 3 short benefits, offer or event details, call to action, and a layout and image brief.',1],
+ ['print','Trade show kit','i','Booth wall, banner and booth pitch','Trade show copy: booth back wall (max 8 words), a roll-up banner, a 30-second booth pitch and a handout outline.',1],
+ ['print','Press release','r','News in the format journalists expect','A press release: headline, dateline, lead paragraph with who, what, when, where and why, 2 quotes marked [needs approval], boilerplate and a media contact placeholder.',1],
+ ['brand','Positioning','t','Alternatives, value, best-fit buyers','Positioning: competitive alternatives, unique attributes, the value they create, best-fit customers, market category, and a positioning statement.',3],
+ ['brand','Messaging house','t','One core message, three pillars','A messaging house: roof message, 3 pillars with proof under each, foundation (values and tone), and a 30-second pitch.',3],
+ ['brand','Buyer personas','t','Who buys, who blocks, who signs','3 buyer personas: role, goals, fears, what they need to see, where they look for information, and the message for each.',3],
+ ['brand','Value proposition','t','Jobs, pains and gains','A value proposition canvas as lists: customer jobs, pains and gains, and how our product relieves the pains and creates the gains. End with a one-line value proposition.',3],
+ ['brand','Brand voice guide','t','How your brand sounds','A brand voice guide: 4 voice traits with do and don\'t examples, words to use and avoid, and a before-and-after rewrite.',3],
+ ['brand','Competitor snapshot','t','How your rivals position themselves','A snapshot of the competitors in the brief: their positioning, key claims, pricing if public, strengths, gaps, and where we can win. Cite sources.',3,1]
+].map((t, i) => ({id:'t' + i, g:t[0], n:t[1], k:t[2], d:t[3], f:t[4], c:t[5], w:!!t[6]}));
+
+const PLANS = [
+ ['Free','$0','forever','Try it on your own business.',['10 credits a month','1 company brief','All 46 content types','Copy and download'],'Start free'],
+ ['Starter','$19','/ month','For a founder or solo marketer.',['100 credits a month','1 brand','Content history','Market research with sources'],'Choose Starter'],
+ ['Growth','$49','/ month','For a marketing team that ships weekly.',['400 credits a month','3 brands','3 team seats','Content calendar and history'],'Choose Growth',1],
+ ['Agency','$149','/ month','For agencies and freelancers with clients.',['1,500 credits a month','15 client brands','10 team seats','Priority generation'],'Choose Agency']
+];
+
+const gIcon = g => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${GROUPS.find(x => x[0] === g)[2]}"/></svg>`;
+const tag = k => `<span class="tg ${KIND[k][1]}">${KIND[k][0]}</span>`;
+
+let S;
+const typ = () => TYPES.find(t => t.id === S.type) || TYPES[0];
+const voice = c => (c.voice.length ? c.voice.join(', ').toLowerCase() : 'plain-spoken');
+const valid = () => S.co.name.trim() && S.co.sells.trim() && S.co.aud.trim();
+
+function prompt(){
+  const c = S.co, t = typ(), p = String(c.proof || '').split('\n').map(x => x.trim()).filter(Boolean);
+  return `You are techne, a senior marketing content writer. Write the deliverable below for this company.
+
+## Company brief
+- Company: ${c.name}${c.site ? ' (' + c.site + ')' : ''}
+- Category: ${c.cat || 'not given'}
+- What we sell: ${c.sells}
+- Industry: ${c.ind}
+- Who we sell to: ${c.aud}
+- Voice: ${voice(c)}
+- Competitors and alternatives: ${c.rivals || 'not given'}
+- Proof points (use only these):
+${p.length ? p.map(x => '  - ' + x).join('\n') : '  - none given'}
+
+## Deliverable: ${t.n}
+${t.f}
+
+## Input
+- Topic or goal: ${S.topic.trim() || 'Not given. Pick the strongest topic for these buyers and state it in one line at the top.'}
+- Notes or material: ${S.notes.trim() || 'none'}
+- Length: ${S.len}${S.extra ? '\n- Revision: ' + S.extra : ''}
+
+## Rules
+- Write in ${c.lang}, in a ${voice(c)} voice. Plain words, short sentences, no buzzwords.
+- Never invent numbers, customers, quotes, awards or certifications. Where one is needed, write [needs proof].
+- Do not ask questions. If something is missing, make a sensible assumption and list it in one line at the end, starting with "Assumed:".
+- Output only the deliverable, in Markdown. No preamble.`;
+}
+
+/* tiny, safe Markdown: escape first, then format */
+function inl(s){
+  return esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|[^*])\*([^*\s][^*]*?)\*(?!\*)/g, '$1<i>$2</i>').replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g, (m, a, u) => `<a href="${u}" target="_blank" rel="noopener">${a}</a>`);
+}
+function md(src){
+  const L = String(src).replace(/\r/g, '').split('\n'); let h = '', list = '', i = 0;
+  const close = () => { if (list) { h += `</${list}>`; list = ''; } };
+  while (i < L.length) {
+    const l = L[i];
+    if (/^\s*\|/.test(l)) {
+      close(); const rows = [];
+      while (i < L.length && /^\s*\|/.test(L[i])) { if (!/^\s*\|[\s:|-]+\|\s*$/.test(L[i])) rows.push(L[i].trim().replace(/^\||\|$/g, '').split('|')); i++; }
+      h += '<div class="tw"><table>' + rows.map((r, j) => '<tr>' + r.map(c => j ? `<td>${inl(c.trim())}</td>` : `<th>${inl(c.trim())}</th>`).join('') + '</tr>').join('') + '</table></div>';
+      continue;
+    }
+    let m;
+    if ((m = l.match(/^(#{1,6})\s+(.*)/))) { close(); h += `<${m[1].length < 3 ? 'h4' : 'h5'}>${inl(m[2])}</${m[1].length < 3 ? 'h4' : 'h5'}>`; }
+    else if ((m = l.match(/^\s*[-*•]\s+(.*)/))) { if (list !== 'ul') { close(); h += '<ul>'; list = 'ul'; } h += `<li>${inl(m[1])}</li>`; }
+    else if ((m = l.match(/^\s*\d+[.)]\s+(.*)/))) { if (list !== 'ol') { close(); h += '<ol>'; list = 'ol'; } h += `<li>${inl(m[1])}</li>`; }
+    else if (/^\s*(---|\*\*\*)\s*$/.test(l)) { close(); h += '<hr>'; }
+    else if (l.trim()) { close(); h += `<p>${inl(l)}</p>`; }
+    else close();
+    i++;
+  }
+  close(); return h;
+}
+
+function steps(){
+  const lab = ['Company','Content','Create'], ok = !!valid();
+  $('#steps').innerHTML = lab.map((l, i) => `<li><button data-act="goto" data-v="${i + 1}" class="${S.step === i + 1 ? 'on' : ''}" ${i && !ok ? 'disabled' : ''} ${S.step === i + 1 ? 'aria-current="step"' : ''}><b>${i + 1}</b>${l}</button></li>`).join('');
+}
+
+function step1(){
+  const c = S.co;
+  const f = (k, label, ph, area, cls, hint) => `<label class="${cls || ''}"><span>${label}${hint ? ` <span class="hint">${hint}</span>` : ''}</span>${area
+    ? `<textarea id="f-${k}" data-k="${k}" rows="2" placeholder="${esc(ph)}">${esc(c[k])}</textarea>`
+    : `<input id="f-${k}" data-k="${k}" type="text" value="${esc(c[k])}" placeholder="${esc(ph)}" autocomplete="off">`}</label>`;
+  const sel = (k, label, list) => `<label>${label}<select id="f-${k}" data-k="${k}">${list.map(x => `<option ${x === c[k] ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></label>`;
+  return `<h2 class="ph">Tell techne about your business</h2>
+  <p class="sub">Once is enough. Every piece techne writes starts from this brief.</p>
+  ${S.sample ? `<p class="samp">This is a sample business, so you can see how it works. <button data-act="clear">Clear and use mine</button></p>` : ''}
+  <div class="f">
+    ${f('name','Company name','Acme Analytics')}
+    ${f('site','Website','acme.com',0,'','optional')}
+    ${f('cat','Category','What you would be filed under, e.g. "payroll software"',0,'full')}
+    ${f('sells','What you sell, in one line','What it does, and for whom',1,'full')}
+    ${sel('ind','Industry',IND)}
+    ${f('aud','Who buys it','e.g. HR leads at 50–500 person firms')}
+    <div class="lab full"><span>Voice <span class="hint">pick up to three</span></span><div class="chips" id="voices">${chips()}</div></div>
+    ${f('proof','Proof points','One per line: results, customers, certifications',1,'full','real ones only, one per line')}
+    ${f('rivals','Competitors or alternatives','Separate with commas',0,'','optional')}
+    ${sel('lang','Content language',LANGS)}
+  </div>
+  <p class="err" id="err" hidden></p>
+  <div class="row"><span></span><button class="btn p" data-act="next">Next: pick your content →</button></div>`;
+}
+const chips = () => VOICES.map(v => `<button type="button" class="chip" data-act="voice" data-v="${v}" aria-pressed="${S.co.voice.includes(v)}">${v}</button>`).join('');
+
+function step2(){
+  return `<h2 class="ph">What do you need?</h2>
+  <p class="sub">46 content types across 8 channels. Pick one; you can make another right after.</p>
+  <input class="srch" id="q" type="search" placeholder="Search, e.g. reel, Google, case study" value="${esc(S.q)}" aria-label="Search content types">
+  <div class="chips" style="margin-top:10px" id="gf">${gchips()}</div>
+  <div class="tl" id="tl">${tlist()}</div>`;
+}
+const gchips = () => [['all','All']].concat(GROUPS.map(g => [g[0], g[1]])).map(g => `<button type="button" class="chip" data-act="grp" data-v="${g[0]}" aria-pressed="${S.g === g[0]}">${g[1]}</button>`).join('');
+function tlist(){
+  const q = S.q.trim().toLowerCase();
+  const list = TYPES.filter(t => (S.g === 'all' || t.g === S.g) && (!q || (t.n + ' ' + t.d + ' ' + t.g).toLowerCase().includes(q)));
+  return list.length ? list.map(t => `<button type="button" class="to" data-act="type" data-v="${t.id}" aria-pressed="${S.type === t.id}">${gIcon(t.g)}<strong>${esc(t.n)}</strong>${tag(t.k)}<small>${esc(t.d)} · ${t.c} credit${t.c > 1 ? 's' : ''}</small></button>`).join('')
+    : '<p class="sub" style="padding:14px 4px">Nothing matches. Try another word.</p>';
+}
+
+function step3(){
+  const t = typ();
+  return `<div class="sel">${gIcon(t.g)}<div><strong>${esc(t.n)}</strong><span>${esc(t.d)} for ${esc(S.co.name)}</span></div><button data-act="goto" data-v="2">Change</button></div>
+  <div class="f">
+    <label class="full"><span>Topic or goal <span class="hint">optional, techne picks one if empty</span></span><textarea id="f-topic" data-s="topic" rows="2" placeholder="e.g. Why spreadsheets break at 20 stores">${esc(S.topic)}</textarea></label>
+    <label class="full"><span>Notes or material <span class="hint">optional: paste an article, interview notes, an offer</span></span><textarea id="f-notes" data-s="notes" rows="3" placeholder="Anything techne should use">${esc(S.notes)}</textarea></label>
+    <div class="lab full"><span>Length</span><div class="chips">${LENS.map(l => `<button type="button" class="chip" data-act="len" data-v="${l}" aria-pressed="${S.len === l}">${l}</button>`).join('')}</div></div>
+  </div>
+  <div class="row"><button class="btn g" data-act="goto" data-v="1">← Edit business</button><button class="btn p" data-act="gen" id="gen">Generate · ${t.c} credit${t.c > 1 ? 's' : ''}</button></div>
+  <div id="out">${outHtml()}</div>`;
+}
+
+function outHtml(){
+  if (!S.out && !S.busy && !S.msg) return '';
+  const body = S.msg ? `<p>${esc(S.msg)}</p>` : S.out ? md(S.out) : '<p class="wait">Writing…</p>';
+  const src = (S.sources || []).filter(s => /^https?:\/\//.test(s.url));
+  return `<div class="out"><div class="obar"><span>${S.busy ? 'Writing your ' + esc(typ().n.toLowerCase()) + '…' : S.msg ? 'Not generated' : 'Draft ready'}</span><div class="acts">${S.busy
+      ? '<button class="btn" data-act="stop">Stop</button>'
+      : S.msg ? '<button class="btn" data-act="copyp">Copy the brief</button>'
+      : '<button class="btn" data-act="copy">Copy</button><button class="btn" data-act="shorter">Shorter</button><button class="btn" data-act="regen">Regenerate</button><button class="btn" data-act="dl">Download</button>'}</div></div>
+    <div class="doc" id="doc">${body}</div>
+    ${src.length ? `<div class="src"><b>Sources</b>${src.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title || s.url)}</a>`).join('')}</div>` : ''}</div>
+    <p class="disc">Written with AI. Check facts and claims before you publish.</p>`;
+}
+
+function render(){
+  if (S.step > 1 && !valid()) S.step = 1;
+  steps();
+  $('#pane').innerHTML = S.step === 1 ? step1() : S.step === 2 ? step2() : step3();
+}
+const paintOut = () => { const o = $('#out'); if (o) o.innerHTML = outHtml(); const g = $('#gen'); if (g) g.disabled = !!S.busy; };
+
+function groups(){
+  $('#grp').innerHTML = GROUPS.map(g => { const list = TYPES.filter(t => t.g === g[0]);
+    return `<article class="gc"><h3>${gIcon(g[0])}${g[1]}<span>${list.length}</span></h3>${list.map(t => `<button data-pick="${t.id}">${esc(t.n)} ${tag(t.k)}</button>`).join('')}</article>`; }).join('');
+  $('#plans').innerHTML = PLANS.map(p => `<article class="pl ${p[6] ? 'hot' : ''}"><h3>${p[0]}</h3><p class="pr">${p[1]}<small> ${p[2]}</small></p><p>${p[3]}</p><ul>${p[4].map(x => `<li>${x}</li>`).join('')}</ul><a class="btn ${p[6] ? 'p' : ''}" href="#build">${p[5]}</a></article>`).join('');
+}
+
+/* generation: own backend first, then the in-preview generator, else explain */
+const SP = window.claude?.use ? window.claude.use('sample') : Promise.resolve(null);
+const DP = window.claude?.use ? window.claude.use('downloads') : Promise.resolve(null);
+let ctrl = null;
+async function generate(extra){
+  S.extra = extra || ''; S.busy = true; S.out = ''; S.msg = ''; S.sources = []; paintOut();
+  const t = typ(); ctrl = new AbortController();
+  try {
+    if (TECHNE_API) {
+      const r = await fetch(TECHNE_API, {method:'POST', headers:{'content-type':'application/json'}, signal:ctrl.signal, body:JSON.stringify({type:t.n, format:t.f, company:S.co, topic:S.topic, notes:S.notes, length:S.len, revision:S.extra})});
+      if (!r.ok) throw {message:'The server said no (' + r.status + ').'};
+      const rd = r.body.getReader(), dec = new TextDecoder();
+      for (;;) { const {done, value} = await rd.read(); if (done) break; S.out += dec.decode(value, {stream:true}); const d = $('#doc'); if (d) d.innerHTML = md(S.out); }
+    } else {
+      const sample = await Promise.race([SP, new Promise(r => setTimeout(() => r(null), 8000))]);
+      if (!sample) { S.msg = 'Generation is not switched on for this copy of techne yet. You can copy the brief instead.'; return; }
+      let web = false; if (t.w) { try { web = !!(await sample.limits()).webSearch; } catch (e) {} }
+      const res = await sample(prompt(), {signal:ctrl.signal, modelTier:'default', webSearch:web || undefined, onText:({text}) => { S.out = text; const d = $('#doc'); if (d) d.innerHTML = md(text); }});
+      S.out = res.text || S.out; S.sources = res.sources || [];
+    }
+  } catch (e) {
+    if (e && e.name === 'AbortError' || ctrl.signal.aborted) { if (!S.out) S.msg = 'Stopped.'; }
+    else if (e && e.code === 'not_granted') S.msg = 'Generation needs your permission to run here. Press Generate again and allow it.';
+    else if (e && e.code === 'rate_limited') S.msg = 'Too many requests right now. Wait a minute and try again.';
+    else { if (e && e.text) S.out = e.text; else S.msg = 'Something went wrong: ' + ((e && e.message) || 'please try again') + '.'; }
+  } finally { S.busy = false; ctrl = null; paintOut(); save(); }
+}
+
+function save(){ try { localStorage.setItem('techne', JSON.stringify({co:S.co, type:S.type, sample:S.sample})); } catch (e) {} }
+let tt = 0;
+function toast(m){ const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 1800); }
+async function copy(text){
+  try { await navigator.clipboard.writeText(text); toast('Copied'); }
+  catch (e) { const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); toast('Copied'); } catch (x) { toast('Copy failed'); } ta.remove(); }
+}
+const fname = () => (S.co.name + '-' + typ().n).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.md';
+async function download(){
+  const d = await Promise.race([DP, new Promise(r => setTimeout(() => r(null), 1500))]);
+  if (d) { try { await d.save({filename:fname(), data:S.out}); } catch (e) { toast('Download cancelled'); } return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([S.out], {type:'text/markdown'})); a.download = fname(); document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+
+$('#bd').addEventListener('input', ev => {
+  const el = ev.target;
+  if (el.id === 'q') { S.q = el.value; $('#tl').innerHTML = tlist(); return; }
+  if (el.dataset.s) { S[el.dataset.s] = el.value; return; }
+  const k = el.dataset.k; if (!k) return;
+  S.co[k] = el.value;
+  if (k === 'name' && S.sample) { S.sample = false; const s = document.querySelector('.samp'); if (s) s.remove(); }
+  save();
+});
+$('#bd').addEventListener('change', ev => { const k = ev.target.dataset.k; if (k) { S.co[k] = ev.target.value; save(); } });
+
+$('#bd').addEventListener('click', ev => {
+  const b = ev.target.closest('[data-act]'); if (!b) return;
+  const a = b.dataset.act, v = b.dataset.v;
+  if (a === 'voice') {
+    const on = S.co.voice.includes(v);
+    if (!on && S.co.voice.length >= 3) { toast('Up to three voices'); return; }
+    S.co.voice = on ? S.co.voice.filter(x => x !== v) : [...S.co.voice, v];
+    $('#voices').innerHTML = chips(); save(); return;
+  }
+  if (a === 'clear') { S.co = JSON.parse(JSON.stringify(BLANK)); S.sample = false; save(); render(); $('#f-name').focus(); return; }
+  if (a === 'next') { if (!valid()) { const er = $('#err'); er.hidden = false; er.textContent = 'Add your company name, what you sell and who buys it.'; return; } S.step = 2; render(); return; }
+  if (a === 'goto') { S.step = +v; render(); return; }
+  if (a === 'grp') { S.g = v; $('#gf').innerHTML = gchips(); $('#tl').innerHTML = tlist(); return; }
+  if (a === 'type') { if (S.type !== v) { S.out = ''; S.msg = ''; S.sources = []; } S.type = v; S.step = 3; save(); render(); return; }
+  if (a === 'len') { S.len = v; render(); return; }
+  if (a === 'gen' || a === 'regen') { if (!S.busy) generate(); return; }
+  if (a === 'shorter') { if (!S.busy) generate('Make it about 40% shorter than a standard version, keeping the strongest points.'); return; }
+  if (a === 'stop') { if (ctrl) ctrl.abort(); return; }
+  if (a === 'copy') { copy(S.out); return; }
+  if (a === 'copyp') { copy(prompt()); return; }
+  if (a === 'dl') { download(); return; }
+});
+
+$('#grp').addEventListener('click', ev => {
+  const b = ev.target.closest('[data-pick]'); if (!b) return;
+  if (S.type !== b.dataset.pick) { S.out = ''; S.msg = ''; S.sources = []; }
+  S.type = b.dataset.pick; save();
+  S.step = valid() ? 3 : 1;
+  $('#build').scrollIntoView({block:'start'});
+  render();
+});
+
+function start(d){
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem('techne') || 'null'); } catch (e) {}
+  S = {step:1, type:'t0', g:'all', q:'', topic:'', notes:'', len:'Standard', extra:'', out:'', msg:'', sources:[], busy:false, co:JSON.parse(JSON.stringify(SAMPLE)), sample:true};
+  if (saved && saved.co) Object.assign(S, {co:Object.assign({}, BLANK, saved.co), type:saved.type || 't0', sample:!!saved.sample});
+  if (d && d.co) Object.assign(S, d, {busy:false});
+  if (!Array.isArray(S.co.voice)) S.co.voice = [];
+  groups(); render();
+  window.claude?.hot?.snapshot?.(() => S);
+}
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) { try { $('#motor').pauseAnimations(); } catch (e) {} }
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>

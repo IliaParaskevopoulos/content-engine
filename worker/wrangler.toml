@@ -1,0 +1,7 @@
+name = "techne-api"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+ALLOWED_ORIGIN = "https://iliaparaskevopoulos.github.io"
+# MODEL = "claude-sonnet-5-5"
