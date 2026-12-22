@@ -8,7 +8,9 @@ Part of Ilia Paraskevopoulos's AI Lab, next to [Topoi](https://iliaparaskevopoul
 
 | Path | What it is |
 |---|---|
-| `index.html` | The website and studio, no build step |
+| `index.html` | Landing page (`/`) and the app (`/#app`): chat on the left, content canvas on the right. No build step. |
+| `demo.mp4` | The 31-second demo video in the hero |
+| `demo/` | Script that re-records the demo video (see below) |
 | `types.js` | The content library: every type with its fields, counts and character limits. Add or change types here. |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are |
 | `worker/worker.js` | The generation backend (Cloudflare Worker) |
@@ -40,6 +42,18 @@ GitHub Pages only serves files, and an API key in a public page can be copied by
    ```
 3. Wrangler prints a URL such as `https://techne-api.<your-name>.workers.dev`.
 4. In `index.html`, set `const TECHNE_API = 'https://techne-api.<your-name>.workers.dev';`, commit and push.
+
+## Re-record the demo video
+
+The hero video is a scripted walkthrough of the real app with sample answers, so it always matches the current design.
+
+```bash
+pip install playwright && playwright install chromium
+python3 demo/film.py            # writes demo/frames/*.jpg
+ffmpeg -framerate 30 -i demo/frames/%05d.jpg -c:v libx264 -crf 24 -preset veryfast -pix_fmt yuv420p -movflags +faststart demo.mp4
+```
+
+Edit the steps in `demo/film.py` and the sample answers in `demo/fake.js`.
 
 ## 3. Launch checklist
 

@@ -4,359 +4,287 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>techne — your business's content engine</title>
-<meta name="claude:search" content="techne is a content engine web app for marketers: a business describes itself once, picks from 198 content types across 16 channels such as Google Ads, LinkedIn, Meta, TikTok, email, sales and print, and generates the piece. A full-screen studio shows every asset as its own editable field with live character counters against each platform's limits, plus a chat assistant that rewrites, shortens, translates or converts the piece to another format. Includes a searchable content type library and pricing plans. White and Byzantine purple with gold accents in Montserrat.">
-<meta name="description" content="Your business's content engine: 198 content types, from Google Ads asset groups to LinkedIn carousels, reels and sales kits, written in your voice and edited in a studio.">
+<meta name="claude:search" content="techne is a content engine for marketers. A short landing page with a demo video, 198 content types grouped into 16 channels and pricing leads into a two-panel workspace: a chat on the left where the user describes their business and asks for content, and a canvas on the right where each asset appears as an editable field with live character counters against the platform's limits. Byzantine purple, white and gold, Montserrat. Similar to ChatGPT or an AI copywriting app.">
+<meta name="description" content="Posts, ads, reels and sales kits in your voice, with every platform limit built in.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--p:#702963;--pa:light-dark(#702963,#dc9bd0);--gold:#e3b04b;--bg:light-dark(#fff,#141015);--ink:light-dark(#1f1a1e,#f3edf2);--mu:light-dark(#6b6168,#b5a9b2);--line:light-dark(#e8e3e0,#352b32);--tint:light-dark(#f6f1f5,#231a22);--card:light-dark(#fff,#1c161b);--band:light-dark(#702963,#3a1534);--gt:light-dark(#fbf0d9,#3b2f17);--red:light-dark(#c0362c,#ff8a80);--amber:light-dark(#9a6510,#f0c36b)}
+:root{color-scheme:light dark;--p:#702963;--pa:light-dark(#702963,#dc9bd0);--gold:#e3b04b;--bg:light-dark(#fff,#141015);--ink:light-dark(#1f1a1e,#f3edf2);--mu:light-dark(#6b6168,#b5a9b2);--line:light-dark(#e8e3e0,#352b32);--tint:light-dark(#f7f3f6,#1f181e);--card:light-dark(#fff,#1c161b);--band:light-dark(#702963,#3a1534);--gt:light-dark(#fbf0d9,#3b2f17);--red:light-dark(#c0362c,#ff8a80);--amber:light-dark(#9a6510,#f0c36b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
-html{scroll-padding-top:24px;scroll-behavior:smooth}
-.w{max-width:1240px;margin:0 auto;padding-inline:clamp(16px,4vw,32px)}
+html{scroll-behavior:smooth}
+.w{max-width:1180px;margin:0 auto;padding-inline:clamp(16px,4vw,32px)}
 h1,h2,h3,h4{line-height:1.08;margin:0;letter-spacing:-.02em}
 button,input,select,textarea{font:inherit;color:inherit}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-weight:600;font-size:15px;cursor:pointer;text-decoration:none;color:var(--ink)}
-.btn.p{background:var(--p);border-color:var(--p);color:#fff}.btn.p:hover{background:#5a1f4f}.btn:hover{border-color:var(--pa)}.btn:disabled{opacity:.5;cursor:default}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-weight:600;font-size:15px;cursor:pointer;text-decoration:none;color:var(--ink)}
+.btn.p{background:var(--p);border-color:var(--p);color:#fff}.btn.p:hover{background:#5a1f4f}
+.btn.gd{background:var(--gold);border-color:var(--gold);color:#3a1534}
+.btn:disabled{opacity:.45;cursor:default}
 .ic{width:22px;height:22px;fill:none;stroke:var(--pa);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.tg{display:inline-block;font-size:11.5px;font-weight:600;border-radius:4px;padding:1px 7px;white-space:nowrap}
+.tg{display:inline-block;font-size:11px;font-weight:600;border-radius:4px;padding:1px 7px;white-space:nowrap}
 .tg.r{background:var(--tint);color:var(--pa)}.tg.i{background:var(--gt);color:var(--amber)}.tg.s{border:1px solid var(--line);color:var(--mu)}.tg.t{background:var(--p);color:#fff}
-.scroll{overflow-x:auto;scrollbar-width:thin}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
+<div id="landing">
 <style>
-.band{background:var(--band);color:#fff}
-.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:20px;flex-wrap:wrap}
-.brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:22px;text-decoration:none;color:#fff;letter-spacing:-.02em}
-.brand svg{width:34px;height:34px}
-.gk{font:italic 500 16px Montserrat,sans-serif;color:#e9c9e3}
-.tag{font-size:13px;font-weight:600;color:#3a1534;background:var(--gold);border-radius:999px;padding:3px 10px;letter-spacing:0}
-.top nav{display:flex;gap:6px 22px;font-size:14px;flex-wrap:wrap}
-.top nav a{color:#ecd6e8;text-decoration:none;padding-block:10px}.top nav a:hover{color:#fff}
-.top nav .by{color:#fff;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
-.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,56px);align-items:start;padding-block:clamp(16px,4vw,48px) clamp(48px,7vw,96px)}
-@media(max-width:940px){.hero{grid-template-columns:minmax(0,1fr)}}
-.hero h1{font-size:clamp(32px,4vw,48px);font-weight:700}
-.lede{font-size:17px;max-width:48ch;color:#f3e3f0;margin:18px 0 20px}
-.facts{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;font-weight:600;padding:0;list-style:none;margin:0 0 18px}
-.facts li{display:flex;align-items:center;gap:8px}.facts li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold)}
-.motor{width:100%;height:auto;display:block;margin:0 0 18px}
-.motor .flow{stroke:rgba(255,255,255,.28);stroke-width:1.4;fill:none}
-.motor .in circle{fill:rgba(255,255,255,.1);stroke:rgba(255,255,255,.4)}
-.motor .in path{fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.motor .in>g,.motor .out{transform-box:fill-box;transform-origin:center;animation:pop 6s ease-in-out infinite}
-@keyframes pop{0%,100%{opacity:.45;transform:scale(.92)}8%{opacity:1;transform:scale(1.06)}14%,70%{opacity:1;transform:scale(1)}}
-.motor .ring{transform-origin:240px 150px;animation:spin 14s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.name{font:italic 400 15px/1.65 Montserrat,sans-serif;color:#ead3e6;max-width:46ch;margin:0}
+.band{background:var(--band);color:#fff;padding-bottom:clamp(120px,18vw,240px)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:22px;text-decoration:none;letter-spacing:-.02em}
+.brand svg{width:32px;height:32px}
+.tag{font-size:12px;font-weight:600;color:#3a1534;background:var(--gold);border-radius:999px;padding:3px 10px;letter-spacing:0}
+.top nav{display:flex;align-items:center;gap:6px 22px;font-size:14px;flex-wrap:wrap}
+.top nav a{color:#ecd6e8;text-decoration:none}.top nav a:hover{color:#fff}
+.top .btn{min-height:40px;padding:8px 16px;font-size:14px}
+.top .ghost{background:none;border-color:rgba(255,255,255,.4);color:#fff}
+.top nav .gd{color:#3a1534}
+.hero{text-align:center;padding-top:clamp(36px,7vw,88px)}
+.hero h1{font-size:clamp(38px,6vw,68px);font-weight:700;max-width:16ch;margin:0 auto}
+.hero p{font-size:clamp(17px,1.6vw,19px);color:#f0dcec;max-width:44ch;margin:20px auto 28px}
+.cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.cta .btn{min-height:50px;padding:12px 26px;font-size:16px}
+.cta .ghost{background:none;border-color:rgba(255,255,255,.45);color:#fff}
 </style>
 <div class="band">
   <header class="w top">
-    <a class="brand" href="#" aria-label="techne home">
+    <a class="brand" href="#" aria-label="techne home" style="color:#fff">
       <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="5" width="8" height="8" rx="2" fill="#fff" opacity=".45"/><rect x="2" y="16" width="8" height="8" rx="2" fill="#fff" opacity=".7"/><rect x="2" y="27" width="8" height="8" rx="2" fill="#fff"/><path d="M10 9c8 0 9 11 16 11M10 20h16M10 31c8 0 9-11 16-11" stroke="#fff" stroke-width="1.6" fill="none" opacity=".8"/><circle cx="30" cy="20" r="8" fill="#e3b04b"/></svg>
-      <span>techne</span><span class="gk" lang="grc">τέχνη</span><span class="tag">content engine</span>
+      <span>techne</span><span class="tag">content engine</span>
     </a>
-    <nav><a href="#types">Content types</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a class="by" href="https://iliaparaskevopoulos.com">by Ilia Paraskevopoulos</a></nav>
+    <nav><a href="#types">Content types</a><a href="#pricing">Pricing</a><a class="btn ghost" href="#app">Log in</a><a class="btn gd" href="#app">Start free</a></nav>
   </header>
-
-  <section class="w hero" id="build">
-    <div>
-      <h1>Your business's content engine for marketing content and material.</h1>
-      <p class="lede">Run a robust commercial system by outsourcing your marketing content to techne. Rely on us for volume and, above all, for quality. Looking for an intelligent organic LinkedIn presence, a thoughtful blog post or a sales kit? Add your input, and techne guides you to the output you need.</p>
-      <ul class="facts"><li>198 content types</li><li>16 channels</li><li>Every platform limit built in</li></ul>
-      <svg class="motor" id="motor" viewBox="0 0 520 300" role="img" aria-label="Your company, buyers, voice and proof flow into techne, which turns them into LinkedIn posts, reels, blog articles, search ads and emails">
-        <g id="paths">
-          <path class="flow" id="i1" d="M68 60C140 60 150 150 200 150"/><path class="flow" id="i2" d="M68 120C140 120 150 150 200 150"/><path class="flow" id="i3" d="M68 180C140 180 150 150 200 150"/><path class="flow" id="i4" d="M68 240C140 240 150 150 200 150"/>
-          <path class="flow" id="o1" d="M280 150C310 150 315 60 340 60"/><path class="flow" id="o2" d="M280 150H352"/><path class="flow" id="o3" d="M280 150C310 150 315 240 340 240"/><path class="flow" id="o4" d="M280 150C320 150 330 104 404 104H428"/><path class="flow" id="o5" d="M280 150C320 150 330 196 404 196H428"/>
-        </g>
-        <g fill="#e3b04b">
-          <circle r="3"><animateMotion dur="2.4s" repeatCount="indefinite" begin="0s"><mpath href="#i1"/></animateMotion></circle>
-          <circle r="3"><animateMotion dur="2.4s" repeatCount="indefinite" begin=".6s"><mpath href="#i2"/></animateMotion></circle>
-          <circle r="3"><animateMotion dur="2.4s" repeatCount="indefinite" begin="1.2s"><mpath href="#i3"/></animateMotion></circle>
-          <circle r="3"><animateMotion dur="2.4s" repeatCount="indefinite" begin="1.8s"><mpath href="#i4"/></animateMotion></circle>
-          <circle r="3"><animateMotion dur="1.8s" repeatCount="indefinite" begin=".3s"><mpath href="#o1"/></animateMotion></circle>
-          <circle r="3"><animateMotion dur="1.8s" repeatCount="indefinite" begin=".9s"><mpath href="#o2"/></animateMotion></circle>
-          <circle r="3"><animateMotion dur="1.8s" repeatCount="indefinite" begin="1.5s"><mpath href="#o3"/></animateMotion></circle>
-          <circle r="3"><animateMotion dur="2.2s" repeatCount="indefinite" begin=".6s"><mpath href="#o4"/></animateMotion></circle>
-          <circle r="3"><animateMotion dur="2.2s" repeatCount="indefinite" begin="1.2s"><mpath href="#o5"/></animateMotion></circle>
-        </g>
-        <g class="in">
-          <g style="animation-delay:0s"><circle cx="46" cy="60" r="22"/><path transform="translate(34 48)" d="M4 21V5h10v16 M14 9h6v12 M7 9h2 M7 13h2 M7 17h2 M17 13h.01 M17 17h.01 M2 21h20"/></g>
-          <g style="animation-delay:.4s"><circle cx="46" cy="120" r="22"/><path transform="translate(34 108)" d="M9 11a3 3 0 1 0 0-6a3 3 0 1 0 0 6z M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6 M16 5a3 3 0 0 1 0 6 M18 14c2 1 3 3 3 6"/></g>
-          <g style="animation-delay:.8s"><circle cx="46" cy="180" r="22"/><path transform="translate(34 168)" d="M4 10v4 M8 7v10 M12 4v16 M16 7v10 M20 10v4"/></g>
-          <g style="animation-delay:1.2s"><circle cx="46" cy="240" r="22"/><path transform="translate(34 228)" d="M12 14a5 5 0 1 0 0-10a5 5 0 1 0 0 10z M9 13l-2 8 5-3 5 3-2-8 M10 9l1.5 1.5L14 8"/></g>
-        </g>
-        <circle class="ring" cx="240" cy="150" r="52" fill="none" stroke="#e3b04b" stroke-width="1.5" stroke-dasharray="4 7" opacity=".7"/>
-        <circle cx="240" cy="150" r="40" fill="#e3b04b"/>
-        <g transform="translate(222 132) scale(.9)"><rect x="2" y="5" width="8" height="8" rx="2" fill="#3a1534" opacity=".45"/><rect x="2" y="16" width="8" height="8" rx="2" fill="#3a1534" opacity=".7"/><rect x="2" y="27" width="8" height="8" rx="2" fill="#3a1534"/><path d="M10 9c8 0 9 11 16 11M10 20h16M10 31c8 0 9-11 16-11" stroke="#3a1534" stroke-width="1.6" fill="none"/><circle cx="30" cy="20" r="8" fill="#fff"/></g>
-        <g class="out" style="animation-delay:1.6s"><rect x="340" y="28" width="64" height="64" rx="8" fill="#fff"/><circle cx="352" cy="40" r="5" fill="#702963"/><rect x="361" y="36" width="32" height="3" rx="1.5" fill="#cbb9c6"/><rect x="361" y="42" width="20" height="3" rx="1.5" fill="#e3d7e0"/><rect x="348" y="52" width="48" height="24" rx="3" fill="#e9c9e3"/><path d="M356 70l8-9 6 6 4-4 8 7" stroke="#702963" stroke-width="1.5" fill="none"/><rect x="348" y="81" width="30" height="3" rx="1.5" fill="#e3d7e0"/></g>
-        <g class="out" style="animation-delay:2s"><rect x="352" y="113" width="40" height="74" rx="8" fill="#fff"/><rect x="356" y="121" width="32" height="56" rx="3" fill="#702963"/><path d="M367 141l10 8-10 8z" fill="#fff"/><rect x="359" y="168" width="18" height="2.5" rx="1" fill="#e3b04b"/></g>
-        <g class="out" style="animation-delay:2.4s"><rect x="340" y="208" width="64" height="64" rx="8" fill="#fff"/><rect x="348" y="217" width="40" height="5" rx="2" fill="#702963"/><rect x="348" y="228" width="48" height="3" rx="1.5" fill="#cbb9c6"/><rect x="348" y="235" width="44" height="3" rx="1.5" fill="#cbb9c6"/><rect x="348" y="242" width="48" height="3" rx="1.5" fill="#e3d7e0"/><rect x="348" y="252" width="22" height="3" rx="1.5" fill="#702963" opacity=".6"/><rect x="348" y="259" width="46" height="3" rx="1.5" fill="#e3d7e0"/></g>
-        <g class="out" style="animation-delay:2.8s"><rect x="428" y="72" width="66" height="64" rx="8" fill="#fff"/><rect x="436" y="81" width="15" height="9" rx="2" fill="#e3b04b"/><path d="M439.5 88l2-5 2 5 M440.3 86.3h2.6 M446 83v5h1.5a2.5 2.5 0 0 0 0-5z" stroke="#3a1534" stroke-width=".9" fill="none"/><rect x="455" y="83" width="30" height="4" rx="2" fill="#702963"/><rect x="436" y="96" width="50" height="3" rx="1.5" fill="#cbb9c6"/><rect x="436" y="103" width="42" height="3" rx="1.5" fill="#e3d7e0"/><rect x="436" y="115" width="34" height="4" rx="2" fill="#702963" opacity=".35"/><rect x="436" y="123" width="48" height="3" rx="1.5" fill="#efe7ec"/></g>
-        <g class="out" style="animation-delay:3.2s"><rect x="428" y="164" width="66" height="64" rx="8" fill="#fff"/><rect x="439" y="180" width="44" height="30" rx="3" fill="none" stroke="#702963" stroke-width="1.8"/><path d="M439 182l22 15 22-15" fill="none" stroke="#702963" stroke-width="1.8"/><circle cx="483" cy="180" r="6" fill="#e3b04b"/></g>
-      </svg>
-      <p class="name"><span lang="grc">Τέχνη</span>, techne, is Aristotle's word for craft: the know-how of making something well, by reasoning and not by luck.</p>
-    </div>
-
-    <style>
-    .bd{background:var(--card);color:var(--ink);border-radius:14px;padding:clamp(18px,3vw,28px);box-shadow:0 30px 70px -30px rgba(20,0,20,.55);min-height:620px}
-    .steps{display:flex;gap:6px;list-style:none;padding:0;margin:0 0 22px;flex-wrap:wrap}
-    .steps button{display:flex;align-items:center;gap:8px;border:0;background:var(--tint);border-radius:999px;padding:8px 14px 8px 8px;min-height:40px;font-size:14px;font-weight:600;cursor:pointer;color:var(--mu)}
-    .steps button:disabled{cursor:default;opacity:.6}
-    .steps b{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--bg);font-size:12px}
-    .steps .on{background:var(--p);color:#fff}.steps .on b{background:var(--gold);color:#3a1534}
-    .ph{font-size:clamp(20px,2.4vw,26px);margin-bottom:6px}
-    .sub{color:var(--mu);margin:0 0 18px;font-size:15px}
-    .f{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
-    .f label,.f .lab{display:grid;gap:6px;font-size:13px;font-weight:600;align-content:start}
-    .f .full{grid-column:1/-1}
-    .f input,.f select,.f textarea,.srch{width:100%;font-size:16px;font-weight:400;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);min-height:44px}
-    .f textarea{resize:vertical}
-    .f input:focus,.f select:focus,.f textarea:focus,.srch:focus{border-color:var(--pa);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--pa) 25%,transparent)}
-    .hint{font-weight:400;color:var(--mu)}
-    @media(max-width:560px){.f{grid-template-columns:minmax(0,1fr)}}
-    .chips{display:flex;flex-wrap:wrap;gap:8px}
-    .chips.scroll{flex-wrap:nowrap;padding-bottom:6px}
-    .chip{flex:none;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 13px;min-height:38px;cursor:pointer;font-size:14px;font-weight:500}
-    .chip[aria-pressed=true]{background:var(--p);border-color:var(--p);color:#fff}
-    .row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:22px}
-    .row .btn.g{border-color:transparent;background:none;color:var(--mu)}
-    .samp{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--tint);border-radius:8px;padding:8px 12px;font-size:13px;margin:0 0 16px}
-    .samp button,.lnk{border:0;background:none;color:var(--pa);font-weight:700;cursor:pointer;padding:6px 0;font-size:13px;text-decoration:underline;text-underline-offset:3px}
-    .err{color:var(--red);font-size:14px;font-weight:600;margin:0}
-    .tl{max-height:400px;overflow:auto;margin-top:10px;border-top:1px solid var(--line);overscroll-behavior:contain}
-    .to{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 12px;align-items:center;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:10px 6px;cursor:pointer}
-    .to:hover{background:var(--tint)}
-    .to[aria-pressed=true]{background:var(--tint);box-shadow:inset 3px 0 0 var(--p)}
-    .to strong{font-size:15px}.to small{grid-column:2;font-size:12.5px;color:var(--mu)}
-    .to .tg{grid-row:1/3;grid-column:3}
-    .recent{margin:0 0 14px;padding:10px 12px;border-radius:10px;background:var(--tint);font-size:14px}
-    .recent b{display:block;font-size:13px;margin-bottom:4px}
-    .recent button{display:block;border:0;background:none;padding:6px 0;text-align:left;color:var(--pa);font-weight:600;cursor:pointer;min-height:32px}
-    .sel{display:flex;gap:12px;align-items:center;background:var(--tint);border-radius:10px;padding:12px 14px;margin-bottom:12px}
-    .sel div{flex:1}.sel strong{display:block}.sel span{font-size:13px;color:var(--mu)}
-    .get{list-style:none;padding:0;margin:0 0 16px;display:flex;flex-wrap:wrap;gap:6px}
-    .get li{font-size:12.5px;border:1px solid var(--line);border-radius:6px;padding:3px 8px;color:var(--mu)}.get b{color:var(--ink);font-weight:600}
-    .prog{margin-top:16px;border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-    .prog .bar{flex:1 1 200px;height:6px;border-radius:3px;background:var(--tint);overflow:hidden}
-    .prog .bar i{display:block;height:100%;width:30%;background:var(--gold);animation:slide 1.2s ease-in-out infinite}
-    @keyframes slide{0%{transform:translateX(-100%)}100%{transform:translateX(340%)}}
-    .disc{font-size:12.5px;color:var(--mu);margin:10px 0 0}
-    .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:99}
-    .toast.on{opacity:1}
-    </style>
-    <div class="bd" id="bd" aria-live="polite">
-      <ol class="steps" id="steps"><li><button class="on"><b>1</b>Company</button></li><li><button disabled><b>2</b>Content</button></li><li><button disabled><b>3</b>Create</button></li></ol>
-      <div id="pane"><h2 class="ph">Tell techne about your business</h2><p class="sub">Loading…</p></div>
-    </div>
+  <section class="w hero">
+    <h1>Your business's content engine.</h1>
+    <p>Posts, ads, reels and sales kits in your voice, with every platform limit built in.</p>
+    <div class="cta"><a class="btn gd" href="#app">Start free</a><a class="btn ghost" href="#demo">Watch the demo</a></div>
   </section>
 </div>
 
 <style>
-.sec{padding-block:clamp(48px,7vw,96px)}
-.sec h2{font-size:clamp(30px,3.6vw,44px);color:var(--pa);max-width:24ch}
-.sec .intro{color:var(--mu);font-size:17px;max-width:64ch;margin:14px 0 24px}
-.legend{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14px;color:var(--mu);margin:0 0 20px;padding:0;list-style:none}
-.legend li{display:flex;gap:8px;align-items:center}
-.lib-tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:0 0 24px}
-.lib-tools .srch{max-width:420px}
-.grp{columns:290px;column-gap:14px}
-.gc{break-inside:avoid;border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--card);margin:0 0 14px}
-.gc h3{display:flex;align-items:center;gap:10px;font-size:17px;margin-bottom:8px}
-.gc h3 span{margin-left:auto;font-size:13px;color:var(--mu);font-weight:600}
-.gc h4{font-size:12px;font-weight:700;color:var(--mu);margin:12px 0 2px;letter-spacing:0}
-.gc button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;border:0;border-top:1px solid var(--line);background:none;padding:8px 2px;min-height:40px;font-size:14px;font-weight:500;text-align:left;cursor:pointer}
-.gc button .tg{flex:none}
-.gc button:hover{color:var(--pa)}
-.nores{color:var(--mu)}
+.demo{margin-top:clamp(-220px,-16vw,-100px)}
+.frame{border-radius:14px;overflow:hidden;background:#1a1219;box-shadow:0 40px 80px -30px rgba(40,0,40,.55);border:1px solid rgba(0,0,0,.08)}
+.chrome{display:flex;align-items:center;gap:7px;padding:10px 14px;background:#2a1d28}
+.chrome i{width:11px;height:11px;border-radius:50%;background:#5b4458}.chrome span{margin-left:10px;font-size:12px;color:#b9a3b5;background:#1a1219;border-radius:6px;padding:3px 12px}
+.vid{position:relative;aspect-ratio:16/9;background:#f7f3f6}
+.vid video{width:100%;height:100%;display:block;object-fit:cover;background:#fff}
+.ph{position:absolute;inset:0;display:none;place-items:center;text-align:center;background:linear-gradient(#f7f3f6,#efe6ec);color:#702963}
+.vid.none .ph{display:grid}.vid.none video{display:none}
+.ph svg{width:72px;height:72px}.ph b{display:block;margin-top:10px;font-size:16px}
+</style>
+<section class="w demo" id="demo">
+  <div class="frame">
+    <div class="chrome"><i></i><i></i><i></i><span>techne.app</span></div>
+    <div class="vid" id="vid">
+      <video id="demovid" src="demo.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Demo: describing a business, asking for Google ads, fixing a headline that is too long and turning the ads into a LinkedIn post"></video>
+      <div class="ph"><div><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" fill="#702963"/><path d="M29 23l22 13-22 13z" fill="#e3b04b"/></svg><b>Demo video</b></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.sec{padding-block:clamp(56px,8vw,104px)}
+.sec h2{font-size:clamp(28px,3.4vw,42px);color:var(--pa);text-align:center}
+.sec .k{text-align:center;color:var(--mu);margin:10px 0 36px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.tile{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card);cursor:pointer;text-align:left;min-height:64px}
+.tile:hover,.tile[aria-expanded=true]{border-color:var(--p)}
+.tile[aria-expanded=true]{background:var(--tint)}
+.tile b{flex:1;font-size:14.5px;font-weight:600;line-height:1.25}.tile span{font-size:13px;color:var(--mu);font-weight:600}
+.tlist{display:flex;flex-wrap:wrap;gap:8px;padding-top:18px}.tlist:empty{display:none}
+.tlist button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 14px;font-size:13.5px;cursor:pointer;min-height:38px}
+.tlist button:hover{border-color:var(--p);color:var(--pa)}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,32px);text-align:center}
+@media(max-width:720px){.steps3{grid-template-columns:minmax(0,1fr)}}
+.steps3 div{display:grid;justify-items:center;gap:10px}
+.steps3 .dot{width:52px;height:52px;border-radius:50%;background:var(--p);display:grid;place-items:center}
+.steps3 .dot svg{stroke:#fff}
+.steps3 h3{font-size:19px}.steps3 p{margin:0;color:var(--mu);font-size:15px;max-width:26ch}
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:980px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.plans{grid-template-columns:minmax(0,1fr)}}
+.pl{border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:12px;background:var(--card)}
+.pl.hot{border:2px solid var(--p)}
+.pl h3{font-size:17px;display:flex;justify-content:space-between;align-items:center}
+.pl h3 em{font-style:normal;font-size:11px;background:var(--gold);color:#3a1534;border-radius:999px;padding:2px 9px}
+.pr{font-size:38px;font-weight:700;line-height:1;color:var(--pa);margin:0}.pr small{font-size:14px;color:var(--mu);font-weight:500}
+.pl ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:14px;color:var(--mu)}
+.pl .btn{margin-top:auto}
+.dwy{margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--band);color:#fff;border-radius:14px;padding:18px 22px}
+.dwy b{font-size:17px}.dwy span{color:#ead3e6;font-size:14px;margin-left:8px}
+.fine{text-align:center;font-size:13px;color:var(--mu);margin:14px 0 0}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:28px;font-size:13.5px;color:var(--mu);border-top:1px solid var(--line)}
+.foot a{color:var(--mu);text-decoration:none;margin-left:16px}.foot a:hover{color:var(--pa)}
 </style>
 <section class="w sec" id="types">
-  <h2>Everything techne makes: 198 content types.</h2>
-  <p class="intro">Every Google Ads format with all its assets, every LinkedIn and Meta ad and post, TikTok, YouTube, Pinterest, email, sales, PR, print and more. Each type knows its platform's fields and character limits, so what you get is ready to paste into the ad manager.</p>
-  <ul class="legend">
-    <li><span class="tg r">Ready to use</span> Copy you can publish after review</li>
-    <li><span class="tg i">Copy + creative brief</span> The words, plus art direction and a prompt for your designer or image tool</li>
-    <li><span class="tg s">Script</span> Scenes, shots, voiceover and on-screen text</li>
-    <li><span class="tg t">Strategy</span> The thinking your content is built on</li>
-  </ul>
-  <div class="lib-tools"><input class="srch" id="libq" type="search" placeholder="Search 198 content types" aria-label="Search content types"><span class="nores" id="libn"></span></div>
-  <div class="grp" id="grp"></div>
+  <h2>198 content types. 16 channels.</h2>
+  <p class="k">Every field and limit, ready for the ad manager.</p>
+  <div class="tiles" id="tiles"></div>
+  <div class="tlist" id="tlist"></div>
 </section>
 
-<style>
-.how{background:var(--tint)}
-.hs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
-@media(max-width:780px){.hs{grid-template-columns:minmax(0,1fr)}}
-.hs div{display:grid;gap:8px;align-content:start}
-.hs .dot{width:44px;height:44px;border-radius:50%;background:var(--p);display:grid;place-items:center}
-.hs .dot svg{stroke:#fff;width:22px;height:22px}
-.hs h3{font-size:21px}
-.hs p{margin:0;color:var(--mu)}
-.trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(36px,5vw,56px)}
-@media(max-width:900px){.trust{grid-template-columns:minmax(0,1fr)}}
-.trust div{background:var(--card);border-radius:12px;padding:20px}
-.trust b{display:block;font-size:17px;margin-bottom:4px}
-.trust p{margin:0;color:var(--mu);font-size:15px}
-</style>
-<section class="how sec" id="how">
-  <div class="w">
-    <h2>Input in, finished material out.</h2>
-    <p class="intro">Everything happens on this page. No prompts to write, no tools to juggle.</p>
-    <div class="hs">
-      <div><span class="dot"><svg class="ic" viewBox="0 0 24 24"><path d="M4 21V5h10v16 M14 9h6v12 M7 9h2 M7 13h2 M7 17h2 M2 21h20"/></svg></span><h3>Describe your business</h3><p>What you sell, who buys it, how you sound, and the proof you can stand behind. Once.</p></div>
-      <div><span class="dot"><svg class="ic" viewBox="0 0 24 24"><path d="M4 4h7v7H4z M13 4h7v7h-7z M4 13h7v7H4z M13 13h7v7h-7z"/></svg></span><h3>Pick what you need</h3><p>Any of 198 content types, from a Performance Max asset group to a press release. Add a topic or paste your notes.</p></div>
-      <div><span class="dot"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z M13 7l4 4"/></svg></span><h3>Perfect it in the studio</h3><p>Every asset gets its own field with a live character counter. Edit by hand, or ask the assistant to rewrite, shorten, translate or turn it into another format.</p></div>
-    </div>
-    <div class="trust">
-      <div><b>Your brief stays yours.</b><p>Your company details and drafts are saved on your device and sent only when you generate or edit with the assistant.</p></div>
-      <div><b>No invented facts.</b><p>techne writes from the proof points you give it. Where a number or quote is missing, it marks the gap instead of making one up.</p></div>
-      <div><b>Made with AI, checked by you.</b><p>techne writes with AI. Every draft is a draft: read it, change it and approve it before it goes out.</p></div>
-    </div>
+<section class="w sec" style="padding-top:0">
+  <h2>How it works</h2>
+  <p class="k">Three steps, one screen.</p>
+  <div class="steps3">
+    <div><span class="dot"><svg class="ic" viewBox="0 0 24 24"><path d="M4 21V5h10v16 M14 9h6v12 M7 9h2 M7 13h2 M7 17h2 M2 21h20"/></svg></span><h3>Describe your business</h3><p>Once. Every piece starts from it.</p></div>
+    <div><span class="dot"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h12v8H8l-4 3z M10 15v1h6l4 3v-9h-2"/></svg></span><h3>Ask in the chat</h3><p>"Google ads for our spring sale."</p></div>
+    <div><span class="dot"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z M13 7l4 4"/></svg></span><h3>Edit and export</h3><p>Every asset in its own field, with live limits.</p></div>
   </div>
 </section>
 
-<style>
-.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-@media(max-width:1000px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.plans{grid-template-columns:minmax(0,1fr)}}
-.pl{border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:10px;background:var(--card)}
-.pl.hot{border:2px solid var(--p);position:relative}
-.pl.hot::before{content:"Most popular";position:absolute;top:-12px;left:20px;background:var(--gold);color:#3a1534;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px}
-.pl h3{font-size:19px}
-.pl .pr,.dwy .pr{font-size:40px;font-weight:700;line-height:1;color:var(--pa);margin:0}.pr small{font-size:15px;color:var(--mu);font-weight:500}
-.pl>p{margin:0;color:var(--mu);font-size:14px}
-.pl ul{margin:0;padding:0;list-style:none;display:grid;gap:7px;font-size:14px}
-.pl li{display:flex;gap:8px}.pl li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--gold);margin-top:7px}
-.pl .btn{margin-top:auto}
-.dwy{margin-top:16px;background:var(--band);color:#fff;border-radius:12px;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:center}
-@media(max-width:760px){.dwy{grid-template-columns:minmax(0,1fr)}}
-.dwy h3{font-size:clamp(22px,2.4vw,28px)}.dwy p{margin:8px 0 0;color:#f0dcec;max-width:62ch}
-.dwy .pr{color:var(--gold)}.dwy .pr small{color:#ead3e6}
-.fine{font-size:13px;color:var(--mu);margin:16px 0 0}
-</style>
-<section class="w sec" id="pricing">
-  <h2>Pricing that grows with your output.</h2>
-  <p class="intro">Every plan has all 198 content types and the studio. Plans differ in how much you make and for how many brands. A short piece uses 1 credit; long-form pieces like blog posts, asset groups and strategy documents use 3. Edits in the studio are free.</p>
+<section class="w sec" id="pricing" style="padding-top:0">
+  <h2>Pricing</h2>
+  <p class="k">Every plan: all 198 types, the studio and the assistant.</p>
   <div class="plans" id="plans"></div>
-  <div class="dwy">
-    <div><h3>Done with you</h3><p>For volume and quality without the work. A senior B2B marketer sets up your brief, reviews and edits every piece techne writes, and hands you a ready-to-publish monthly content plan.</p></div>
-    <div><p class="pr">$490<small> / month</small></p><a class="btn p" style="margin-top:12px;background:var(--gold);border-color:var(--gold);color:#3a1534" href="https://iliaparaskevopoulos.com">Book a call</a></div>
-  </div>
-  <p class="fine">Prices in USD, excluding VAT. Annual billing: two months free. Unused credits do not roll over.</p>
+  <div class="dwy"><div><b>Done with you</b><span>We review and edit every piece. $490 / month.</span></div><a class="btn gd" href="https://iliaparaskevopoulos.com">Book a call</a></div>
+  <p class="fine">USD, excl. VAT. Short piece 1 credit, long-form 3. Annual billing: 2 months free.</p>
 </section>
+<footer class="w foot"><span>techne · AI Lab of Ilia Paraskevopoulos · Content is generated with AI</span><span><a href="https://iliaparaskevopoulos.github.io/topoi/">Topoi</a><a href="https://iliaparaskevopoulos.github.io/hexis/">Hexis</a><a href="https://iliaparaskevopoulos.com">iliaparaskevopoulos.com</a></span></footer>
+</div>
 
 <style>
-.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:32px;font-size:14px;color:var(--mu);border-top:1px solid var(--line)}
-.foot nav{display:flex;gap:18px;flex-wrap:wrap}
-.foot a{color:var(--mu);text-decoration:none}.foot a:hover{color:var(--pa)}
-</style>
-<footer class="w foot">
-  <span>techne is part of Ilia Paraskevopoulos's AI Lab. Content is generated with AI. Platform limits checked December 2026.</span>
-  <nav><a href="https://iliaparaskevopoulos.github.io/topoi/">Topoi</a><a href="https://iliaparaskevopoulos.github.io/hexis/">Hexis</a><a href="https://iliaparaskevopoulos.com">iliaparaskevopoulos.com</a></nav>
-</footer>
-
-<style>
-.st{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;grid-template-rows:auto minmax(0,1fr)}
-.st[hidden]{display:none}
-.sth{background:var(--band);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:10px clamp(12px,3vw,24px)}
-.sth .btn,.sth select{min-height:38px;padding:6px 12px;font-size:13px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:#fff;border-radius:8px;font-weight:600}
-.mob{display:none!important}
-@media(max-width:900px){.mob{display:inline-flex!important}}
-.sth select option,.sth select optgroup{color:#1f1a1e;background:#fff}
-.stt{flex:1 1 220px}.stt b{display:block;font-size:16px;line-height:1.25}.stt span{font-size:12.5px;color:#ead3e6}
-.stat{font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.14);border:0;color:#fff}
-.stat.bad{background:#c0362c;cursor:pointer}
-.sta{display:flex;flex-wrap:wrap;gap:6px}
-.stb{display:grid;grid-template-columns:minmax(0,1fr) 380px;min-height:0}
-.stf{overflow:auto;padding:22px clamp(12px,3vw,32px) 80px}
-.stc{border-left:1px solid var(--line);display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;min-height:0;background:var(--tint)}
-.stc h3{font-size:15px;padding:14px 16px 0}
-@media(max-width:900px){.st{display:block;overflow:auto}.stb{display:block}.stf{overflow:visible;padding-bottom:24px}.stc{border-left:0;border-top:1px solid var(--line)}.msgs{max-height:55vh}}
-.fb{max-width:860px;margin:0 auto 18px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.app{position:fixed;inset:0;z-index:30;display:grid;grid-template-rows:56px minmax(0,1fr);background:var(--bg)}
+.app[hidden]{display:none}
+.ab{display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:1px solid var(--line);background:var(--card)}
+.ab .brand{font-size:19px;color:var(--ink)}.ab .brand svg{width:26px;height:26px}
+.ab .sp{flex:1}
+.abtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 13px;min-height:36px;font-size:13.5px;font-weight:600;cursor:pointer;max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.abtn:hover{border-color:var(--pa)}
+.abtn.on{background:var(--p);border-color:var(--p);color:#fff}
+.tabs{display:none;gap:4px}
+.aw{display:grid;grid-template-columns:minmax(320px,420px) minmax(0,1fr);min-height:0}
+.chat{display:grid;grid-template-rows:minmax(0,1fr) auto;border-right:1px solid var(--line);background:var(--tint);min-height:0}
+.canvas{overflow:auto;min-height:0}
+@media(max-width:860px){.aw{grid-template-columns:minmax(0,1fr)}.aw[data-tab=chat] .canvas,.aw[data-tab=content] .chat{display:none}.tabs{display:flex}.ab .hide-s{display:none}}
+.msgs{overflow:auto;padding:20px 18px 8px;display:flex;flex-direction:column;gap:14px;overscroll-behavior:contain}
+.m{font-size:14.5px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.m.u{align-self:flex-end;max-width:88%;background:var(--p);color:#fff;padding:9px 14px;border-radius:18px 18px 4px 18px}
+.m.a{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;align-items:start}
+.av{width:26px;height:26px;border-radius:50%;background:var(--p);display:grid;place-items:center}
+.av i{width:9px;height:9px;border-radius:50%;background:var(--gold)}
+.m.wait .tx{color:var(--mu)}
+.dots::after{content:"";display:inline-block;width:1.2em;text-align:left;animation:dots 1.2s steps(4) infinite}
+@keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+.card{margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:10px;white-space:normal}
+.card label{display:grid;gap:4px;font-size:12.5px;font-weight:600;color:var(--mu)}
+.card input,.card textarea,.card select{width:100%;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-weight:400;min-height:40px}
+.card textarea{resize:vertical}
+.card details summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--pa);min-height:32px;display:flex;align-items:center}
+.card details[open]{display:grid;gap:10px}
+.card .row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.lnk{border:0;background:none;color:var(--pa);font-weight:700;cursor:pointer;padding:6px 0;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer;font-size:13.5px;font-weight:500;color:var(--ink)}
+.chip:hover{border-color:var(--p)}
+.chip[aria-pressed=true]{background:var(--p);border-color:var(--p);color:#fff}
+.sum{display:flex;align-items:center;gap:10px;font-size:14px}.sum b{flex:1}
+.cmp{padding:10px 14px 14px}
+.box{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:8px 8px 8px 14px;display:grid;gap:6px;box-shadow:0 4px 18px -10px rgba(60,0,60,.25)}
+.box:focus-within{border-color:var(--pa)}
+.pill{justify-self:start;display:inline-flex;align-items:center;gap:6px;background:var(--tint);border-radius:999px;padding:3px 4px 3px 10px;font-size:12.5px;font-weight:600;color:var(--pa)}
+.pill button{border:0;background:none;width:26px;height:26px;border-radius:50%;cursor:pointer;color:var(--mu);font-size:15px}
+.box textarea{border:0;outline:0;background:none;resize:none;font-size:16px;line-height:1.45;min-height:26px;max-height:160px;padding:4px 0}
+.brow{display:flex;justify-content:space-between;align-items:center}
+.fmt{border:0;background:none;color:var(--mu);font-weight:600;font-size:13px;cursor:pointer;min-height:36px;padding:0 6px;border-radius:8px}.fmt:hover{color:var(--pa);background:var(--tint)}
+.send{width:38px;height:38px;border-radius:50%;border:0;background:var(--p);color:#fff;display:grid;place-items:center;cursor:pointer}
+.send:disabled{opacity:.4;cursor:default}.send svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.empty{height:100%;display:grid;place-items:center;padding:24px;text-align:center}
+.empty h2{font-size:clamp(22px,2.6vw,30px);color:var(--pa);margin-bottom:8px}
+.empty p{color:var(--mu);margin:0 0 22px}
+.pop{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;max-width:760px;margin:0 auto}
+.pop button{display:grid;gap:8px;justify-items:start;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:14px;cursor:pointer;font-size:14px;font-weight:600;min-height:92px}
+.pop button:hover{border-color:var(--p)}
+.ch{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:12px clamp(14px,3vw,28px)}
+.ch .tt{flex:1 1 200px}.ch .tt b{display:block;font-size:17px}.ch .tt span{font-size:12.5px;color:var(--mu)}
+.stat{border:0;border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:700;background:var(--tint);color:var(--pa);cursor:default;min-height:32px}
+.stat.bad{background:var(--red);color:#fff;cursor:pointer}
+.mini{border:1px solid var(--line);background:var(--bg);border-radius:8px;font-size:12.5px;font-weight:600;padding:5px 11px;min-height:34px;cursor:pointer;color:var(--ink)}
+.mini:hover{border-color:var(--pa)}.mini:disabled{opacity:.4;cursor:default}
+.flds{padding:20px clamp(14px,3vw,28px) 60px;display:grid;gap:14px;max-width:900px}
+.fb{border:1px solid var(--line);border-radius:12px;background:var(--card)}
 .fb.bad{border-color:var(--red)}
-.fh{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}
-.fh h4{font-size:15px;letter-spacing:0}.spec{font-size:12.5px;color:var(--mu)}
+.fh{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}
+.fh h4{font-size:14.5px;letter-spacing:0}.spec{font-size:12px;color:var(--mu)}
 .fa{margin-left:auto;display:flex;gap:6px}
-.mini{border:1px solid var(--line);background:var(--bg);border-radius:6px;font-size:12.5px;font-weight:600;padding:4px 10px;min-height:32px;cursor:pointer;color:var(--ink)}
-.mini:hover{border-color:var(--pa)}
 .fi{padding:12px 14px;display:grid;gap:8px}
 .it{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:start}
 .it.one{grid-template-columns:minmax(0,1fr) auto}
-.it input,.it textarea{width:100%;font-size:15px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);min-height:40px;line-height:1.5}
+.it input,.it textarea{width:100%;font-size:15px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);min-height:40px;line-height:1.5}
 .it textarea{resize:vertical}
-.it input:focus,.it textarea:focus{outline:none;border-color:var(--pa);box-shadow:0 0 0 3px color-mix(in srgb,var(--pa) 20%,transparent)}
+.it input:focus,.it textarea:focus{outline:none;border-color:var(--pa)}
 .it.over input,.it.over textarea{border-color:var(--red)}
-.cnt{font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--mu);padding-top:10px;min-width:56px;text-align:right;white-space:nowrap}
+.cnt{font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--mu);padding-top:10px;min-width:52px;text-align:right;white-space:nowrap}
 .cnt.warn{color:var(--amber)}.cnt.over{color:var(--red)}
-.x{border:0;background:none;color:var(--mu);font-size:18px;line-height:1;width:32px;height:38px;cursor:pointer;border-radius:6px}.x:hover{background:var(--tint);color:var(--red)}
-.gi{border:1px dashed var(--line);border-radius:8px;padding:10px 12px;display:grid;gap:8px}
-.gih{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:700;color:var(--mu)}
-.gl{font-size:12.5px;font-weight:600;color:var(--mu);margin-bottom:-4px}
-.add{justify-self:start;border:1px dashed var(--pa);color:var(--pa);background:none;border-radius:6px;padding:6px 12px;font-weight:600;font-size:13px;cursor:pointer;min-height:36px}
-.msgs{overflow:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
-.m{max-width:92%;padding:9px 12px;border-radius:12px;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
-.m.u{align-self:flex-end;background:var(--p);color:#fff;border-bottom-right-radius:4px}
-.m.a{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:4px}
-.m.wait{color:var(--mu)}
-.qk{display:flex;gap:6px;flex-wrap:wrap;padding:8px 14px 0}
-.qk button{border:1px solid var(--line);background:var(--card);border-radius:999px;font-size:12.5px;font-weight:600;padding:5px 11px;min-height:32px;cursor:pointer}
-.qk button:hover{border-color:var(--pa)}
-.cf{display:flex;gap:8px;padding:10px 14px 14px;align-items:flex-end}
-.cf textarea{flex:1;min-height:44px;max-height:140px;resize:none;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.x{border:0;background:none;color:var(--mu);font-size:18px;line-height:1;width:30px;height:38px;cursor:pointer;border-radius:6px}.x:hover{color:var(--red)}
+.gi{border:1px dashed var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:6px}
+.gih{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;color:var(--mu)}
+.gl{font-size:12px;font-weight:600;color:var(--mu)}
+.add{justify-self:start;border:1px dashed var(--pa);color:var(--pa);background:none;border-radius:8px;padding:5px 12px;font-weight:600;font-size:13px;cursor:pointer;min-height:34px}
+.skel{display:grid;gap:12px}.skel i{display:block;height:44px;border-radius:10px;background:linear-gradient(90deg,var(--tint),var(--line),var(--tint));background-size:200% 100%;animation:sh 1.3s linear infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.modal{position:fixed;inset:0;z-index:60;background:rgba(20,8,20,.45);display:grid;place-items:center;padding:16px}
+.modal[hidden]{display:none}
+.mb{background:var(--card);border-radius:16px;width:min(720px,100%);max-height:86vh;display:grid;grid-template-rows:auto auto minmax(0,1fr);overflow:hidden}
+.mh{display:flex;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid var(--line)}.mh h3{flex:1;font-size:18px}
+.mf{padding:12px 18px;display:grid;gap:10px;border-bottom:1px solid var(--line)}
+.mf:empty{display:none}
+.mf input{width:100%;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.mf .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.mf .chip{flex:none}
+.ml{overflow:auto;padding:4px 10px 12px}
+.to{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 12px;align-items:center;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:10px 8px;cursor:pointer;color:var(--ink)}
+.to:hover{background:var(--tint)}.to strong{font-size:14.5px}.to small{grid-column:2;font-size:12px;color:var(--mu)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:99}
+.toast.on{opacity:1}
 </style>
-<div class="st" id="studio" hidden role="dialog" aria-modal="true" aria-label="Content studio">
-  <header class="sth">
-    <button class="btn" data-sa="close">← Back</button>
-    <div class="stt"><b id="stName">Studio</b><span id="stMeta"></span></div>
-    <button class="btn mob" data-sa="tochat">Assistant ↓</button>
-    <button class="stat" id="stat" data-sa="fix">All within limits</button>
-    <div class="sta">
-      <button class="btn" data-sa="undo" id="undo">Undo</button>
-      <select id="conv" aria-label="Convert to another content type"></select>
-      <button class="btn" data-sa="copyall">Copy all</button>
-      <button class="btn" data-sa="md">Download .md</button>
-      <button class="btn" data-sa="csv">Download .csv</button>
-    </div>
+<div class="app" id="app" hidden>
+  <header class="ab">
+    <a class="brand" href="#" aria-label="Back to the techne site"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="5" width="8" height="8" rx="2" fill="#702963" opacity=".45"/><rect x="2" y="16" width="8" height="8" rx="2" fill="#702963" opacity=".7"/><rect x="2" y="27" width="8" height="8" rx="2" fill="#702963"/><path d="M10 9c8 0 9 11 16 11M10 20h16M10 31c8 0 9-11 16-11" stroke="#702963" stroke-width="1.6" fill="none"/><circle cx="30" cy="20" r="8" fill="#e3b04b"/></svg><span>techne</span></a>
+    <span class="sp"></span>
+    <div class="tabs"><button class="abtn" data-tab="chat">Chat</button><button class="abtn" data-tab="content">Content</button></div>
+    <button class="abtn hide-s" id="brandBtn" data-a="brand">Your business</button>
+    <button class="abtn hide-s" data-a="lib">Library</button>
+    <button class="abtn" data-a="new">+ New</button>
   </header>
-  <div class="stb">
-    <div class="stf" id="fields"></div>
-    <aside class="stc" id="chat">
-      <h3>Assistant</h3>
-      <div class="msgs" id="msgs"></div>
-      <div class="qk" id="qk"></div>
-      <form class="cf" id="cf"><textarea id="ci" rows="1" placeholder="Ask for a change, or say: turn this into a LinkedIn carousel"></textarea><button class="btn p" id="send">Send</button></form>
-    </aside>
+  <div class="aw" id="aw" data-tab="chat">
+    <section class="chat" aria-label="Chat">
+      <div class="msgs" id="msgs" aria-live="polite"></div>
+      <form class="cmp" id="cmp">
+        <div class="box">
+          <div id="pillw"></div>
+          <textarea id="ci" rows="1" placeholder="Ask for any content…" aria-label="Message"></textarea>
+          <div class="brow"><button type="button" class="fmt" data-a="browse">+ Formats</button><button class="send" id="send" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M12 19V5 M5 12l7-7 7 7"/></svg></button></div>
+        </div>
+      </form>
+    </section>
+    <section class="canvas" id="canvas" aria-label="Content"></section>
   </div>
 </div>
+
+<div class="modal" id="modal" hidden><div class="mb" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="mh"><h3 id="mt">Formats</h3><button class="mini" data-a="mclose">Close</button></div><div class="mf" id="mf"></div><div class="ml" id="ml"></div></div></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script src="types.js"></script>
 <script>
 {
-/* Backend for the live site: a server endpoint that receives {prompt} and streams text back.
-   Leave empty to use the in-preview generator (when available). See README.md and worker/. */
+/* Live site: set to your backend URL, which receives {prompt, web} and streams text back. See README.md and worker/. */
 const TECHNE_API = '';
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const len = s => [...String(s ?? '')].length;
-const IND = ['B2B SaaS','Life sciences & pharma','Nutraceuticals & supplements','Industrial & manufacturing','Healthcare & medtech','Professional services','Consumer brand & e-commerce','Hospitality & real estate','Other'];
 const VOICES = ['Expert','Plain-spoken','Warm','Bold','Witty','Technical'];
 const LANGS = ['English','German','French','Italian','Spanish','Greek','Dutch'];
-const LENS = ['Short','Standard','Long'];
-const SAMPLE = {name:'Lumio',site:'lumio.example',cat:'Inventory forecasting software',sells:'Forecasts what each store will sell next month, so retailers stop over-ordering.',ind:'B2B SaaS',aud:'Operations leads at mid-size retailers',voice:['Expert','Plain-spoken'],proof:'Cuts overstock by about a fifth in the first quarter\nLive in two weeks, no data team needed',rivals:'Spreadsheets, ERP add-ons',lang:'English'};
-const BLANK = {name:'',site:'',cat:'',sells:'',ind:'B2B SaaS',aud:'',voice:['Plain-spoken'],proof:'',rivals:'',lang:'English'};
+const SAMPLE = {name:'Lumio',site:'lumio.example',cat:'Inventory forecasting software',sells:'Forecasts what each store will sell next month, so retailers stop over-ordering.',aud:'Operations leads at mid-size retailers',voice:['Expert','Plain-spoken'],proof:'Cuts overstock by about a fifth in the first quarter\nLive in two weeks, no data team needed',rivals:'Spreadsheets, ERP add-ons',lang:'English'};
+const BLANK = {name:'',site:'',cat:'',sells:'',aud:'',voice:['Plain-spoken'],proof:'',rivals:'',lang:'English'};
 const KIND = {r:['Ready to use','r'],i:['Copy + creative brief','i'],s:['Script','s'],t:['Strategy','t']};
 const GROUPS = window.TECHNE_GROUPS;
 const slugify = s => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-
 function pf(s){
   const [k, l, cnt, lim, kind, sub] = s.split('|');
   let min, max, gen;
@@ -367,31 +295,19 @@ function pf(s){
   return {k, l, min, max, gen, rec, mx, kind:kd, sub: kd === 'g' ? sub.split('/').map(x => { const [a, b, c, d] = x.split(':'); return {k:a, l:b, mx:+c || 0, kind:d || 't'}; }) : null};
 }
 const TYPES = window.TECHNE_TYPES.map(t => ({id:slugify(t[2]), g:t[0], p:t[1], n:t[2], k:t[3], d:t[4], fields:t[5].split(';').map(pf), c:t[6] || 1, w:!!t[7], x:t[8] || ''}));
-const byId = id => TYPES.find(t => t.id === id) || TYPES[0];
-
+const byId = id => TYPES.find(t => t.id === id);
+const lc = n => /^(LinkedIn|Google|Meta|Instagram|TikTok|YouTube|Facebook|Microsoft|Amazon|Apple|Snapchat|Pinterest|Reddit|X |Threads|Bluesky|Performance|Demand|SEO|SMS|WhatsApp|RFP|ROI|Advantage|FAQ)/.test(n) ? n : n[0].toLowerCase() + n.slice(1);
+const byName = n => { n = String(n || '').toLowerCase().trim(); return TYPES.find(t => lc(t.n) === n) || TYPES.find(t => n && (lc(t.n).includes(n) || n.includes(lc(t.n)))); };
+const POPULAR = ['linkedin-company-post','responsive-search-ad','performance-max-asset-group','instagram-or-facebook-reel','meta-single-image-ad','blog-post','sales-one-pager','newsletter'];
 const gIcon = g => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${(GROUPS.find(x => x[0] === g) || GROUPS[0])[2]}"/></svg>`;
 const tag = k => `<span class="tg ${KIND[k][1]}">${KIND[k][0]}</span>`;
-const specOf = f => {
-  const a = [];
-  if (f.kind === 'g') a.push(f.min === f.max ? `${f.max} items` : `${f.min}–${f.max} items`);
-  else if (f.max > 1) a.push(f.min === f.max ? `${f.max}` : `up to ${f.max}`);
-  if (f.mx) a.push(`max ${f.mx} characters`);
-  if (f.rec) a.push(`aim for ${f.rec}`);
-  if (f.kind === 'i') a.push('creative brief'); if (f.kind === 'v') a.push('script');
-  return a.join(' · ');
-};
-
-const PLANS = [
- ['Free','$0','forever','Try it on your own business.',['10 credits a month','1 company brief','All 198 content types','Studio and assistant'],'Start free'],
- ['Starter','$19','/ month','For a founder or solo marketer.',['100 credits a month','1 brand','Content library','Market research with sources'],'Choose Starter'],
- ['Growth','$49','/ month','For a marketing team that ships weekly.',['400 credits a month','3 brands','3 team seats','CSV export for ad managers'],'Choose Growth',1],
- ['Agency','$149','/ month','For agencies and freelancers with clients.',['1,500 credits a month','15 client brands','10 team seats','Priority generation'],'Choose Agency']
-];
+const specOf = f => { const a = []; if (f.kind === 'g') a.push(f.min === f.max ? `${f.max} items` : `${f.min}–${f.max} items`); else if (f.max > 1) a.push(f.min === f.max ? `${f.max}` : `up to ${f.max}`); if (f.mx) a.push(`max ${f.mx}`); if (f.rec) a.push(`aim ${f.rec}`); return a.join(' · '); };
+const PLANS = [['Free','$0','',['10 credits / month','1 brand'],'Start free'],['Starter','$19','/ mo',['100 credits / month','1 brand'],'Choose Starter'],['Growth','$49','/ mo',['400 credits / month','3 brands · 3 seats'],'Choose Growth',1],['Agency','$149','/ mo',['1,500 credits / month','15 brands · 10 seats'],'Choose Agency']];
 
 let S;
-const typ = () => byId(S.type);
+const T = () => S.piece && byId(S.piece.type);
 const voice = c => (c.voice.length ? c.voice.join(', ').toLowerCase() : 'plain-spoken');
-const valid = () => S.co.name.trim() && S.co.sells.trim() && S.co.aud.trim();
+const hasBrief = () => S.co.name.trim() && S.co.sells.trim() && S.co.aud.trim();
 
 /* ---------- prompts ---------- */
 function brief(){
@@ -400,7 +316,6 @@ function brief(){
 - Company: ${c.name}${c.site ? ' (' + c.site + ')' : ''}
 - Category: ${c.cat || 'not given'}
 - What we sell: ${c.sells}
-- Industry: ${c.ind}
 - Who we sell to: ${c.aud}
 - Voice: ${voice(c)}
 - Competitors and alternatives: ${c.rivals || 'not given'}
@@ -421,7 +336,7 @@ const RULES = () => `## Rules
 - Count characters carefully, spaces included. Every item must fit its limit.
 - Items in the same list must be clearly different from each other.
 - Never invent numbers, customers, quotes, awards or certifications. Where one is needed, write [needs proof].`;
-function genPrompt(t, notes){
+function genPrompt(t, topic, notes){
   return `You are techne, a senior marketer and copywriter who knows every platform's formats and limits. Write the deliverable below for this company.
 
 ${brief()}
@@ -430,9 +345,8 @@ ${brief()}
 ${t.d}. ${t.x}
 
 ## Input
-- Topic or goal: ${S.topic.trim() || 'Not given. Pick the strongest topic for these buyers.'}
-- Notes or material: ${(notes ?? S.notes).trim() || 'none'}
-- Length of long-form fields: ${S.len}
+- Topic or goal: ${String(topic || '').trim() || 'Not given. Pick the strongest topic for these buyers.'}
+- Notes or material: ${String(notes || '').trim() || 'none'}
 
 ## Output
 Return only one JSON object, with no code fences and no text before or after it, with exactly these keys:
@@ -441,36 +355,38 @@ ${schema(t)}
 
 ${RULES()}`;
 }
-function chatPrompt(msg){
-  const t = typ();
-  return `You are techne's editor, working with a marketer inside a content studio.
+function routePrompt(msg){
+  const t = T();
+  return `You are techne, a content assistant for marketers. The app has a chat on the left and the content canvas on the right.
 
 ${brief()}
 
-## Current piece: ${t.p}, ${t.n}
+${t ? `## Current piece on the canvas: ${t.p}, ${t.n}
 Field specs:
 ${schema(t)}
 
 Current content (JSON):
-${JSON.stringify(S.piece.content)}
+${JSON.stringify(S.piece.content)}` : '## The canvas is empty.'}
 
 Recent conversation:
-${S.chat.slice(-6).map(m => (m.r === 'u' ? 'User: ' : 'Editor: ') + m.t).join('\n') || 'none'}
+${S.chat.filter(m => m.t && !m.wait).slice(-6).map(m => (m.r === 'u' ? 'User: ' : 'techne: ') + m.t).join('\n') || 'none'}
 
-## The user now says
+## The user says
 "${msg}"
 
-## Decide and answer with one JSON object only, no code fences
-- To turn this into a different content type: {"action":"convert","to":"<exact name from the list below>","reply":"<one short sentence>"}
-- To change the content: {"action":"edit","reply":"<one or two short sentences on what you changed>","content":{<the full content, same keys>}}. Change only what the request touches.
-- To answer a question without changing anything: {"action":"answer","reply":"<answer>"}
+## Answer with one JSON object only, no code fences
+- To create new content: {"action":"create","type":"<exact name from the list>","topic":"<the topic or goal in a few words>","reply":"<one short sentence>"}
+${t ? `- To change the current piece: {"action":"edit","reply":"<one or two short sentences on what changed>","content":{<the full content, same keys>}}. Change only what the request touches.
+- To turn the current piece into another type: {"action":"convert","to":"<exact name from the list>","reply":"<one short sentence>"}
+` : ''}- To answer a question, or ask one short clarifying question: {"action":"answer","reply":"<text>"}
+If the user names a platform or format, pick that type.
 
 Content types: ${TYPES.map(x => x.n).join('; ')}
 
 ${RULES()}`;
 }
 
-/* ---------- AI calls: own backend, else in-preview generator ---------- */
+/* ---------- AI: own backend, else in-preview generator ---------- */
 const SP = window.claude?.use ? window.claude.use('sample') : Promise.resolve(null);
 const DP = window.claude?.use ? window.claude.use('downloads') : Promise.resolve(null);
 let ctrl = null;
@@ -490,7 +406,7 @@ async function ai(prompt, onText, web){
   return res.text || '';
 }
 function parseJSON(txt){
-  let s = String(txt).trim().replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/, '');
+  const s = String(txt).trim().replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/, '');
   try { return JSON.parse(s); } catch (e) {}
   const a = s.indexOf('{'), b = s.lastIndexOf('}');
   if (a >= 0 && b > a) { try { return JSON.parse(s.slice(a, b + 1)); } catch (e) {} }
@@ -506,315 +422,251 @@ function normalize(t, raw){
   }
   return o;
 }
-const errMsg = e => e && e.code === 'off' ? 'Generation is not switched on for this copy of techne yet.' : e && e.code === 'not_granted' ? 'Generation needs your permission. Try again and allow it.' : e && e.code === 'rate_limited' ? 'Too many requests right now. Wait a minute and try again.' : 'Something went wrong: ' + ((e && e.message) || 'please try again') + '.';
+const errMsg = e => e && e.code === 'off' ? 'Generation is not switched on for this copy of techne yet.' : e && e.code === 'not_granted' ? 'I need your permission to write. Try again and allow it.' : e && e.code === 'rate_limited' ? 'Too many requests right now. Try again in a minute.' : 'Something went wrong: ' + ((e && e.message) || 'please try again') + '.';
 
-/* ---------- builder ---------- */
-function steps(){
-  const lab = ['Company','Content','Create'], ok = !!valid();
-  $('#steps').innerHTML = lab.map((l, i) => `<li><button data-act="goto" data-v="${i + 1}" class="${S.step === i + 1 ? 'on' : ''}" ${i && !ok ? 'disabled' : ''} ${S.step === i + 1 ? 'aria-current="step"' : ''}><b>${i + 1}</b>${l}</button></li>`).join('');
-}
-function step1(){
+/* ---------- chat ---------- */
+function briefCard(){
   const c = S.co;
-  const f = (k, label, ph, area, cls, hint) => `<label class="${cls || ''}"><span>${label}${hint ? ` <span class="hint">${hint}</span>` : ''}</span>${area
-    ? `<textarea id="f-${k}" data-k="${k}" rows="2" placeholder="${esc(ph)}">${esc(c[k])}</textarea>`
-    : `<input id="f-${k}" data-k="${k}" type="text" value="${esc(c[k])}" placeholder="${esc(ph)}" autocomplete="off">`}</label>`;
-  const sel = (k, label, list) => `<label>${label}<select id="f-${k}" data-k="${k}">${list.map(x => `<option ${x === c[k] ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></label>`;
-  return `<h2 class="ph">Tell techne about your business</h2>
-  <p class="sub">Once is enough. Every piece techne writes starts from this brief.</p>
-  ${S.sample ? `<p class="samp">This is a sample business, so you can see how it works. <button data-act="clear">Clear and use mine</button></p>` : ''}
-  <div class="f">
-    ${f('name','Company name','Acme Analytics')}
-    ${f('site','Website','acme.com',0,'','optional')}
-    ${f('cat','Category','What you would be filed under, e.g. "payroll software"',0,'full')}
-    ${f('sells','What you sell, in one line','What it does, and for whom',1,'full')}
-    ${sel('ind','Industry',IND)}
-    ${f('aud','Who buys it','e.g. HR leads at 50–500 person firms')}
-    <div class="lab full"><span>Voice <span class="hint">pick up to three</span></span><div class="chips" id="voices">${chips()}</div></div>
-    ${f('proof','Proof points','One per line: results, customers, certifications',1,'full','real ones only, one per line')}
-    ${f('rivals','Competitors or alternatives','Separate with commas',0,'','optional')}
-    ${sel('lang','Content language',LANGS)}
-  </div>
-  <p class="err" id="err" hidden></p>
-  <div class="row"><span></span><button class="btn p" data-act="next">Next: pick your content →</button></div>`;
+  if (S.briefDone && hasBrief()) return `<div class="card"><div class="sum">${gIcon('brand')}<b>${esc(c.name)}${c.cat ? ' · ' + esc(c.cat) : ''}</b><button class="lnk" data-a="brief-edit">Edit</button></div></div>`;
+  const inp = (k, l, ph, area) => `<label>${l}${area ? `<textarea data-k="${k}" rows="2" placeholder="${esc(ph)}">${esc(c[k])}</textarea>` : `<input data-k="${k}" value="${esc(c[k])}" placeholder="${esc(ph)}" autocomplete="off">`}</label>`;
+  return `<div class="card" id="briefCard">
+    ${inp('name','Company','Acme Analytics')}
+    ${inp('sells','What you sell','What it does, and for whom',1)}
+    ${inp('aud','Who buys it','e.g. HR leads at 50–500 person firms')}
+    <label>Voice<div class="chips" id="voices">${VOICES.map(v => `<button type="button" class="chip" data-a="voice" data-v="${v}" aria-pressed="${c.voice.includes(v)}">${v}</button>`).join('')}</div></label>
+    ${inp('proof','Proof points, one per line','Real results, customers, certifications',1)}
+    <details><summary>More details</summary>${inp('site','Website','acme.com')}${inp('cat','Category','e.g. payroll software')}${inp('rivals','Competitors','Separate with commas')}<label>Language<select data-k="lang">${LANGS.map(l => `<option ${l === c.lang ? 'selected' : ''}>${l}</option>`).join('')}</select></label></details>
+    <div class="row"><button type="button" class="lnk" data-a="sample">Try a sample business</button><button type="button" class="btn p" data-a="brief-save">Save</button></div>
+  </div>`;
 }
-const chips = () => VOICES.map(v => `<button type="button" class="chip" data-act="voice" data-v="${v}" aria-pressed="${S.co.voice.includes(v)}">${v}</button>`).join('');
-
-function step2(){
-  const lib = library().slice(0, 4);
-  return `<h2 class="ph">What do you need?</h2>
-  <p class="sub">198 content types across 16 channels, each with its platform's fields and limits.</p>
-  ${lib.length ? `<div class="recent"><b>Continue where you left off</b>${lib.map(p => `<button data-act="open" data-v="${esc(p.id)}">${esc(byId(p.type).n)} · ${esc(p.co)}</button>`).join('')}</div>` : ''}
-  <input class="srch" id="q" type="search" placeholder="Search, e.g. Performance Max, reel, carousel, case study" value="${esc(S.q)}" aria-label="Search content types">
-  <div class="chips scroll" style="margin-top:10px" id="gf">${gchips()}</div>
-  <div class="tl" id="tl">${tlist()}</div>`;
+const pickCard = () => `<div class="card"><div class="chips">${POPULAR.map(id => `<button type="button" class="chip" data-a="pick" data-v="${id}">${esc(byId(id).n)}</button>`).join('')}<button type="button" class="chip" data-a="browse">All 198 →</button></div></div>`;
+function msgHtml(m, i){
+  if (m.r === 'u') return `<div class="m u">${esc(m.t)}</div>`;
+  const live = i === S.chat.length - 1 || !S.chat.slice(i + 1).some(x => x.card === m.card);
+  const card = m.card === 'brief' && live ? briefCard() : m.card === 'pick' && live ? pickCard() : '';
+  return `<div class="m a ${m.wait ? 'wait' : ''}"><span class="av"><i></i></span><div><div class="tx ${m.wait ? 'dots' : ''}">${esc(m.t)}</div>${card}</div></div>`;
 }
-const gchips = () => [['all','All']].concat(GROUPS.map(g => [g[0], g[1]])).map(g => `<button type="button" class="chip" data-act="grp" data-v="${g[0]}" aria-pressed="${S.g === g[0]}">${esc(g[1])}</button>`).join('');
-const match = (t, q) => !q || (t.n + ' ' + t.p + ' ' + t.d + ' ' + (GROUPS.find(g => g[0] === t.g) || [])[1]).toLowerCase().includes(q);
-function tlist(){
-  const q = S.q.trim().toLowerCase();
-  const list = TYPES.filter(t => (S.g === 'all' || t.g === S.g) && match(t, q));
-  return list.length ? list.map(t => `<button type="button" class="to" data-act="type" data-v="${t.id}" aria-pressed="${S.type === t.id}">${gIcon(t.g)}<strong>${esc(t.n)}</strong>${tag(t.k)}<small>${esc(t.p)} · ${esc(t.d)} · ${t.c} credit${t.c > 1 ? 's' : ''}</small></button>`).join('')
-    : '<p class="sub" style="padding:14px 4px">Nothing matches. Try another word.</p>';
+function paintChat(){ $('#msgs').innerHTML = S.chat.map(msgHtml).join(''); $('#msgs').scrollTop = 1e6; }
+function say(r, t, extra){ S.chat.push(Object.assign({r, t}, extra || {})); paintChat(); save(); }
+function unwait(){ S.chat = S.chat.filter(m => !m.wait); }
+function paintPill(){
+  const t = S.pending && byId(S.pending);
+  $('#pillw').innerHTML = t ? `<span class="pill">${esc(t.n)}<button type="button" data-a="unpick" aria-label="Remove format">×</button></span>` : '';
+  $('#ci').placeholder = t ? 'What is it about? Optional, press send' : 'Ask for any content…';
+}
+function welcome(){
+  S.chat = [];
+  if (!hasBrief() || !S.briefDone) S.chat.push({r:'a', t:"Hi, I'm techne. First, tell me about your business.", card:'brief'});
+  else S.chat.push({r:'a', t:`What should we make for ${S.co.name}? Pick a format or just describe it.`, card:'pick'});
 }
 
-function step3(){
-  const t = typ();
-  return `<div class="sel">${gIcon(t.g)}<div><strong>${esc(t.n)}</strong><span>${esc(t.p)} · ${esc(t.d)}</span></div><button class="lnk" data-act="goto" data-v="2">Change</button></div>
-  <ul class="get" aria-label="What you will get">${t.fields.map(f => `<li><b>${esc(f.l)}</b>${specOf(f) ? ' · ' + esc(specOf(f)) : ''}</li>`).join('')}</ul>
-  <div class="f">
-    <label class="full"><span>Topic or goal <span class="hint">optional, techne picks one if empty</span></span><textarea id="f-topic" data-s="topic" rows="2" placeholder="e.g. Spring campaign for our new forecasting dashboard">${esc(S.topic)}</textarea></label>
-    <label class="full"><span>Notes or material <span class="hint">optional: an article, interview notes, an offer, a URL to promote</span></span><textarea id="f-notes" data-s="notes" rows="3" placeholder="Anything techne should use">${esc(S.notes)}</textarea></label>
-    <div class="lab full"><span>Length of long texts</span><div class="chips">${LENS.map(l => `<button type="button" class="chip" data-act="len" data-v="${l}" aria-pressed="${S.len === l}">${l}</button>`).join('')}</div></div>
-  </div>
-  <div class="row"><button class="btn g" data-act="goto" data-v="1">← Edit business</button><button class="btn p" data-act="gen" id="gen">Generate · ${t.c} credit${t.c > 1 ? 's' : ''}</button></div>
-  <div id="out">${progHtml()}</div>
-  <p class="disc">Written with AI. Check facts and claims before you publish.</p>`;
-}
-function progHtml(){
-  if (S.busy === 'gen') return `<div class="prog"><div class="bar"><i></i></div><span id="pn">Writing your ${esc(typ().n.toLowerCase())}…</span><button class="btn" data-act="stop">Stop</button></div>`;
-  if (S.msg) return `<div class="prog"><span>${esc(S.msg)}</span>${S.msgRaw ? '' : ''}<button class="btn" data-act="gen">Try again</button><button class="btn" data-act="copyp">Copy the brief</button></div>`;
-  if (S.piece && S.piece.type === S.type) return `<div class="prog"><span>Your draft is ready.</span><button class="btn p" data-act="studio">Open the studio</button></div>`;
-  return '';
-}
-function render(){
-  if (S.step > 1 && !valid()) S.step = 1;
-  steps();
-  $('#pane').innerHTML = S.step === 1 ? step1() : S.step === 2 ? step2() : step3();
-}
-const paintOut = () => { const o = $('#out'); if (o) o.innerHTML = progHtml(); const g = $('#gen'); if (g) g.disabled = !!S.busy; };
-
-async function generate(t, notes){
-  t = t || typ(); S.type = t.id; S.busy = 'gen'; S.msg = '';
-  if (S.studio) addMsg('a', `Writing a ${t.n.toLowerCase()} from this piece…`, true); else paintOut();
+async function send(text){
+  text = text.trim();
+  if (S.busy) return;
+  if (!hasBrief() || !S.briefDone) { say('a', 'Fill in your business first, so everything sounds like you.', {card:'brief'}); return; }
+  if (S.pending) { const t = byId(S.pending); say('u', text ? `${t.n}: ${text}` : `Make a ${lc(t.n)}`); S.pending = null; paintPill(); return generate(t, text); }
+  if (!text) return;
+  say('u', text); S.busy = true; busyUI();
+  S.chat.push({r:'a', t:'Thinking', wait:true}); paintChat();
   try {
-    const txt = await ai(genPrompt(t, notes), out => { const p = $('#pn'); if (p) p.textContent = `Writing your ${t.n.toLowerCase()}… ${out.length.toLocaleString()} characters`; }, t.w);
-    const raw = parseJSON(txt);
+    const raw = parseJSON(await ai(routePrompt(text)));
+    S.busy = false; unwait();
+    if (!raw) throw {message:'I could not read my own answer, please ask again'};
+    if (raw.action === 'create' || raw.action === 'convert') {
+      const to = byName(raw.type || raw.to);
+      if (!to) { say('a', 'I could not match that to a format. Pick one below.', {card:'pick'}); return; }
+      if (raw.reply) say('a', raw.reply);
+      return raw.action === 'convert' ? generate(to, S.piece.topic || '', 'Adapt this source content:\n' + plain()) : generate(to, raw.topic || text);
+    }
+    if (raw.action === 'edit' && raw.content && T()) { pushHist(); S.piece.content = normalize(T(), raw.content); S.piece.at = Date.now(); paintCanvas(); setTab('content'); }
+    say('a', raw.reply || 'Done.');
+  } catch (e) { S.busy = false; unwait(); say('a', errMsg(e)); }
+  finally { busyUI(); save(); }
+}
+async function generate(t, topic, notes){
+  S.busy = true; S.gen = t.id; busyUI(); setTab('content');
+  S.chat.push({r:'a', t:`Writing your ${lc(t.n)}`, wait:true}); paintChat(); paintCanvas();
+  try {
+    const raw = parseJSON(await ai(genPrompt(t, topic, notes), null, t.w));
     if (!raw) throw {message:'the draft came back in the wrong format, please try again'};
     pushHist();
-    S.piece = {id:S.piece && S.studio ? S.piece.id : 'p' + Date.now(), type:t.id, co:S.co.name, at:Date.now(), content:normalize(t, raw)};
-    S.chat = S.studio ? S.chat : [];
-    if (raw._assumed) S.chat.push({r:'a', t:'Assumed: ' + raw._assumed});
-    S.busy = false; save(); openStudio();
-    if (S.studio) { dropWait(); addMsg('a', `Done. This is now a ${t.n}.`); }
-  } catch (e) {
-    S.busy = false;
-    if (ctrl && ctrl.signal.aborted) S.msg = 'Stopped.'; else S.msg = errMsg(e);
-    if (S.studio) { dropWait(); addMsg('a', S.msg); } else paintOut();
-  }
+    S.piece = {id:'p' + Date.now(), type:t.id, co:S.co.name, topic:topic || '', at:Date.now(), content:normalize(t, raw)};
+    S.busy = false; S.gen = null; unwait();
+    const n = overCount();
+    say('a', `Here's your ${lc(t.n)}. ${n ? `${n} item${n > 1 ? 's are' : ' is'} over the limit, marked in red. Say "fix" or click the red badge.` : 'Everything fits its limits.'}` + (raw._assumed ? `\nAssumed: ${raw._assumed}` : ''));
+  } catch (e) { S.busy = false; S.gen = null; unwait(); say('a', ctrl && ctrl.signal.aborted ? 'Stopped.' : errMsg(e)); }
+  finally { busyUI(); paintCanvas(); save(); }
 }
+function busyUI(){ $('#send').disabled = !!S.busy; }
 
-/* ---------- studio ---------- */
-function openStudio(){
-  S.studio = true; $('#studio').hidden = false; document.body.style.overflow = 'hidden';
-  paintStudio(); paintChat();
-}
-function closeStudio(){ S.studio = false; $('#studio').hidden = true; document.body.style.overflow = ''; render(); }
-function paintStudio(){
-  const t = typ();
-  $('#stName').textContent = t.n;
-  $('#stMeta').textContent = `${t.p} · ${S.piece.co || S.co.name} · edits save on this device`;
-  $('#fields').innerHTML = t.fields.map(fieldHtml).join('');
-  $('#undo').disabled = !S.hist.length;
-  status();
-}
-const rows = (f, v) => Math.min(f.kind === 'm' ? 18 : 10, Math.max(f.kind === 'm' ? 10 : f.kind === 'i' || f.kind === 'v' ? 4 : f.kind === 'l' ? 3 : 1, Math.ceil(len(v) / 64) + (String(v).split('\n').length - 1)));
-function inputHtml(kind, mx, v, attrs){
-  const long = kind !== 't' || mx > 90;
-  return long ? `<textarea ${attrs} rows="${rows({kind}, v)}">${esc(v)}</textarea>` : `<input ${attrs} value="${esc(v)}">`;
-}
-const cnt = (v, mx, rec) => { const n = len(v); const c = mx && n > mx ? 'over' : rec && n > rec ? 'warn' : ''; return `<span class="cnt ${c}">${mx ? n + '/' + mx : n}</span>`; };
+/* ---------- canvas ---------- */
+const rows = (kind, v) => Math.min(kind === 'm' ? 18 : 10, Math.max(kind === 'm' ? 10 : kind === 'i' || kind === 'v' ? 4 : kind === 'l' ? 3 : 1, Math.ceil(len(v) / 64) + (String(v).split('\n').length - 1)));
+const inputHtml = (kind, mx, v, attrs) => (kind !== 't' || mx > 90) ? `<textarea ${attrs} rows="${rows(kind, v)}">${esc(v)}</textarea>` : `<input ${attrs} value="${esc(v)}">`;
+const cnt = (v, mx, rec) => { const n = len(v); return `<span class="cnt ${mx && n > mx ? 'over' : rec && n > rec ? 'warn' : ''}">${mx ? n + '/' + mx : n}</span>`; };
 const cls = (v, mx) => mx && len(v) > mx ? 'over' : '';
-function fieldHtml(f){
-  const v = S.piece.content[f.k];
-  const head = `<div class="fh"><h4>${esc(f.l)}</h4><span class="spec">${esc(specOf(f))}</span><div class="fa"><button class="mini" data-sa="copyf" data-f="${f.k}">Copy</button><button class="mini" data-sa="redo" data-f="${f.k}">Rewrite</button></div></div>`;
-  let body = '';
-  if (f.kind === 'g') {
-    body = v.map((o, i) => `<div class="gi"><div class="gih"><span>${i + 1}</span>${v.length > f.min ? `<button class="x" data-sa="del" data-f="${f.k}" data-i="${i}" aria-label="Remove item ${i + 1}">×</button>` : ''}</div>${f.sub.map(s => `<div class="gl">${esc(s.l)}</div><div class="it one ${cls(o[s.k], s.mx)}">${inputHtml(s.kind, s.mx, o[s.k], `data-f="${f.k}" data-i="${i}" data-s="${s.k}" aria-label="${esc(s.l)} ${i + 1}"`)}${cnt(o[s.k], s.mx)}</div>`).join('')}</div>`).join('');
-    if (v.length < f.max) body += `<button class="add" data-sa="add" data-f="${f.k}">+ Add item</button>`;
-  } else if (f.max === 1) {
-    body = `<div class="it one ${cls(v, f.mx)}">${inputHtml(f.kind, f.mx, v, `data-f="${f.k}" data-i="-1" aria-label="${esc(f.l)}"`)}${cnt(v, f.mx, f.rec)}</div>`;
-  } else {
-    body = v.map((x, i) => `<div class="it ${cls(x, f.mx)}">${inputHtml(f.kind, f.mx, x, `data-f="${f.k}" data-i="${i}" aria-label="${esc(f.l)} ${i + 1}"`)}${cnt(x, f.mx, f.rec)}${v.length > f.min ? `<button class="x" data-sa="del" data-f="${f.k}" data-i="${i}" aria-label="Remove">×</button>` : '<span></span>'}</div>`).join('');
-    if (v.length < f.max) body += `<button class="add" data-sa="add" data-f="${f.k}">+ Add</button>`;
-  }
-  return `<section class="fb ${overIn(f) ? 'bad' : ''}" id="fb-${f.k}">${head}<div class="fi">${body}</div></section>`;
-}
 function overIn(f){
   const v = S.piece.content[f.k];
   if (f.kind === 'g') return v.reduce((n, o) => n + f.sub.filter(s => s.mx && len(o[s.k]) > s.mx).length, 0);
   if (f.max === 1) return f.mx && len(v) > f.mx ? 1 : 0;
   return v.filter(x => f.mx && len(x) > f.mx).length;
 }
-function status(){
-  const n = typ().fields.reduce((a, f) => a + overIn(f), 0), st = $('#stat');
-  st.textContent = n ? `${n} over the limit · Fix` : 'All within limits';
-  st.classList.toggle('bad', !!n); st.disabled = !n;
+const overCount = () => T() ? T().fields.reduce((a, f) => a + overIn(f), 0) : 0;
+function fieldHtml(f){
+  const v = S.piece.content[f.k];
+  let body = '';
+  if (f.kind === 'g') {
+    body = v.map((o, i) => `<div class="gi"><div class="gih"><span>${i + 1}</span>${v.length > f.min ? `<button class="x" data-a="del" data-f="${f.k}" data-i="${i}" aria-label="Remove item ${i + 1}">×</button>` : ''}</div>${f.sub.map(s => `<div class="gl">${esc(s.l)}</div><div class="it one ${cls(o[s.k], s.mx)}">${inputHtml(s.kind, s.mx, o[s.k], `data-f="${f.k}" data-i="${i}" data-s="${s.k}" aria-label="${esc(s.l)} ${i + 1}"`)}${cnt(o[s.k], s.mx)}</div>`).join('')}</div>`).join('');
+    if (v.length < f.max) body += `<button class="add" data-a="add" data-f="${f.k}">+ Add</button>`;
+  } else if (f.max === 1) body = `<div class="it one ${cls(v, f.mx)}">${inputHtml(f.kind, f.mx, v, `data-f="${f.k}" data-i="-1" aria-label="${esc(f.l)}"`)}${cnt(v, f.mx, f.rec)}</div>`;
+  else {
+    body = v.map((x, i) => `<div class="it ${cls(x, f.mx)}">${inputHtml(f.kind, f.mx, x, `data-f="${f.k}" data-i="${i}" aria-label="${esc(f.l)} ${i + 1}"`)}${cnt(x, f.mx, f.rec)}${v.length > f.min ? `<button class="x" data-a="del" data-f="${f.k}" data-i="${i}" aria-label="Remove">×</button>` : '<span></span>'}</div>`).join('');
+    if (v.length < f.max) body += `<button class="add" data-a="add" data-f="${f.k}">+ Add</button>`;
+  }
+  return `<section class="fb ${overIn(f) ? 'bad' : ''}" id="fb-${f.k}"><div class="fh"><h4>${esc(f.l)}</h4><span class="spec">${esc(specOf(f))}</span><div class="fa"><button class="mini" data-a="copyf" data-f="${f.k}">Copy</button><button class="mini" data-a="redo" data-f="${f.k}">Rewrite</button></div></div><div class="fi">${body}</div></section>`;
 }
-const QUICK = ['Make it punchier','More formal','Add urgency','Simpler language','Translate to German','Turn this into a LinkedIn carousel'];
-function paintChat(){
-  $('#qk').innerHTML = QUICK.map(q => `<button type="button" data-q="${esc(q)}">${esc(q)}</button>`).join('');
-  $('#msgs').innerHTML = (S.chat.length ? S.chat : [{r:'a', t:`Here is your ${typ().n.toLowerCase()}. Edit any field directly, or tell me what to change. I can also turn it into any other content type.`}]).map(m => `<div class="m ${m.r}">${esc(m.t)}</div>`).join('');
-  $('#msgs').scrollTop = 1e6;
-  const conv = $('#conv');
-  conv.innerHTML = '<option value="">Convert to…</option>' + GROUPS.map(g => `<optgroup label="${esc(g[1])}">${TYPES.filter(t => t.g === g[0] && t.id !== S.type).map(t => `<option value="${t.id}">${esc(t.n)}</option>`).join('')}</optgroup>`).join('');
+function paintCanvas(){
+  const c = $('#canvas');
+  if (S.gen) { const t = byId(S.gen); c.innerHTML = `<div class="ch"><div class="tt"><b>${esc(t.n)}</b><span>${esc(t.p)} · writing…</span></div><button class="mini" data-a="stop">Stop</button></div><div class="flds skel">${t.fields.slice(0, 6).map(() => '<i></i>').join('')}</div>`; return; }
+  if (!S.piece) { c.innerHTML = `<div class="empty"><div><h2>Your content appears here</h2><p>Pick a format, or describe what you need in the chat.</p><div class="pop">${POPULAR.map(id => { const t = byId(id); return `<button data-a="pick" data-v="${id}">${gIcon(t.g)}${esc(t.n)}</button>`; }).join('')}</div></div></div>`; return; }
+  const t = T(), n = overCount();
+  c.innerHTML = `<div class="ch"><div class="tt"><b>${esc(t.n)}</b><span>${esc(t.p)} · ${esc(S.piece.co || S.co.name)}</span></div>
+    <button class="stat ${n ? 'bad' : ''}" id="stat" data-a="fix">${n ? n + ' over limit · Fix' : 'All within limits'}</button>
+    <button class="mini" data-a="undo" ${S.hist.length ? '' : 'disabled'}>Undo</button><button class="mini" data-a="copyall">Copy all</button><button class="mini" data-a="csv">CSV</button><button class="mini" data-a="md">Markdown</button></div>
+    <div class="flds">${t.fields.map(fieldHtml).join('')}</div>`;
 }
-function addMsg(r, t, wait){ S.chat.push({r, t, wait}); const m = document.createElement('div'); m.className = 'm ' + r + (wait ? ' wait' : ''); m.textContent = t; $('#msgs').appendChild(m); $('#msgs').scrollTop = 1e6; }
-function dropWait(){ S.chat = S.chat.filter(m => !m.wait); paintChat(); }
-const plain = () => { const t = typ(), c = S.piece.content; return t.fields.map(f => { const v = c[f.k]; const items = f.kind === 'g' ? v.map((o, i) => `${i + 1}. ` + f.sub.map(s => `${s.l}: ${o[s.k]}`).join(' | ')) : f.max === 1 ? [v] : v.map((x, i) => `${i + 1}. ${x}`); return `${f.l}\n${items.join('\n')}`; }).join('\n\n'); };
-
-async function chat(msg){
-  if (S.busy) return;
-  addMsg('u', msg); addMsg('a', 'Working on it…', true); S.busy = 'chat'; $('#send').disabled = true;
-  try {
-    const raw = parseJSON(await ai(chatPrompt(msg)));
-    S.busy = false; dropWait();
-    if (!raw) throw {message:'I could not read my own answer, please ask again'};
-    if (raw.action === 'convert') {
-      const to = TYPES.find(t => t.n.toLowerCase() === String(raw.to || '').toLowerCase()) || TYPES.find(t => t.n.toLowerCase().includes(String(raw.to || '').toLowerCase().slice(0, 18)));
-      if (!to) { addMsg('a', 'I could not find that content type. Pick it from "Convert to…".'); return; }
-      addMsg('a', raw.reply || `Turning this into a ${to.n}.`);
-      convert(to); return;
-    }
-    if (raw.action === 'edit' && raw.content) { pushHist(); S.piece.content = normalize(typ(), raw.content); S.piece.at = Date.now(); save(); paintStudio(); }
-    addMsg('a', raw.reply || 'Done.');
-  } catch (e) { S.busy = false; dropWait(); addMsg('a', errMsg(e)); }
-  finally { $('#send').disabled = false; save(); }
-}
-function convert(to){ const notes = 'Source content to adapt:\n' + plain(); generate(to, notes); }
-function pushHist(){ if (!S.piece) return; S.hist.push(JSON.stringify({type:S.piece.type, content:S.piece.content})); if (S.hist.length > 30) S.hist.shift(); }
-function undo(){ const h = S.hist.pop(); if (!h) return; const o = JSON.parse(h); S.piece.type = o.type; S.type = o.type; S.piece.content = o.content; save(); paintStudio(); paintChat(); toast('Undone'); }
-
-function exportMd(){ const t = typ(), c = S.piece.content; return `# ${t.n} · ${S.piece.co || S.co.name}\n\n` + t.fields.map(f => { const v = c[f.k]; return `## ${f.l}\n\n` + (f.kind === 'g' ? v.map((o, i) => `### ${i + 1}\n` + f.sub.map(s => `- **${s.l}:** ${o[s.k]}`).join('\n')).join('\n\n') : f.max === 1 ? v : v.map(x => '- ' + x).join('\n')); }).join('\n\n') + '\n'; }
+function status(){ const n = overCount(), st = $('#stat'); if (!st) return; st.textContent = n ? n + ' over limit · Fix' : 'All within limits'; st.classList.toggle('bad', !!n); }
+const plain = () => { const t = T(), c = S.piece.content; return t.fields.map(f => { const v = c[f.k]; const items = f.kind === 'g' ? v.map((o, i) => `${i + 1}. ` + f.sub.map(s => `${s.l}: ${o[s.k]}`).join(' | ')) : f.max === 1 ? [v] : v.map((x, i) => `${i + 1}. ${x}`); return `${f.l}\n${items.join('\n')}`; }).join('\n\n'); };
+function pushHist(){ if (!S.piece) return; S.hist.push(JSON.stringify(S.piece)); if (S.hist.length > 30) S.hist.shift(); }
+function undo(){ const h = S.hist.pop(); if (!h) return; S.piece = JSON.parse(h); paintCanvas(); save(); toast('Undone'); }
+function exportMd(){ const t = T(), c = S.piece.content; return `# ${t.n} · ${S.piece.co}\n\n` + t.fields.map(f => { const v = c[f.k]; return `## ${f.l}\n\n` + (f.kind === 'g' ? v.map((o, i) => `### ${i + 1}\n` + f.sub.map(s => `- **${s.l}:** ${o[s.k]}`).join('\n')).join('\n\n') : f.max === 1 ? v : v.map(x => '- ' + x).join('\n')); }).join('\n\n') + '\n'; }
 function exportCsv(){
-  const t = typ(), c = S.piece.content, q = s => '"' + String(s ?? '').replace(/"/g, '""') + '"', rowsOut = [['Field','Item','Part','Text','Characters','Limit']];
-  t.fields.forEach(f => { const v = c[f.k];
-    if (f.kind === 'g') v.forEach((o, i) => f.sub.forEach(s => rowsOut.push([f.l, i + 1, s.l, o[s.k], len(o[s.k]), s.mx || ''])));
-    else (f.max === 1 ? [v] : v).forEach((x, i) => rowsOut.push([f.l, i + 1, '', x, len(x), f.mx || '']));
-  });
-  return rowsOut.map(r => r.map(q).join(',')).join('\n');
+  const t = T(), c = S.piece.content, q = s => '"' + String(s ?? '').replace(/"/g, '""') + '"', out = [['Field','Item','Part','Text','Characters','Limit']];
+  t.fields.forEach(f => { const v = c[f.k]; if (f.kind === 'g') v.forEach((o, i) => f.sub.forEach(s => out.push([f.l, i + 1, s.l, o[s.k], len(o[s.k]), s.mx || '']))); else (f.max === 1 ? [v] : v).forEach((x, i) => out.push([f.l, i + 1, '', x, len(x), f.mx || ''])); });
+  return out.map(r => r.map(q).join(',')).join('\n');
 }
-const fname = ext => (S.co.name + '-' + typ().n).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + ext;
+const fname = ext => (S.piece.co + '-' + T().n).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + ext;
 async function download(data, ext, mime){
   const d = await Promise.race([DP, new Promise(r => setTimeout(() => r(null), 1500))]);
   if (d) { try { await d.save({filename:fname(ext), data}); } catch (e) { toast('Download cancelled'); } return; }
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], {type:mime})); a.download = fname(ext); document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], {type:mime})); a.download = fname(ext); document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
 }
 
-/* ---------- storage ---------- */
+/* ---------- modals ---------- */
+function openModal(kind){
+  S.modal = kind; $('#modal').hidden = false;
+  if (kind === 'browse') {
+    $('#mt').textContent = 'All formats';
+    $('#mf').innerHTML = `<input type="search" id="mq" placeholder="Search 198 formats" aria-label="Search formats" value="${esc(S.q)}"><div class="chips">${[['all','All']].concat(GROUPS.map(g => [g[0], g[1]])).map(g => `<button type="button" class="chip" data-a="mg" data-v="${g[0]}" aria-pressed="${S.g === g[0]}">${esc(g[1])}</button>`).join('')}</div>`;
+    paintList(); setTimeout(() => $('#mq').focus(), 30);
+  } else if (kind === 'lib') {
+    $('#mt').textContent = 'Library'; $('#mf').innerHTML = '';
+    const lib = library();
+    $('#ml').innerHTML = lib.length ? lib.map(p => { const t = byId(p.type); return t ? `<button class="to" data-a="open" data-v="${esc(p.id)}">${gIcon(t.g)}<strong>${esc(t.n)}</strong><span class="tg r">${esc(p.co)}</span><small>${esc(p.topic || t.p)} · ${new Date(p.at).toLocaleDateString()}</small></button>` : ''; }).join('') : '<p style="padding:16px;color:var(--mu)">Nothing saved yet.</p>';
+  }
+}
+function paintList(){
+  const q = S.q.trim().toLowerCase();
+  const list = TYPES.filter(t => (S.g === 'all' || t.g === S.g) && (!q || (t.n + ' ' + t.p + ' ' + t.d).toLowerCase().includes(q)));
+  $('#ml').innerHTML = list.map(t => `<button class="to" data-a="pick" data-v="${t.id}">${gIcon(t.g)}<strong>${esc(t.n)}</strong>${tag(t.k)}<small>${esc(t.p)} · ${esc(t.d)}</small></button>`).join('') || '<p style="padding:16px;color:var(--mu)">Nothing matches.</p>';
+}
+function closeModal(){ S.modal = null; $('#modal').hidden = true; }
+
+/* ---------- storage, helpers ---------- */
 function library(){ try { return JSON.parse(localStorage.getItem('techne-lib') || '[]'); } catch (e) { return []; } }
 let st = 0;
-function save(){
-  clearTimeout(st);
-  st = setTimeout(() => { try {
-    localStorage.setItem('techne', JSON.stringify({co:S.co, type:S.type, sample:S.sample}));
-    if (S.piece) { const lib = library().filter(p => p.id !== S.piece.id); lib.unshift(S.piece); localStorage.setItem('techne-lib', JSON.stringify(lib.slice(0, 30))); }
-  } catch (e) {} }, 300);
-}
+function save(){ clearTimeout(st); st = setTimeout(() => { try {
+  localStorage.setItem('techne', JSON.stringify({co:S.co, briefDone:S.briefDone}));
+  if (S.piece) { const lib = library().filter(p => p.id !== S.piece.id); lib.unshift(S.piece); localStorage.setItem('techne-lib', JSON.stringify(lib.slice(0, 40))); }
+} catch (e) {} }, 300); }
 let tt = 0;
 function toast(m){ const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 1800); }
-async function copy(text){
-  try { await navigator.clipboard.writeText(text); toast('Copied'); }
-  catch (e) { const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); toast('Copied'); } catch (x) { toast('Copy failed'); } ta.remove(); }
-}
+async function copy(text){ try { await navigator.clipboard.writeText(text); toast('Copied'); } catch (e) { const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); toast('Copied'); } catch (x) { toast('Copy failed'); } ta.remove(); } }
+function setTab(t){ S.tab = t; $('#aw').dataset.tab = t; document.querySelectorAll('.tabs [data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === t)); }
+function pick(id){ S.pending = id; closeModal(); paintPill(); setTab('chat'); $('#ci').focus(); }
 
-/* ---------- page sections ---------- */
-function libSection(){
-  const q = ($('#libq').value || '').trim().toLowerCase(); let n = 0;
-  $('#grp').innerHTML = GROUPS.map(g => {
-    const list = TYPES.filter(t => t.g === g[0] && match(t, q)); n += list.length; if (!list.length) return '';
-    const plats = [...new Set(list.map(t => t.p))];
-    return `<article class="gc"><h3>${gIcon(g[0])}${esc(g[1])}<span>${list.length}</span></h3>${plats.map(p => `${plats.length > 1 ? `<h4>${esc(p)}</h4>` : ''}${list.filter(t => t.p === p).map(t => `<button data-pick="${t.id}">${esc(t.n)} ${tag(t.k)}</button>`).join('')}`).join('')}</article>`;
-  }).join('');
-  $('#libn').textContent = q ? `${n} match${n === 1 ? '' : 'es'}` : '';
+/* ---------- views ---------- */
+function route(){
+  const app = location.hash === '#app';
+  $('#app').hidden = !app; document.body.style.overflow = app ? 'hidden' : '';
+  if (app) { if (!S.chat.length) welcome(); paintChat(); paintCanvas(); paintPill(); $('#brandBtn').textContent = S.co.name || 'Your business'; setTab(S.tab || 'chat'); }
 }
-function plans(){ $('#plans').innerHTML = PLANS.map(p => `<article class="pl ${p[6] ? 'hot' : ''}"><h3>${p[0]}</h3><p class="pr">${p[1]}<small> ${p[2]}</small></p><p>${p[3]}</p><ul>${p[4].map(x => `<li>${x}</li>`).join('')}</ul><a class="btn ${p[6] ? 'p' : ''}" href="#build">${p[5]}</a></article>`).join(''); }
+function landing(){
+  $('#tiles').innerHTML = GROUPS.map(g => { const n = TYPES.filter(t => t.g === g[0]).length, open = S.tile === g[0];
+    return `<button class="tile" data-tile="${g[0]}" aria-expanded="${open}">${gIcon(g[0])}<b>${esc(g[1])}</b><span>${n}</span></button>`; }).join('');
+  $('#tlist').innerHTML = S.tile ? TYPES.filter(t => t.g === S.tile).map(t => `<button data-start="${t.id}">${esc(t.n)}</button>`).join('') : '';
+  $('#plans').innerHTML = PLANS.map(p => `<article class="pl ${p[5] ? 'hot' : ''}"><h3>${p[0]}${p[5] ? '<em>Popular</em>' : ''}</h3><p class="pr">${p[1]}<small> ${p[2]}</small></p><ul>${p[3].map(x => `<li>${x}</li>`).join('')}</ul><a class="btn ${p[5] ? 'p' : ''}" href="#app">${p[4]}</a></article>`).join('');
+}
 
 /* ---------- events ---------- */
-$('#bd').addEventListener('input', ev => {
-  const el = ev.target;
-  if (el.id === 'q') { S.q = el.value; $('#tl').innerHTML = tlist(); return; }
-  if (el.dataset.s) { S[el.dataset.s] = el.value; return; }
-  const k = el.dataset.k; if (!k) return;
-  S.co[k] = el.value;
-  if (k === 'name' && S.sample) { S.sample = false; const s = document.querySelector('.samp'); if (s) s.remove(); }
-  save();
+$('#types').addEventListener('click', ev => {
+  const s = ev.target.closest('[data-start]'); if (s) { S.pending = s.dataset.start; location.hash = 'app'; return; }
+  const b = ev.target.closest('[data-tile]'); if (!b) return; S.tile = S.tile === b.dataset.tile ? null : b.dataset.tile; landing();
 });
-$('#bd').addEventListener('change', ev => { const k = ev.target.dataset.k; if (k) { S.co[k] = ev.target.value; save(); } });
-$('#bd').addEventListener('click', ev => {
-  const b = ev.target.closest('[data-act]'); if (!b) return;
-  const a = b.dataset.act, v = b.dataset.v;
-  if (a === 'voice') {
-    const on = S.co.voice.includes(v);
-    if (!on && S.co.voice.length >= 3) { toast('Up to three voices'); return; }
-    S.co.voice = on ? S.co.voice.filter(x => x !== v) : [...S.co.voice, v]; $('#voices').innerHTML = chips(); save(); return;
-  }
-  if (a === 'clear') { S.co = JSON.parse(JSON.stringify(BLANK)); S.sample = false; save(); render(); $('#f-name').focus(); return; }
-  if (a === 'next') { if (!valid()) { const er = $('#err'); er.hidden = false; er.textContent = 'Add your company name, what you sell and who buys it.'; return; } S.step = 2; render(); return; }
-  if (a === 'goto') { S.step = +v; render(); return; }
-  if (a === 'grp') { S.g = v; $('#gf').innerHTML = gchips(); $('#tl').innerHTML = tlist(); return; }
-  if (a === 'type') { S.type = v; S.msg = ''; S.step = 3; save(); render(); return; }
-  if (a === 'len') { S.len = v; render(); return; }
-  if (a === 'gen') { if (!S.busy) generate(); return; }
-  if (a === 'stop') { if (ctrl) ctrl.abort(); return; }
-  if (a === 'copyp') { copy(genPrompt(typ())); return; }
-  if (a === 'studio') { openStudio(); return; }
-  if (a === 'open') { const p = library().find(x => x.id === v); if (p) { S.piece = p; S.type = p.type; S.chat = []; S.hist = []; openStudio(); } return; }
-});
+const vid = $('#demovid');
+vid.addEventListener('error', () => $('#vid').classList.add('none'));
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) { vid.removeAttribute('autoplay'); vid.controls = true; }
 
-const studio = $('#studio');
-studio.addEventListener('focusin', ev => { if (ev.target.dataset.f && !ev.target.dataset.snap) { pushHist(); ev.target.dataset.snap = 1; $('#undo').disabled = false; } });
-studio.addEventListener('input', ev => {
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('[data-a],[data-tab]'); if (!b) return;
+  if (b.dataset.tab && !b.dataset.a) { setTab(b.dataset.tab); return; }
+  const a = b.dataset.a, v = b.dataset.v, k = b.dataset.f, t = S.piece ? T() : null, f = k && t && t.fields.find(x => x.k === k), c = S.piece && S.piece.content;
+  switch (a) {
+    case 'voice': { const on = S.co.voice.includes(v); if (!on && S.co.voice.length >= 3) return toast('Up to three'); S.co.voice = on ? S.co.voice.filter(x => x !== v) : [...S.co.voice, v]; b.setAttribute('aria-pressed', !on); save(); return; }
+    case 'sample': S.co = JSON.parse(JSON.stringify(SAMPLE)); paintChat(); return;
+    case 'brief-save': if (!hasBrief()) return toast('Add company, what you sell and who buys it'); S.briefDone = true; $('#brandBtn').textContent = S.co.name; say('a', `Got it. What should we make for ${S.co.name}? Pick a format or just describe it.`, {card:'pick'}); return;
+    case 'brief-edit': case 'brand': S.briefDone = false; setTab('chat'); say('a', 'Update your business details:', {card:'brief'}); return;
+    case 'pick': return pick(v);
+    case 'unpick': S.pending = null; paintPill(); return;
+    case 'browse': return openModal('browse');
+    case 'mg': S.g = v; document.querySelectorAll('[data-a=mg]').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === v)); return paintList();
+    case 'lib': return openModal('lib');
+    case 'open': { const p = library().find(x => x.id === v); if (p) { pushHist(); S.piece = p; closeModal(); paintCanvas(); setTab('content'); say('a', `Opened your ${lc(byId(p.type).n)}.`); } return; }
+    case 'mclose': return closeModal();
+    case 'new': S.piece = null; S.hist = []; S.pending = null; welcome(); paintChat(); paintCanvas(); paintPill(); setTab('chat'); return;
+    case 'stop': if (ctrl) ctrl.abort(); return;
+    case 'undo': return undo();
+    case 'fix': if (overCount()) { setTab('chat'); send('Fix everything over the limit. Keep the meaning, change nothing else.'); } return;
+    case 'copyall': return copy(plain());
+    case 'csv': return download(exportCsv(), '.csv', 'text/csv');
+    case 'md': return download(exportMd(), '.md', 'text/markdown');
+    case 'copyf': return copy(f.kind === 'g' ? c[k].map(o => f.sub.map(s => o[s.k]).join('\t')).join('\n') : f.max === 1 ? c[k] : c[k].join('\n'));
+    case 'redo': setTab('chat'); return send(`Rewrite the "${f.l}" field with fresh, stronger options that fit the limits. Change nothing else.`);
+    case 'del': pushHist(); c[k].splice(+b.dataset.i, 1); save(); return paintCanvas();
+    case 'add': { pushHist(); c[k].push(f.kind === 'g' ? Object.fromEntries(f.sub.map(s => [s.k, ''])) : ''); save(); paintCanvas(); const ins = $('#fb-' + k).querySelectorAll('input,textarea'); ins[ins.length - 1 - (f.kind === 'g' ? f.sub.length - 1 : 0)].focus(); return; }
+  }
+});
+$('#msgs').addEventListener('input', ev => { const k = ev.target.dataset.k; if (k) { S.co[k] = ev.target.value; save(); } });
+$('#msgs').addEventListener('change', ev => { const k = ev.target.dataset.k; if (k) { S.co[k] = ev.target.value; save(); } });
+$('#canvas').addEventListener('focusin', ev => { if (ev.target.dataset.f && !ev.target.dataset.snap) { pushHist(); ev.target.dataset.snap = 1; } });
+$('#canvas').addEventListener('input', ev => {
   const el = ev.target, k = el.dataset.f; if (!k) return;
-  const f = typ().fields.find(x => x.k === k), i = +el.dataset.i, s = el.dataset.s, c = S.piece.content;
+  const f = T().fields.find(x => x.k === k), i = +el.dataset.i, s = el.dataset.s, c = S.piece.content;
   if (s) c[k][i][s] = el.value; else if (i < 0) c[k] = el.value; else c[k][i] = el.value;
-  const mx = s ? f.sub.find(x => x.k === s).mx : f.mx, rec = s ? 0 : f.rec;
-  const box = el.parentElement; box.querySelector('.cnt').outerHTML = cnt(el.value, mx, rec); box.classList.toggle('over', !!(mx && len(el.value) > mx));
+  const mx = s ? f.sub.find(x => x.k === s).mx : f.mx, rec = s ? 0 : f.rec, box = el.parentElement;
+  box.querySelector('.cnt').outerHTML = cnt(el.value, mx, rec); box.classList.toggle('over', !!(mx && len(el.value) > mx));
   $('#fb-' + k).classList.toggle('bad', !!overIn(f));
   if (el.tagName === 'TEXTAREA' && el.scrollHeight > el.clientHeight + 2) el.rows = Math.min(18, el.rows + 1);
   S.piece.at = Date.now(); status(); save();
 });
-studio.addEventListener('click', ev => {
-  const q = ev.target.closest('[data-q]'); if (q) { chat(q.dataset.q); return; }
-  const b = ev.target.closest('[data-sa]'); if (!b) return;
-  const a = b.dataset.sa, k = b.dataset.f, t = typ(), f = k && t.fields.find(x => x.k === k), c = S.piece && S.piece.content;
-  if (a === 'close') return closeStudio();
-  if (a === 'undo') return undo();
-  if (a === 'tochat') return $('#chat').scrollIntoView({behavior:'smooth'});
-  if (a === 'fix') return chat('Shorten every item that is over its character limit so it fits, keeping the meaning. Change nothing else.');
-  if (a === 'copyall') return copy(plain());
-  if (a === 'md') return download(exportMd(), '.md', 'text/markdown');
-  if (a === 'csv') return download(exportCsv(), '.csv', 'text/csv');
-  if (a === 'copyf') return copy(f.kind === 'g' ? c[k].map(o => f.sub.map(s => o[s.k]).join('\t')).join('\n') : f.max === 1 ? c[k] : c[k].join('\n'));
-  if (a === 'redo') return chat(`Rewrite the "${f.l}" field with fresh, stronger options that fit the limits. Change nothing else.`);
-  if (a === 'del') { pushHist(); c[k].splice(+b.dataset.i, 1); save(); paintStudio(); return; }
-  if (a === 'add') { pushHist(); c[k].push(f.kind === 'g' ? Object.fromEntries(f.sub.map(s => [s.k, ''])) : ''); save(); paintStudio(); const ins = $('#fb-' + k).querySelectorAll('input,textarea'); ins[ins.length - 1 - (f.kind === 'g' ? f.sub.length - 1 : 0)].focus(); return; }
-});
-$('#conv').addEventListener('change', ev => { const to = byId(ev.target.value); ev.target.value = ''; if (to && !S.busy) { addMsg('u', 'Turn this into a ' + to.n); convert(to); } });
-$('#cf').addEventListener('submit', ev => { ev.preventDefault(); const v = $('#ci').value.trim(); if (!v) return; $('#ci').value = ''; chat(v); });
-$('#ci').addEventListener('keydown', ev => { if (ev.key === 'Enter' && !ev.shiftKey) { ev.preventDefault(); $('#cf').requestSubmit(); } });
-document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && S.studio) closeStudio(); });
-$('#libq').addEventListener('input', libSection);
-$('#grp').addEventListener('click', ev => {
-  const b = ev.target.closest('[data-pick]'); if (!b) return;
-  S.type = b.dataset.pick; S.msg = ''; save();
-  S.step = valid() ? 3 : 1;
-  $('#build').scrollIntoView({block:'start'});
-  render();
-});
+$('#cmp').addEventListener('submit', ev => { ev.preventDefault(); const v = $('#ci').value; $('#ci').value = ''; $('#ci').style.height = ''; send(v); });
+$('#ci').addEventListener('keydown', ev => { if (ev.key === 'Enter' && !ev.shiftKey) { ev.preventDefault(); $('#cmp').requestSubmit(); } });
+$('#ci').addEventListener('input', ev => { const e = ev.target; e.style.height = 'auto'; e.style.height = Math.min(160, e.scrollHeight) + 'px'; });
+$('#modal').addEventListener('input', ev => { if (ev.target.id === 'mq') { S.q = ev.target.value; paintList(); } });
+$('#modal').addEventListener('click', ev => { if (ev.target.id === 'modal') closeModal(); });
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && S.modal) closeModal(); });
+addEventListener('hashchange', route);
 
 function start(d){
   let saved = null;
   try { saved = JSON.parse(localStorage.getItem('techne') || 'null'); } catch (e) {}
-  S = {step:1, type:TYPES[0].id, g:'all', q:'', topic:'', notes:'', len:'Standard', msg:'', busy:false, co:JSON.parse(JSON.stringify(SAMPLE)), sample:true, piece:null, chat:[], hist:[], studio:false};
-  if (saved && saved.co) Object.assign(S, {co:Object.assign({}, BLANK, saved.co), type:saved.type && TYPES.some(t => t.id === saved.type) ? saved.type : TYPES[0].id, sample:!!saved.sample});
-  if (d && d.co) Object.assign(S, d, {busy:false});
+  S = {co:JSON.parse(JSON.stringify(BLANK)), briefDone:false, chat:[], piece:null, hist:[], pending:null, busy:false, gen:null, g:'all', q:'', tab:'chat', modal:null, tile:null};
+  if (saved && saved.co) Object.assign(S, {co:Object.assign({}, BLANK, saved.co), briefDone:!!saved.briefDone});
+  if (d && d.co) Object.assign(S, d, {busy:false, gen:null, modal:null});
   if (!Array.isArray(S.co.voice)) S.co.voice = [];
-  libSection(); plans(); render();
-  if (S.studio && S.piece) openStudio(); else S.studio = false;
+  S.chat = S.chat.filter(m => !m.wait);
+  landing(); route();
   window.claude?.hot?.snapshot?.(() => S);
 }
-if (matchMedia('(prefers-reduced-motion: reduce)').matches) { try { $('#motor').pauseAnimations(); } catch (e) {} }
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
 }
 </script>
