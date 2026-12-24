@@ -500,8 +500,17 @@ ${RULES()}`;
 }
 
 /* ---------- AI: own backend, else in-preview generator ---------- */
-const SP = window.claude?.use ? window.claude.use('sample') : Promise.resolve(null);
-const DP = window.claude?.use ? window.claude.use('downloads') : Promise.resolve(null);
+/* The preview host attaches window.claude shortly after load, so look it up when needed, not at startup. */
+const caps = {};
+async function cap(name, wait){
+  if (caps[name]) return caps[name];
+  const t0 = Date.now();
+  while (!window.claude?.use && Date.now() - t0 < wait) await new Promise(r => setTimeout(r, 200));
+  if (!window.claude?.use) return null;
+  caps[name] = window.claude.use(name);
+  return caps[name];
+}
+const PREVIEW = () => !TECHNE_API && !!window.claude?.use;
 let ctrl = null;
 async function ai(prompt, onText, web){
   ctrl = new AbortController();
@@ -512,7 +521,7 @@ async function ai(prompt, onText, web){
     for (;;) { const {done, value} = await rd.read(); if (done) break; out += dec.decode(value, {stream:true}); onText && onText(out); }
     return out;
   }
-  const sample = await Promise.race([SP, new Promise(r => setTimeout(() => r(null), 8000))]);
+  const sample = await Promise.race([cap('sample', 6000), new Promise(r => setTimeout(() => r(null), 12000))]);
   if (!sample) throw {code:'off'};
   let ws = false; if (web) { try { ws = !!(await sample.limits()).webSearch; } catch (e) {} }
   const res = await sample(prompt, {signal:ctrl.signal, modelTier:'default', webSearch:ws || undefined, onText:({text}) => onText && onText(text)});
@@ -579,6 +588,7 @@ async function send(text){
   if (S.busy) return;
   if (!hasBrief() || !S.briefDone) { say('a', 'Fill in your business first, so everything sounds like you.', {card:'brief'}); return; }
   if (!S.pending && !text) return;
+  if (!TECHNE_API) await cap('sample', 3000);
   if (!take()) return;
   let ok = false;
   try { ok = await run(text); } finally { if (!ok) refund(); else if (S.left === 0) setTimeout(() => openGate('paywall'), 1400); }
@@ -680,7 +690,7 @@ function exportCsv(){
 }
 const fname = ext => (S.piece.co + '-' + T().n).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + ext;
 async function download(data, ext, mime){
-  const d = await Promise.race([DP, new Promise(r => setTimeout(() => r(null), 1500))]);
+  const d = await Promise.race([cap('downloads', 1500), new Promise(r => setTimeout(() => r(null), 3000))]);
   if (d) { try { await d.save({filename:fname(ext), data}); } catch (e) { toast('Download cancelled'); } return; }
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], {type:mime})); a.download = fname(ext); document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
 }
@@ -727,9 +737,9 @@ function theme(t){
   try { localStorage.setItem('techne-theme', t); } catch (e) {}
 }
 function saveUser(){ try { localStorage.setItem('techne-user', JSON.stringify({email:S.user, left:S.left, news:S.news})); } catch (e) {} }
-function paintLeft(){ const b = $('#left'); if (!b) return; b.innerHTML = S.left > 0 ? `${S.left}<span class="lt"> free prompt${S.left === 1 ? '' : 's'}</span> left` : 'Upgrade'; b.classList.toggle('low', S.left <= 2); }
-function take(){ if (S.left <= 0) { openGate('paywall'); return false; } S.left--; saveUser(); paintLeft(); return true; }
-function refund(){ S.left = Math.min(FREE, S.left + 1); saveUser(); paintLeft(); }
+function paintLeft(){ const b = $('#left'); if (!b) return; if (PREVIEW()) { b.innerHTML = 'Preview<span class="lt">: unlimited</span>'; b.classList.remove('low'); return; } b.innerHTML = S.left > 0 ? `${S.left}<span class="lt"> free prompt${S.left === 1 ? '' : 's'}</span> left` : 'Upgrade'; b.classList.toggle('low', S.left <= 2); }
+function take(){ if (PREVIEW()) { paintLeft(); return true; } if (S.left <= 0) { openGate('paywall'); return false; } S.left--; saveUser(); paintLeft(); return true; }
+function refund(){ if (PREVIEW()) return; S.left = Math.min(FREE, S.left + 1); saveUser(); paintLeft(); }
 function openGate(kind){
   S.gate = kind; $('#gate').hidden = false;
   const g = $('#gatec'); g.parentElement.classList.toggle('wide', kind === 'paywall');
@@ -861,6 +871,7 @@ function start(d){
   if (typeof S.left !== 'number') S.left = FREE;
   theme(S.theme || th || 'light'); S.gate = null;
   landing(); route();
+  if (!TECHNE_API) cap('sample', 10000).then(() => paintLeft());
   window.claude?.hot?.snapshot?.(() => S);
 }
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
