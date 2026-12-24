@@ -1,6 +1,6 @@
 /* techne live preview: renders a piece as it would look on its platform.
    TechnePreview.render(type, content, opts) -> HTML string
-   opts: {co, svg, rot, gen, more, busyImg} */
+   opts: {co, svg, pics, rot, gen, more, busy:Set} */
 (() => {
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const br = s => esc(s).replace(/\n/g, '<br>');
@@ -26,6 +26,8 @@ const ratioOf = (label, d) => { if (d && String(label || '').includes(d.replace(
 function render(t, c, o){
   o = o || {}; c = c || {};
   const co = o.co || {}, name = co.name || 'Your company', ini = (name.trim()[0] || 'Y').toUpperCase(), gen = !!o.gen;
+  const logo = /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(co.logo || '') ? co.logo : '';
+  const LG = (cls = '') => logo ? `<span class="logo ${cls} has"><img src="${logo}" alt=""></span>` : `<span class="logo ${cls}">${ini}</span>`;
   const site = (co.site || name.toLowerCase().replace(/[^a-z0-9]+/g, '') + '.com').replace(/^https?:\/\//, '').replace(/\/$/, '');
   const F = k => t.fields.find(f => f.k === k);
   const one = keys => { for (const k of keys) { const f = F(k); if (!f || f.kind === 'g') continue; const v = c[k]; if (Array.isArray(v)) { if (v.length) return v[0] || ''; } else if (typeof v === 'string') return v; } return ''; };
@@ -36,11 +38,14 @@ function render(t, c, o){
   const isAd = /Ads|Ad|Meta Ads|Search|Display|Demand|Performance|YouTube|Shopping|App|Microsoft/.test(t.p) || /\bad\b|ads\b/i.test(t.n);
 
   function visual(key, idx, ratio, brief, fallback){
-    const id = key ? `${key}:${idx}` : '', svg = o.svg && id && o.svg[id], busy = o.busyImg && id && o.busyImg.startsWith(id + ':');
-    const btn = key && !gen ? `<button type="button" class="mkimg" data-a="mkimg" data-v="${esc(id)}:${esc(ratio)}">${busy ? 'Drawing…' : svg ? 'Redraw' : 'Make image'}</button>` : '';
-    if (svg) return `<div class="vis" style="aspect-ratio:${ratio}"><img alt="${esc(overlay(brief) || 'Visual')}" src="data:image/svg+xml;base64,${svg}">${btn}</div>`;
+    const id = key ? `${key}:${idx}` : '', busy = !!(o.busy && id && o.busy.has(id));
+    const pic = o.pics && id && o.pics[id], svg = !pic && o.svg && id && o.svg[id];
+    const src = pic && /^[A-Za-z0-9+/=]+$/.test(pic) ? `data:image/jpeg;base64,${pic}` : svg ? `data:image/svg+xml;base64,${svg}` : '';
+    const has = !!src, v = `${esc(id)}:${esc(ratio)}`;
+    const tools = key && !gen ? `<div class="vtools">${busy ? '<span class="vbusy">Creating image…</span>' : `<button type="button" data-a="mkimg" data-v="${v}" class="mkimg">${has ? 'New image' : 'Create image'}</button><button type="button" data-a="upimg" data-v="${v}" title="Use your own photo" aria-label="Use your own photo">Upload</button>${has ? `<button type="button" data-a="dlimg" data-v="${v}" title="Download image" aria-label="Download image">↓</button>` : ''}`}</div>` : '';
+    if (has) return `<div class="vis ${busy ? 'busy' : ''}" style="aspect-ratio:${ratio}"><img alt="${esc(overlay(brief) || 'Visual')}" src="${src}">${tools}</div>`;
     const word = overlay(brief) || fallback || '';
-    return `<div class="vis tpl ${busy ? 'busy' : ''}" style="aspect-ratio:${ratio}">${gen ? '' : `<b>${esc(word.slice(0, 60))}</b>`}${btn}</div>`;
+    return `<div class="vis tpl ${busy ? 'busy' : ''}" style="aspect-ratio:${ratio}">${gen ? '' : `<b>${esc(word.slice(0, 60))}</b>`}${tools}</div>`;
   }
   const mainVisual = (ratio, fb, force) => { const f = imgF(); if (!f) return gen || force ? visual(null, 0, ratio, '', fb) : ''; const v = c[f.k]; return visual(f.k, 0, ratioOf(f.l, ratio), Array.isArray(v) ? v[0] : v, fb); };
   const carousel = g => `<div class="car">${(gen && !g.items.length ? [{}, {}, {}] : g.items).map((it, i) => {
@@ -55,12 +60,12 @@ function render(t, c, o){
     const sub = t.g === 'liads' ? 'Promoted' : t.g === 'meta' ? 'Sponsored' : t.g === 'social' ? '@' + name.toLowerCase().replace(/[^a-z0-9]+/g, '') : '1h';
     const long = intro.length > 210 && !o.more;
     const media = g ? carousel(g) : poll.length ? `<div class="poll"><b>${esc(q)}</b>${poll.map(x => `<span>${esc(x)}</span>`).join('')}</div>` : mainVisual(t.g === 'meta' || t.g === 'ig' ? '1/1' : '1.91/1', head || intro.split('\n')[0]);
-    return `<div class="pv feed"><div class="fhd"><span class="logo">${ini}</span><div><b>${esc(name)}</b><small>${sub}</small></div></div>
+    return `<div class="pv feed"><div class="fhd">${LG()}<div><b>${esc(name)}</b><small>${sub}</small></div></div>
       <div class="ftx ${long ? 'clamp' : ''}">${tx(intro)}${tags ? `<span class="tag2"> ${esc(tags)}</span>` : ''}</div>${long ? '<button type="button" class="more" data-a="more">…see more</button>' : ''}
       ${media}
       ${isAd && (head || desc || gen) ? `<div class="fbar"><div>${tx(head, 'b')}${tx(desc, 'sm')}</div>${cta ? `<span class="fcta">${esc(cta)}</span>` : ''}</div>` : ''}
       <div class="fact"><span>Like</span><span>Comment</span><span>Share</span><span>Send</span></div>
-      ${fc ? `<div class="fcm"><span class="logo s">${ini}</span><p><b>${esc(name)}</b> ${br(fc)}</p></div>` : ''}</div>`;
+      ${fc ? `<div class="fcm">${LG('s')}<p><b>${esc(name)}</b> ${br(fc)}</p></div>` : ''}</div>`;
   }
   function phone(){
     const hook = one(['hook','ost','cover','t','txt','h']), cap = one(['cap','txt','pt','intro']), cta = one(['cta']), scr = one(['scr']);
@@ -88,31 +93,31 @@ function render(t, c, o){
     const lsF = imgF(/1\.91|landscape|16:9/i), sqF = t.fields.find(f => f.kind === 'i' && /1:1|square/i.test(f.l) && f !== lsF), ptF = t.fields.find(f => f.kind === 'i' && /4:5|portrait|9:16/i.test(f.l) && f !== lsF);
     const V = (f, r, fb) => f ? visual(f.k, 0, ratioOf(f.l, r), Array.isArray(c[f.k]) ? c[f.k][0] : c[f.k], fb) : visual(null, 0, r, '', fb);
     const g = group(['cards']);
-    return `<div class="pv disp"><div class="dbig">${g ? carousel(g) : V(lsF, '1.91/1', head)}<div class="dtx">${tx(head, 'b')}${tx(desc, 'sm')}<div class="dft"><span class="logo s">${ini}</span><small>${esc(bn)}</small><span class="fcta">${esc(cta)}</span></div></div></div>
+    return `<div class="pv disp"><div class="dbig">${g ? carousel(g) : V(lsF, '1.91/1', head)}<div class="dtx">${tx(head, 'b')}${tx(desc, 'sm')}<div class="dft">${LG('s')}<small>${esc(bn)}</small><span class="fcta">${esc(cta)}</span></div></div></div>
       ${sqF || ptF ? `<div class="drow">${sqF ? `<div class="dsq">${V(sqF, '1/1', short)}${tx(short, 'b')}</div>` : ''}${ptF ? `<div class="dsq">${V(ptF, '4/5', short)}${tx(short, 'b')}</div>` : ''}</div>` : ''}</div>`;
   }
   function yt(){
     const head = one(['h','t','lh']), cta = one(['cta']) || 'Learn more', scr = one(['scr','hook']) || list(['scr']).join('\n\n');
-    return `<div class="pv ytw"><div class="yt">${mainVisual('16/9', head)}<span class="adchip">Ad · Skip in 5</span><div class="ybar"><span class="logo s">${ini}</span>${tx(head, 'b')}<span class="fcta">${esc(cta)}</span></div></div>
+    return `<div class="pv ytw"><div class="yt">${mainVisual('16/9', head)}<span class="adchip">Ad · Skip in 5</span><div class="ybar">${LG('s')}${tx(head, 'b')}<span class="fcta">${esc(cta)}</span></div></div>
       ${scr ? `<div class="pscript"><h4>Script</h4>${md(scr)}</div>` : ''}${list(['d','ch']).length ? `<div class="pscript">${list(['d','ch']).map(x => `<p>${br(x)}</p>`).join('')}</div>` : ''}</div>`;
   }
   function email(){
     const g = group(['emails','pairs']);
-    const one1 = (subj, pre, body, cta) => `<div class="mail"><div class="inbox"><span class="logo s">${ini}</span><div><b>${esc(name)}</b>${tx(subj, 'b2')}${tx(pre, 'sm')}</div></div>${body || gen ? `<div class="mbody">${body ? md(body) : '<span class="sk"></span><span class="sk"></span><span class="sk"></span>'}${cta ? `<span class="mbtn">${esc(cta)}</span>` : ''}</div>` : ''}</div>`;
+    const one1 = (subj, pre, body, cta) => `<div class="mail"><div class="inbox">${LG('s')}<div><b>${esc(name)}</b>${tx(subj, 'b2')}${tx(pre, 'sm')}</div></div>${body || gen ? `<div class="mbody">${body ? md(body) : '<span class="sk"></span><span class="sk"></span><span class="sk"></span>'}${cta ? `<span class="mbtn">${esc(cta)}</span>` : ''}</div>` : ''}</div>`;
     if (g && g.items.length) return `<div class="pv mails">${g.items.map(it => `${it.day || it.when ? `<div class="when">${esc(it.day || it.when)}</div>` : ''}${one1(it.subj || it.s, it.pre || it.p || it.goal || it.use, it.b, '')}`).join('')}</div>`;
     return `<div class="pv mails">${one1(one(['subj']), one(['pre']), one(['body','b','take']) || (group(['stories']) ? group(['stories']).items.map(s => `**${s.h}**\n${s.w}`).join('\n\n') : ''), one(['cta']))}</div>`;
   }
   function msg(){
     const n = t.n.toLowerCase();
-    if (/push/.test(n)) { const g = group(['pn']); return `<div class="pv phwrap"><div class="phone lock"><div class="scr"><div class="clock">9:41</div>${(g ? g.items : []).map(x => `<div class="push"><span class="logo s">${ini}</span><div><b>${esc(x.t)}</b><small>${esc(x.b)}</small></div></div>`).join('')}</div></div></div>`; }
+    if (/push/.test(n)) { const g = group(['pn']); return `<div class="pv phwrap"><div class="phone lock"><div class="scr"><div class="clock">9:41</div>${(g ? g.items : []).map(x => `<div class="push">${LG('s')}<div><b>${esc(x.t)}</b><small>${esc(x.b)}</small></div></div>`).join('')}</div></div></div>`; }
     const bubbles = /sms/.test(n) ? list(['sms']) : [one(['h']), one(['body','b']), one(['foot'])].filter(Boolean);
     const btns = list(['btn','cta']);
-    return `<div class="pv phwrap"><div class="phone chatp"><div class="scr"><div class="chd"><span class="logo s">${ini}</span><b>${esc(name)}</b></div>${bubbles.map(b => `<div class="bub">${br(b)}</div>`).join('') || (gen ? '<div class="bub"><span class="sk"></span></div>' : '')}${btns.map(b => `<div class="qb">${esc(b)}</div>`).join('')}</div></div></div>`;
+    return `<div class="pv phwrap"><div class="phone chatp"><div class="scr"><div class="chd">${LG('s')}<b>${esc(name)}</b></div>${bubbles.map(b => `<div class="bub">${br(b)}</div>`).join('') || (gen ? '<div class="bub"><span class="sk"></span></div>' : '')}${btns.map(b => `<div class="qb">${esc(b)}</div>`).join('')}</div></div></div>`;
   }
   function msgad(){
-    if (/lead gen/i.test(t.n)) return `<div class="pv form1"><div class="fhd"><span class="logo">${ini}</span><div><b>${esc(name)}</b><small>Form</small></div></div>${tx(one(['h']), 'b big')}${tx(one(['det']), 'sm')}${['First name','Last name','Work email','Company'].concat(list(['q'])).map(x => `<div class="fld"><small>${esc(x)}</small><i></i></div>`).join('')}<span class="fcta wide">Submit</span>${tx(one(['th']), 'sm')}</div>`;
+    if (/lead gen/i.test(t.n)) return `<div class="pv form1"><div class="fhd">${LG()}<div><b>${esc(name)}</b><small>Form</small></div></div>${tx(one(['h']), 'b big')}${tx(one(['det']), 'sm')}${['First name','Last name','Work email','Company'].concat(list(['q'])).map(x => `<div class="fld"><small>${esc(x)}</small><i></i></div>`).join('')}<span class="fcta wide">Submit</span>${tx(one(['th']), 'sm')}</div>`;
     const btns = list(['btn','cta']), g = group(['follow']);
-    return `<div class="pv inmail"><div class="fhd"><span class="logo">${ini}</span><div><b>${esc(name)}</b><small>Sponsored message</small></div></div>${tx(one(['subj']), 'b')}<div class="mt">${br(one(['open','body','msg']))}</div><div class="btns">${btns.map(b => `<span class="fcta">${esc(b)}</span>`).join('')}</div>
+    return `<div class="pv inmail"><div class="fhd">${LG()}<div><b>${esc(name)}</b><small>Sponsored message</small></div></div>${tx(one(['subj']), 'b')}<div class="mt">${br(one(['open','body','msg']))}</div><div class="btns">${btns.map(b => `<span class="fcta">${esc(b)}</span>`).join('')}</div>
       ${g ? g.items.map(x => `<div class="fu"><small>After “${esc(x.b)}”</small><p>${br(x.m)}</p></div>`).join('') : ''}${imgF() ? mainVisual('6/5', '') : ''}</div>`;
   }
   function web(){
@@ -155,7 +160,7 @@ function render(t, c, o){
       ${desc ? `<div class="pdesc">${md(desc)}</div>` : ''}${mods ? mods.items.map((m, i) => `<div class="mod">${visual('mods.img', i, '3/1', m.img, m.h)}<b>${esc(m.h)}</b><p>${esc(m.b)}</p></div>`).join('') : ''}</div>`;
   }
   function doc(){
-    return `<div class="pv doc"><div class="dh"><span class="logo s">${ini}</span><div><b>${esc(t.n)}</b><small>${esc(name)}</small></div></div>${t.fields.map(f => { const v = c[f.k];
+    return `<div class="pv doc"><div class="dh">${LG('s')}<div><b>${esc(t.n)}</b><small>${esc(name)}</small></div></div>${t.fields.map(f => { const v = c[f.k];
       let b = '';
       if (f.kind === 'g') b = (v || []).map((it, i) => `<div class="dg"><span>${i + 1}</span><div>${f.sub.map(s => it[s.k] ? `<p><b>${esc(s.l)}:</b> ${s.kind === 'i' ? `<i>${esc(it[s.k])}</i>` : br(it[s.k])}</p>` : '').join('')}</div></div>`).join('');
       else if (Array.isArray(v)) b = v.length ? `<ul>${v.map(x => `<li>${br(x)}</li>`).join('')}</ul>` : '';

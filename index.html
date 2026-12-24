@@ -276,8 +276,13 @@ html[data-mode=dark] .pv{--pc:#1d1a1d;--pi:#efe9ee;--pm:#a59ca3;--pl:#36303a}
 .vis.tpl{background:linear-gradient(135deg,var(--bc),color-mix(in srgb,var(--bc) 45%,#000));display:grid;place-items:center;padding:8%;text-align:center}
 .vis.tpl b{color:#fff;font-size:clamp(15px,3.4vw,26px);line-height:1.15;letter-spacing:-.01em;text-shadow:0 2px 12px rgba(0,0,0,.25)}
 .vis.busy{animation:pulse 1.2s ease-in-out infinite}@keyframes pulse{50%{filter:brightness(1.25)}}
-.mkimg{position:absolute;right:10px;bottom:10px;border:0;border-radius:999px;background:rgba(20,10,20,.72);color:#fff;font-size:12px;font-weight:700;padding:6px 12px;cursor:pointer;min-height:30px;backdrop-filter:blur(4px)}
-.mkimg:hover{background:#000}
+.vtools{position:absolute;right:10px;bottom:10px;display:flex;gap:4px;padding:3px;border-radius:999px;background:rgba(20,10,20,.72);backdrop-filter:blur(4px)}
+.vtools button{border:0;border-radius:999px;background:none;color:#fff;font-size:12px;font-weight:700;padding:5px 11px;cursor:pointer;min-height:28px}.vtools button:hover{background:rgba(255,255,255,.18)}
+.vtools .mkimg{background:#fff;color:#3a1534}.vtools .mkimg:hover{background:#f2b8dc}
+.vbusy{color:#fff;font-size:12px;font-weight:700;padding:5px 12px}.vbusy::before{content:"";display:inline-block;width:10px;height:10px;margin-right:7px;border-radius:50%;border:2px solid #fff;border-right-color:transparent;animation:spin .8s linear infinite;vertical-align:-1px}@keyframes spin{to{transform:rotate(360deg)}}
+.phone .scr .vtools{bottom:auto;top:10px}.cc .vtools{right:6px;bottom:6px}
+.logo.has{background:#fff;border:1px solid var(--pl);overflow:hidden;padding:2px}.logo.has img{width:100%;height:100%;object-fit:contain}
+.lgrow{display:flex;align-items:center;gap:10px}.lgrow img{width:40px;height:40px;object-fit:contain;border:1px solid var(--line);border-radius:8px;background:#fff}
 .fbar{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 14px;background:color-mix(in srgb,var(--pl) 45%,var(--pc))}.fbar>div{flex:1}
 .fcta{max-width:min(60%,260px);overflow:hidden;text-overflow:ellipsis;vertical-align:middle;display:inline-block;border:1px solid currentColor;color:#0a66c2;border-radius:999px;padding:5px 14px;font-weight:700;font-size:13px;white-space:nowrap}
 .fcta.wide{max-width:none;display:block;text-align:center;background:#0a66c2;color:#fff;margin:12px 14px}
@@ -402,6 +407,7 @@ html[data-mode=dark] .pv{--pc:#1d1a1d;--pi:#efe9ee;--pm:#a59ca3;--pl:#36303a}
 
 <div class="modal" id="modal" hidden><div class="mb" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="mh"><h3 id="mt">Formats</h3><button class="mini" data-a="mclose">Close</button></div><div class="mf" id="mf"></div><div class="ml" id="ml"></div></div></div>
 <div class="modal" id="gate" hidden><div class="mb gate" role="dialog" aria-modal="true" aria-label="Account"><div id="gatec"></div></div></div>
+<input type="file" id="fileIn" accept="image/png,image/jpeg,image/webp" hidden>
 <div class="toast" id="toast" role="status"></div>
 
 <script src="types.js"></script>
@@ -572,10 +578,10 @@ async function cap(name, wait){
 }
 const PREVIEW = () => !TECHNE_API && !!window.claude?.use;
 let ctrl = null;
-async function ai(prompt, onText, web){
-  ctrl = new AbortController();
+async function ai(prompt, onText, web, own){
+  const ctl = own || (ctrl = new AbortController());
   if (TECHNE_API) {
-    const r = await fetch(TECHNE_API, {method:'POST', headers:{'content-type':'application/json'}, signal:ctrl.signal, body:JSON.stringify({prompt, web:!!web})});
+    const r = await fetch(TECHNE_API, {method:'POST', headers:{'content-type':'application/json'}, signal:ctl.signal, body:JSON.stringify({prompt, web:!!web})});
     if (!r.ok) throw {message:'the server said no (' + r.status + ')'};
     const rd = r.body.getReader(), dec = new TextDecoder(); let out = '';
     for (;;) { const {done, value} = await rd.read(); if (done) break; out += dec.decode(value, {stream:true}); onText && onText(out); }
@@ -584,7 +590,7 @@ async function ai(prompt, onText, web){
   const sample = await Promise.race([cap('sample', 6000), new Promise(r => setTimeout(() => r(null), 12000))]);
   if (!sample) throw {code:'off'};
   let ws = false; if (web) { try { ws = !!(await sample.limits()).webSearch; } catch (e) {} }
-  const res = await sample(prompt, {signal:ctrl.signal, modelTier:'default', webSearch:ws || undefined, onText:({text}) => onText && onText(text)});
+  const res = await sample(prompt, {signal:ctl.signal, modelTier:'default', webSearch:ws || undefined, onText:({text}) => onText && onText(text)});
   return res.text || '';
 }
 function parseJSON(txt){
@@ -617,7 +623,7 @@ function briefCard(){
     ${inp('aud','Who buys it','e.g. HR leads at 50–500 person firms')}
     <label>Voice<div class="chips" id="voices">${VOICES.map(v => `<button type="button" class="chip" data-a="voice" data-v="${v}" aria-pressed="${c.voice.includes(v)}">${v}</button>`).join('')}</div></label>
     ${inp('proof','Proof points, one per line','Real results, customers, certifications',1)}
-    <details><summary>More details</summary>${inp('site','Website','acme.com')}${inp('cat','Category','e.g. payroll software')}${inp('rivals','Competitors','Separate with commas')}<label>Brand colour<input type="color" data-k="color" value="${/^#[0-9a-f]{6}$/i.test(c.color || '') ? c.color : '#702963'}" style="padding:2px;height:40px"></label><label>Language<select data-k="lang">${LANGS.map(l => `<option ${l === c.lang ? 'selected' : ''}>${l}</option>`).join('')}</select></label></details>
+    <details><summary>More details</summary>${inp('site','Website','acme.com')}${inp('cat','Category','e.g. payroll software')}${inp('rivals','Competitors','Separate with commas')}<label>Logo<span class="lgrow">${c.logo ? `<img src="${esc(c.logo)}" alt="">` : ''}<button type="button" class="mini" data-a="logo">${c.logo ? 'Change' : 'Upload'}</button>${c.logo ? '<button type="button" class="lnk" data-a="logox">Remove</button>' : ''}</span></label><label>Brand colour<input type="color" data-k="color" value="${/^#[0-9a-f]{6}$/i.test(c.color || '') ? c.color : '#702963'}" style="padding:2px;height:40px"></label><label>Language<select data-k="lang">${LANGS.map(l => `<option ${l === c.lang ? 'selected' : ''}>${l}</option>`).join('')}</select></label></details>
     <div class="row"><button type="button" class="lnk" data-a="sample">Try a sample business</button><button type="button" class="btn p" data-a="brief-save">Save</button></div>
   </div>`;
 }
@@ -684,7 +690,8 @@ async function generate(t, topic, notes){
     S.piece = {id:'p' + Date.now(), type:t.id, co:S.co.name, topic:topic || '', at:Date.now(), content:normalize(t, raw)}; S.view = 'preview'; S.rot = 0; S.more = false;
     S.busy = false; S.gen = null; S.live = null; unwait();
     const n = overCount();
-    say('a', `Here's your ${lc(t.n)}. ${n ? `${n} item${n > 1 ? 's are' : ' is'} over the limit, marked in red. Say "fix" or click the red badge.` : 'Everything fits its limits.'} Switch to Edit to change any word.` + (t.fields.some(f => f.kind === 'i') ? ' Press Make image for a first visual.' : '') + (raw._assumed ? `\nAssumed: ${raw._assumed}` : ''), {tips:Array.isArray(raw._tips) ? raw._tips.slice(0, 3).map(String) : null});
+    setTimeout(() => autoImages(), 60);
+    say('a', `Here's your ${lc(t.n)}. ${n ? `${n} item${n > 1 ? 's are' : ' is'} over the limit, marked in red. Say "fix" or click the red badge.` : 'Everything fits its limits.'} Switch to Edit to change any word.` + (t.fields.some(f => f.kind === 'i') ? ' The image is on its way; you can also upload your own photo.' : '') + (raw._assumed ? `\nAssumed: ${raw._assumed}` : ''), {tips:Array.isArray(raw._tips) ? raw._tips.slice(0, 3).map(String) : null});
     return true;
   } catch (e) { S.busy = false; S.gen = null; S.live = null; unwait(); say('a', ctrl && ctrl.signal.aborted ? 'Stopped.' : errMsg(e)); return false; }
   finally { busyUI(); paintCanvas(); save(); }
@@ -718,7 +725,7 @@ function fieldHtml(f){
 }
 const brandColor = () => /^#[0-9a-f]{6}$/i.test(S.co.color || '') ? S.co.color : '#702963';
 function previewHtml(t, content, gen){
-  try { return TechnePreview.render(t, content, {co:S.co, topic:S.piece && S.piece.topic, svg:!gen && S.piece && S.piece.svg, rot:S.rot || 0, more:S.more, gen, busyImg:S.busyImg}); }
+  try { return TechnePreview.render(t, content, {co:S.co, topic:S.piece && S.piece.topic, svg:!gen && S.piece && S.piece.svg, pics:!gen && S.piece && S.piece.pics, rot:S.rot || 0, more:S.more, gen, busy:IMGQ}); }
   catch (e) { console.log('preview', e); return '<p class="note">This preview could not be drawn. Switch to Edit to see every field.</p>'; }
 }
 function paintCanvas(){
@@ -752,30 +759,41 @@ function liveText(t, txt){
   const raw = partialJSON(txt); if (!raw || S.gen !== t.id) return;
   S.live = normalize(t, raw); const sg = $('#stage'); if (sg) sg.innerHTML = previewHtml(t, S.live, true);
 }
-/* images: the model draws an SVG for a creative brief */
+/* images: with the backend, a photo model; in the preview, the writer draws a designed SVG */
 const RATIO = {'1.91/1':[1200,628], '1/1':[1080,1080], '4/5':[1080,1350], '9/16':[1080,1920], '16/9':[1920,1080], '2/3':[1000,1500], '3/1':[1500,500], '3/2':[1500,1000], '1/1.414':[1000,1414], '4/3':[1200,900], '6/5':[1200,1000]};
+const IMGQ = new Set();
 function briefAt(key, idx){
   const c = S.piece.content; if (key.includes('.')) { const [g, sub] = key.split('.'); return (c[g] && c[g][idx] && c[g][idx][sub]) || ''; }
   const v = c[key]; return Array.isArray(v) ? v[idx] || v[0] || '' : v || '';
 }
+const headOf = () => { const c = S.piece.content, h = ['h','hh','hook','t','lh','sh','post','pt','intro'].map(k => c[k]).find(x => Array.isArray(x) ? x[0] : x); return String(Array.isArray(h) ? h[0] : h || '').split('\n')[0].slice(0, 120); };
+const onImage = b => { const m = String(b || '').match(/text on (?:the )?image[^:]*:\s*["“]?([^\n"”]+)/i); return m ? m[1].replace(/[.]\s*$/, '').trim() : ''; };
 function svgPrompt(t, brief, w, h){
-  const c = S.piece.content, head = ['h','hh','hook','t','lh','sh'].map(k => c[k]).find(Boolean);
-  return `You are techne, an art director. Draw one marketing visual as a single SVG for ${S.co.name}.
+  const txt = onImage(brief);
+  return `You are techne, a senior art director. Design one finished marketing visual as a single SVG for ${S.co.name}.
 
 ## The piece: ${t.p}, ${t.n}
-Headline: ${Array.isArray(head) ? head[0] : head || 'none'}
+Headline: ${headOf() || 'none'}
 Creative brief: ${brief || 'An on-brand visual that fits this piece.'}
+What ${S.co.name} sells: ${S.co.sells}
 
-## Brand
-- Main colour: ${brandColor()}. Use it with white, one light tint of it and one dark shade of it. Nothing garish.
-- What they sell: ${S.co.sells}
+## Art direction
+- Main colour ${brandColor()}, with white, a light tint and a deep shade of it, plus at most one warm accent. Calm, premium, uncluttered.
+- Make it look designed, not clip-art: a clear focal point, depth (soft shadows with low opacity, overlapping layers), linear or radial gradients, rounded geometry, generous empty space.
+- Draw the subject concretely with shapes: product boxes, packaging, a laptop or phone showing a simple dashboard or chart, shelves, people as simple faceless silhouettes, icons. Match the brief.
+${txt ? `- Set this text exactly, as the headline of the image: "${txt}". Large, bold, legible, font-family="Montserrat, Arial, sans-serif", font-weight="700", high contrast, inside a safe area 8% from every edge, never overlapping busy shapes.` : '- No text in the image.'}
 
-## Rules
+## Format
 - Output only the SVG, starting with <svg and ending with </svg>. No code fences, no text around it.
-- viewBox="0 0 ${w} ${h}", width="${w}" height="${h}", xmlns="http://www.w3.org/2000/svg".
-- A clean, modern flat illustration or bold abstract composition of the brief: simple shapes, a clear focal point, generous space. No photos, no people's faces, no logos of other brands.
-- If the brief names text on the image, set exactly that text, large and legible, in font-family="Montserrat, Arial, sans-serif" with font-weight 700, and keep it inside a safe area 8% from every edge. Otherwise use no text at all.
-- No <script>, no <image>, no external links, no <foreignObject>, no filters heavier than one blur. At most 60 elements.`;
+- viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" xmlns="http://www.w3.org/2000/svg". Fill the whole canvas with a background first.
+- Allowed: rect, circle, ellipse, path, polygon, line, text, g, defs, linearGradient, radialGradient, clipPath, one feGaussianBlur. Not allowed: script, image, foreignObject, external links. At most 150 elements.`;
+}
+function photoPrompt(t, brief){
+  const txt = onImage(brief);
+  return `You are techne. ${brief || 'An on-brand visual for this piece.'}
+For: a ${t.n} (${t.p}) by ${S.co.name}, who sell: ${S.co.sells}. Buyers: ${S.co.aud}.
+Style: premium commercial ${/print|brochure|flyer|poster/i.test(t.n) ? 'print design' : 'advertising photography'}, natural light, clean composition with room for copy, brand colour ${brandColor()} as an accent.
+${txt ? `Render this text clearly and spelled exactly: "${txt}".` : 'No text, letters or numbers in the image.'} No logos of other brands, no watermarks, no recognisable real people.`;
 }
 function cleanSvg(txt){
   const m = String(txt).match(/<svg[\s\S]*<\/svg>/i); if (!m) return null;
@@ -783,20 +801,63 @@ function cleanSvg(txt){
   if (!/xmlns=/.test(s)) s = s.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"');
   return btoa(unescape(encodeURIComponent(s)));
 }
-async function makeImage(v){
-  if (S.busy || !S.piece) return;
-  const [key, idx, ratio] = v.split(':'), id = key + ':' + idx, [w, h] = RATIO[ratio] || [1200, 1200], t = T();
-  if (!TECHNE_API) await cap('sample', 3000);
-  if (!take()) return;
-  S.busy = true; S.busyImg = id + ':'; busyUI(); S.view = 'preview'; paintCanvas(); setTab('content');
+async function photo(prompt, w, h, ctl){
+  const r = await fetch(TECHNE_API.replace(/\/?$/, '/') + 'image', {method:'POST', headers:{'content-type':'application/json'}, signal:ctl.signal, body:JSON.stringify({prompt, size:w > h * 1.15 ? '1536x1024' : h > w * 1.15 ? '1024x1536' : '1024x1024'})});
+  if (!r.ok) throw {message:'the image service said no (' + r.status + ')'};
+  const j = await r.json(); if (!j.b64) throw {message:'the image came back empty'}; return j.b64;
+}
+function setPic(id, kind, b64){
+  const p = S.piece; p.pics = Object.assign({}, p.pics); p.svg = Object.assign({}, p.svg);
+  delete p.pics[id]; delete p.svg[id]; (kind === 'jpg' ? p.pics : p.svg)[id] = b64;
+}
+function repaintStage(){ const sg = $('#stage'); if (sg && S.piece && !S.gen && (S.view || 'preview') === 'preview') paintCanvas(); }
+async function makeImage(v, auto){
+  if (!S.piece) return;
+  const [key, idx, ratio] = v.split(':'), id = key + ':' + idx, [w, h] = RATIO[ratio] || [1200, 1200], t = T(), pid = S.piece.id;
+  if (IMGQ.has(id)) return;
+  if (!auto) { if (!TECHNE_API) await cap('sample', 3000); if (!take()) return; }
+  IMGQ.add(id); if (!auto) { S.view = 'preview'; setTab('content'); } repaintStage();
   let ok = false;
   try {
-    const b64 = cleanSvg(await ai(svgPrompt(t, briefAt(key, +idx), w, h)));
-    if (!b64) throw {message:'the image came back empty, please try again'};
-    pushHist(); S.piece.svg = Object.assign({}, S.piece.svg, {[id]:b64}); ok = true;
-    say('a', 'Here is a first visual. Ask me to change colours, layout or the text on it, or press Redraw for another take.');
-  } catch (e) { say('a', ctrl && ctrl.signal.aborted ? 'Stopped.' : errMsg(e)); }
-  finally { S.busy = false; S.busyImg = null; if (!ok) refund(); busyUI(); paintCanvas(); save(); }
+    const ctl = new AbortController(), brief = briefAt(key, +idx);
+    if (TECHNE_API) { const b = await photo(photoPrompt(t, brief), w, h, ctl); if (S.piece && S.piece.id === pid) { pushHist(); setPic(id, 'jpg', b); } }
+    else { const b = cleanSvg(await ai(svgPrompt(t, brief, w, h), null, false, ctl)); if (!b) throw {message:'the image came back empty, please try again'}; if (S.piece && S.piece.id === pid) { pushHist(); setPic(id, 'svg', b); } }
+    ok = true;
+  } catch (e) { if (!auto) say('a', 'I could not create that image: ' + errMsg(e).replace(/^Something went wrong: /, '')); }
+  finally { IMGQ.delete(id); if (!ok && !auto) refund(); repaintStage(); save(); }
+}
+async function autoImages(){
+  if (!S.piece || S.piece.auto) return; S.piece.auto = true;
+  const vs = [...document.querySelectorAll('#stage [data-a=mkimg]')].map(b => b.dataset.v).filter((x, i, a) => a.indexOf(x) === i).slice(0, 2);
+  for (const v of vs) await makeImage(v, true);
+}
+/* the user's own photo, scaled down in the browser */
+function shrink(file, max, type){
+  return new Promise((res, rej) => { const r = new FileReader(); r.onerror = rej; r.onload = () => { const im = new Image(); im.onerror = rej; im.onload = () => {
+    const k = Math.min(1, max / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+    const g = c.getContext('2d'); if (type === 'image/jpeg') { g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); } g.drawImage(im, 0, 0, c.width, c.height); res(c.toDataURL(type, .86)); }; im.src = r.result; }; r.readAsDataURL(file); });
+}
+let upFor = null;
+function pickFile(what){ upFor = what; const f = $('#fileIn'); f.value = ''; f.click(); }
+$('#fileIn').addEventListener('change', async ev => {
+  const file = ev.target.files && ev.target.files[0]; if (!file || !upFor) return;
+  if (!/^image\/(png|jpe?g|webp|gif)$/.test(file.type)) return toast('Please choose a PNG, JPG or WebP image');
+  try {
+    if (upFor === 'logo') { S.co.logo = await shrink(file, 256, 'image/png'); save(); paintChat(); repaintStage(); toast('Logo added'); }
+    else if (S.piece) { const d = await shrink(file, 1600, 'image/jpeg'); pushHist(); setPic(upFor, 'jpg', d.split(',')[1]); S.view = 'preview'; paintCanvas(); save(); }
+  } catch (e) { toast('That image could not be read'); }
+});
+async function downloadImage(v){
+  const [key, idx, ratio] = v.split(':'), id = key + ':' + idx, p = S.piece; let blob = null, ext = '.png';
+  if (p.pics && p.pics[id]) { blob = await (await fetch('data:image/jpeg;base64,' + p.pics[id])).blob(); ext = '.jpg'; }
+  else if (p.svg && p.svg[id]) {
+    const [w, h] = RATIO[ratio] || [1200, 1200], im = new Image(); im.src = 'data:image/svg+xml;base64,' + p.svg[id]; await im.decode();
+    const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(im, 0, 0, w, h); blob = await new Promise(r => c.toBlob(r, 'image/png'));
+  }
+  if (!blob) return; const name = fname('-image-' + (+idx + 1) + ext);
+  const d = await Promise.race([cap('downloads', 1500), new Promise(r => setTimeout(() => r(null), 3000))]);
+  if (d) { try { await d.save({filename:name, data:blob}); } catch (e) { if (e && e.code !== 'declined') toast('Download did not work here'); } return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
 }
 /* suggestions before publishing come later, in the chat */
 function suggestChecks(){
@@ -845,7 +906,9 @@ function library(){ try { return JSON.parse(localStorage.getItem('techne-lib') |
 let st = 0;
 function save(){ clearTimeout(st); st = setTimeout(() => { try {
   localStorage.setItem('techne', JSON.stringify({co:S.co, briefDone:S.briefDone}));
-  if (S.piece) { const lib = library().filter(p => p.id !== S.piece.id); lib.unshift(S.piece); localStorage.setItem('techne-lib', JSON.stringify(lib.slice(0, 40))); }
+  if (S.piece) { const lib = library().filter(p => p.id !== S.piece.id); lib.unshift(S.piece);
+    try { localStorage.setItem('techne-lib', JSON.stringify(lib.slice(0, 40))); }
+    catch (x) { localStorage.setItem('techne-lib', JSON.stringify(lib.slice(0, 40).map((p, i) => i ? Object.assign({}, p, {pics:{}}) : p))); } }
 } catch (e) {} }, 300); }
 let tt = 0;
 function toast(m){ const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 1800); }
@@ -930,6 +993,10 @@ document.addEventListener('click', ev => {
     case 'shuffle': S.rot = (S.rot || 0) + 1; return paintCanvas();
     case 'more': S.more = true; return paintCanvas();
     case 'mkimg': return makeImage(v);
+    case 'upimg': { const [k2, i2] = v.split(':'); return pickFile(k2 + ':' + i2); }
+    case 'dlimg': return downloadImage(v);
+    case 'logo': return pickFile('logo');
+    case 'logox': delete S.co.logo; save(); paintChat(); return;
     case 'exp': $('#exp').classList.toggle('on'); return;
     case 'theme': return theme(S.theme === 'dark' ? 'light' : 'dark');
     case 'start': case 'login': if (S.user) { location.hash = 'app'; return; } return openGate(a);

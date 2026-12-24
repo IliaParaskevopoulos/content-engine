@@ -44,6 +44,14 @@ GitHub Pages only serves files, and an API key in a public page can be copied by
 3. Wrangler prints a URL such as `https://techne-api.<your-name>.workers.dev`.
 4. In `index.html`, set `const TECHNE_API = 'https://techne-api.<your-name>.workers.dev';`, commit and push.
 
+## Images
+
+Every piece with a visual gets its first image automatically. Each image also has **New image**, **Upload** (use your own photo) and **Download** buttons. Logos can be uploaded in the business details and appear in every preview.
+
+- **In the Claude preview** the writer designs the image itself as a vector graphic, in the brand colour, with the text from the image brief. This is free and quick, but looks like an illustration, not a photo.
+- **With the backend on**, images come from a photo model through `POST /image` on the same worker. Add the secret `OPENAI_API_KEY` (`npx wrangler secret put OPENAI_API_KEY`); the model defaults to `gpt-image-2` and can be changed with `IMAGE_MODEL`. At medium quality this costs roughly a few cents per image, so count images against credits before launch.
+- Photos are kept in the browser for now. Move them to storage (for example Supabase Storage or Cloudflare R2) when you add the database.
+
 ## Free trial and checkout
 
 New visitors give their email (Start free or Log in) and get 10 free prompts; when they run out, an upgrade window shows the plans. In `index.html`:
