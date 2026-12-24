@@ -36,13 +36,14 @@
     return {text};
   }
   sample.limits = async () => ({webSearch: false});
+  try { localStorage.setItem('techne-user', JSON.stringify({email:'demo@lumio.example', left:10})); localStorage.setItem('techne-theme', 'light'); } catch (e) {}
   window.claude = {use: name => Promise.resolve(name === 'sample' ? sample : null)};
   addEventListener('DOMContentLoaded', () => {
     const c = document.createElement('div');
     c.innerHTML = '<svg width="22" height="26" viewBox="0 0 22 26"><path d="M2 2l17 11-8 1.5L7 23z" fill="#1f1a1e" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>';
     c.style.cssText = 'position:fixed;left:0;top:0;z-index:99999;pointer-events:none;transform:translate(900px,500px)';
     const ring = document.createElement('div');
-    ring.style.cssText = 'position:fixed;z-index:99998;pointer-events:none;width:34px;height:34px;border-radius:50%;background:rgba(227,176,75,.45);opacity:0;transform:translate(-50%,-50%)';
+    ring.style.cssText = 'position:fixed;z-index:99998;pointer-events:none;width:34px;height:34px;border-radius:50%;background:rgba(242,184,220,.6);opacity:0;transform:translate(-50%,-50%)';
     document.body.append(ring, c);
     addEventListener('mousemove', e => { c.style.transform = `translate(${e.clientX - 2}px,${e.clientY - 2}px)`; ring.style.left = e.clientX + 'px'; ring.style.top = e.clientY + 'px'; }, true);
     addEventListener('mousedown', () => { ring.style.opacity = 1; }, true);

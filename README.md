@@ -43,6 +43,16 @@ GitHub Pages only serves files, and an API key in a public page can be copied by
 3. Wrangler prints a URL such as `https://techne-api.<your-name>.workers.dev`.
 4. In `index.html`, set `const TECHNE_API = 'https://techne-api.<your-name>.workers.dev';`, commit and push.
 
+## Free trial and checkout
+
+New visitors give their email (Start free or Log in) and get 10 free prompts; when they run out, an upgrade window shows the plans. In `index.html`:
+
+- `FREE` sets the number of free prompts.
+- `SIGNUP_API` is where new emails are sent (`{email, news}`); until it is set, emails stay only in the visitor's browser.
+- `CHECKOUT` holds a payment link per plan (for example Stripe Payment Links); until set, the buttons say checkout opens at launch.
+
+The counter currently lives in the browser, so it can be reset by clearing site data. Before launch, count prompts on the server (see the checklist).
+
 ## Re-record the demo video
 
 The hero video is a scripted walkthrough of the real app with sample answers, so it always matches the current design.

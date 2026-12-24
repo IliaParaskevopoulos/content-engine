@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>techne — your business's content engine</title>
-<meta name="claude:search" content="techne is a content engine for marketers. A short landing page with a demo video, 198 content types grouped into 16 channels and pricing leads into a two-panel workspace: a chat on the left where the user describes their business and asks for content, and a canvas on the right where each asset appears as an editable field with live character counters against the platform's limits. Byzantine purple, white and gold, Montserrat. Similar to ChatGPT or an AI copywriting app.">
+<meta name="claude:search" content="techne is a content engine for marketers. A short landing page with a demo video, 198 content types grouped into 17 channels and pricing leads into a two-panel workspace: a chat on the left where the user describes their business and asks for content, and a canvas on the right where each asset appears as an editable field with live character counters against the platform's limits. Byzantine purple, white and gold, Montserrat. Similar to ChatGPT or an AI copywriting app.">
 <meta name="description" content="Posts, ads, reels and sales kits in your voice, with every platform limit built in.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--p:#702963;--pa:light-dark(#702963,#dc9bd0);--gold:#e3b04b;--bg:light-dark(#fff,#141015);--ink:light-dark(#1f1a1e,#f3edf2);--mu:light-dark(#6b6168,#b5a9b2);--line:light-dark(#e8e3e0,#352b32);--tint:light-dark(#f7f3f6,#1f181e);--card:light-dark(#fff,#1c161b);--band:light-dark(#702963,#3a1534);--gt:light-dark(#fbf0d9,#3b2f17);--red:light-dark(#c0362c,#ff8a80);--amber:light-dark(#9a6510,#f0c36b)}
+:root{color-scheme:light dark;--p:#702963;--pa:light-dark(#702963,#dc9bd0);--gold:#f2b8dc;--bg:light-dark(#fff,#141015);--ink:light-dark(#1f1a1e,#f3edf2);--mu:light-dark(#6b6168,#b5a9b2);--line:light-dark(#e8e3e0,#352b32);--tint:light-dark(#f7f3f6,#1f181e);--card:light-dark(#fff,#1c161b);--band:light-dark(#702963,#3a1534);--gt:light-dark(#fbf0d9,#3b2f17);--red:light-dark(#c0362c,#ff8a80);--amber:light-dark(#9a6510,#f0c36b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
@@ -54,15 +54,15 @@ a{color:inherit}
 <div class="band">
   <header class="w top">
     <a class="brand" href="#" aria-label="techne home" style="color:#fff">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="5" width="8" height="8" rx="2" fill="#fff" opacity=".45"/><rect x="2" y="16" width="8" height="8" rx="2" fill="#fff" opacity=".7"/><rect x="2" y="27" width="8" height="8" rx="2" fill="#fff"/><path d="M10 9c8 0 9 11 16 11M10 20h16M10 31c8 0 9-11 16-11" stroke="#fff" stroke-width="1.6" fill="none" opacity=".8"/><circle cx="30" cy="20" r="8" fill="#e3b04b"/></svg>
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="5" width="8" height="8" rx="2" fill="#fff" opacity=".45"/><rect x="2" y="16" width="8" height="8" rx="2" fill="#fff" opacity=".7"/><rect x="2" y="27" width="8" height="8" rx="2" fill="#fff"/><path d="M10 9c8 0 9 11 16 11M10 20h16M10 31c8 0 9-11 16-11" stroke="#fff" stroke-width="1.6" fill="none" opacity=".8"/><circle cx="30" cy="20" r="8" fill="#f2b8dc"/></svg>
       <span>techne</span><span class="tag">content engine</span>
     </a>
-    <nav><a href="#types">Content types</a><a href="#pricing">Pricing</a><a class="btn ghost" href="#app">Log in</a><a class="btn gd" href="#app">Start free</a></nav>
+    <nav><a href="#types">Content types</a><a href="#pricing">Pricing</a><button class="btn ghost" data-a="login">Log in</button><button class="btn gd" data-a="start">Start free</button><button class="thm" data-a="theme" aria-label="Switch to dark mode"></button></nav>
   </header>
   <section class="w hero">
     <h1>Your business's content engine.</h1>
-    <p>Posts, ads, reels and sales kits in your voice, with every platform limit built in.</p>
-    <div class="cta"><a class="btn gd" href="#app">Start free</a><a class="btn ghost" href="#demo">Watch the demo</a></div>
+    <p>Posts, ads, reels and sales kits in your voice.</p>
+    <div class="cta"><button class="btn gd" data-a="start">Start free</button></div>
   </section>
 </div>
 
@@ -82,7 +82,7 @@ a{color:inherit}
     <div class="chrome"><i></i><i></i><i></i><span>techne.app</span></div>
     <div class="vid" id="vid">
       <video id="demovid" src="demo.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Demo: describing a business, asking for Google ads, fixing a headline that is too long and turning the ads into a LinkedIn post"></video>
-      <div class="ph"><div><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" fill="#702963"/><path d="M29 23l22 13-22 13z" fill="#e3b04b"/></svg><b>Demo video</b></div></div>
+      <div class="ph"><div><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" fill="#702963"/><path d="M29 23l22 13-22 13z" fill="#f2b8dc"/></svg><b>Demo video</b></div></div>
     </div>
   </div>
 </section>
@@ -122,7 +122,7 @@ a{color:inherit}
 .foot a{color:var(--mu);text-decoration:none;margin-left:16px}.foot a:hover{color:var(--pa)}
 </style>
 <section class="w sec" id="types">
-  <h2>198 content types. 16 channels.</h2>
+  <h2>198 content types. 17 channels.</h2>
   <p class="k">Every field and limit, ready for the ad manager.</p>
   <div class="tiles" id="tiles"></div>
   <div class="tlist" id="tlist"></div>
@@ -241,15 +241,40 @@ a{color:inherit}
 .to:hover{background:var(--tint)}.to strong{font-size:14.5px}.to small{grid-column:2;font-size:12px;color:var(--mu)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:99}
 .toast.on{opacity:1}
+.thm{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:none;color:#fff;display:grid;place-items:center;cursor:pointer;flex:none;padding:0}
+.thm svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.thm.in{width:36px;height:36px;border-color:var(--line);color:var(--ink);background:var(--bg)}
+.ab .brand svg [fill="#702963"]{fill:var(--pa)}.ab .brand svg [stroke="#702963"]{stroke:var(--pa)}
+.abtn.left{background:var(--tint);border-color:transparent;color:var(--pa)}
+.abtn.left.low{background:var(--gold);color:#3a1534}
+.mb.gate{display:block;width:min(460px,100%);padding:28px;overflow:auto}
+.mb.gate.wide{width:min(840px,100%)}
+.gate h3{font-size:24px;color:var(--pa);margin-bottom:8px}
+.gate p{color:var(--mu);margin:0 0 18px}
+.gate input[type=email]{width:100%;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);min-height:48px;margin-bottom:12px}
+.gate form .btn{width:100%}
+.gate .ck{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--mu);margin:0 0 14px;cursor:pointer}
+.gate .ck input{width:18px;height:18px;margin-top:2px;accent-color:var(--p)}
+#gatec>small{display:block;color:var(--mu);font-size:12.5px;margin-top:12px}
+.gate .err{color:var(--red);font-size:13px;font-weight:600;margin:-4px 0 10px}
+.gplans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 16px}
+@media(max-width:640px){.gplans{grid-template-columns:minmax(0,1fr)}}
+.gp{border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:10px;align-content:start}
+.gp.hot{border:2px solid var(--p)}
+.gp b{font-size:15px}.gp .pr{font-size:30px;margin:0}
+.gp ul{margin:0;padding:0;list-style:none;font-size:13px;color:var(--mu);display:grid;gap:4px}
+.gx{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 </style>
 <div class="app" id="app" hidden>
   <header class="ab">
-    <a class="brand" href="#" aria-label="Back to the techne site"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="5" width="8" height="8" rx="2" fill="#702963" opacity=".45"/><rect x="2" y="16" width="8" height="8" rx="2" fill="#702963" opacity=".7"/><rect x="2" y="27" width="8" height="8" rx="2" fill="#702963"/><path d="M10 9c8 0 9 11 16 11M10 20h16M10 31c8 0 9-11 16-11" stroke="#702963" stroke-width="1.6" fill="none"/><circle cx="30" cy="20" r="8" fill="#e3b04b"/></svg><span>techne</span></a>
+    <a class="brand" href="#" aria-label="Back to the techne site"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="5" width="8" height="8" rx="2" fill="#702963" opacity=".45"/><rect x="2" y="16" width="8" height="8" rx="2" fill="#702963" opacity=".7"/><rect x="2" y="27" width="8" height="8" rx="2" fill="#702963"/><path d="M10 9c8 0 9 11 16 11M10 20h16M10 31c8 0 9-11 16-11" stroke="#702963" stroke-width="1.6" fill="none"/><circle cx="30" cy="20" r="8" fill="#f2b8dc"/></svg><span>techne</span></a>
     <span class="sp"></span>
     <div class="tabs"><button class="abtn" data-tab="chat">Chat</button><button class="abtn" data-tab="content">Content</button></div>
     <button class="abtn hide-s" id="brandBtn" data-a="brand">Your business</button>
     <button class="abtn hide-s" data-a="lib">Library</button>
+    <button class="abtn left" id="left" data-a="paywall"></button>
     <button class="abtn" data-a="new">+ New</button>
+    <button class="thm in" data-a="theme" aria-label="Switch to dark mode"></button>
   </header>
   <div class="aw" id="aw" data-tab="chat">
     <section class="chat" aria-label="Chat">
@@ -267,6 +292,7 @@ a{color:inherit}
 </div>
 
 <div class="modal" id="modal" hidden><div class="mb" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="mh"><h3 id="mt">Formats</h3><button class="mini" data-a="mclose">Close</button></div><div class="mf" id="mf"></div><div class="ml" id="ml"></div></div></div>
+<div class="modal" id="gate" hidden><div class="mb gate" role="dialog" aria-modal="true" aria-label="Account"><div id="gatec"></div></div></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script src="types.js"></script>
@@ -274,6 +300,10 @@ a{color:inherit}
 {
 /* Live site: set to your backend URL, which receives {prompt, web} and streams text back. See README.md and worker/. */
 const TECHNE_API = '';
+/* Free trial and checkout. SIGNUP_API receives {email, news} when someone starts; CHECKOUT holds each plan's payment link (e.g. Stripe). */
+const FREE = 10;
+const SIGNUP_API = '';
+const CHECKOUT = {Starter:'', Growth:'', Agency:''};
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -295,10 +325,12 @@ function pf(s){
   return {k, l, min, max, gen, rec, mx, kind:kd, sub: kd === 'g' ? sub.split('/').map(x => { const [a, b, c, d] = x.split(':'); return {k:a, l:b, mx:+c || 0, kind:d || 't'}; }) : null};
 }
 const TYPES = window.TECHNE_TYPES.map(t => ({id:slugify(t[2]), g:t[0], p:t[1], n:t[2], k:t[3], d:t[4], fields:t[5].split(';').map(pf), c:t[6] || 1, w:!!t[7], x:t[8] || ''}));
+const GI = g => GROUPS.findIndex(x => x[0] === g);
+TYPES.sort((a, b) => GI(a.g) - GI(b.g));
 const byId = id => TYPES.find(t => t.id === id);
 const lc = n => /^(LinkedIn|Google|Meta|Instagram|TikTok|YouTube|Facebook|Microsoft|Amazon|Apple|Snapchat|Pinterest|Reddit|X |Threads|Bluesky|Performance|Demand|SEO|SMS|WhatsApp|RFP|ROI|Advantage|FAQ)/.test(n) ? n : n[0].toLowerCase() + n.slice(1);
 const byName = n => { n = String(n || '').toLowerCase().trim(); return TYPES.find(t => lc(t.n) === n) || TYPES.find(t => n && (lc(t.n).includes(n) || n.includes(lc(t.n)))); };
-const POPULAR = ['linkedin-company-post','responsive-search-ad','performance-max-asset-group','instagram-or-facebook-reel','meta-single-image-ad','blog-post','sales-one-pager','newsletter'];
+const POPULAR = ['meta-single-image-ad','linkedin-company-post','sales-one-pager','responsive-search-ad','performance-max-asset-group','instagram-or-facebook-reel','blog-post','newsletter'];
 const gIcon = g => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${(GROUPS.find(x => x[0] === g) || GROUPS[0])[2]}"/></svg>`;
 const tag = k => `<span class="tg ${KIND[k][1]}">${KIND[k][0]}</span>`;
 const specOf = f => { const a = []; if (f.kind === 'g') a.push(f.min === f.max ? `${f.max} items` : `${f.min}–${f.max} items`); else if (f.max > 1) a.push(f.min === f.max ? `${f.max}` : `up to ${f.max}`); if (f.mx) a.push(`max ${f.mx}`); if (f.rec) a.push(`aim ${f.rec}`); return a.join(' · '); };
@@ -464,8 +496,13 @@ async function send(text){
   text = text.trim();
   if (S.busy) return;
   if (!hasBrief() || !S.briefDone) { say('a', 'Fill in your business first, so everything sounds like you.', {card:'brief'}); return; }
+  if (!S.pending && !text) return;
+  if (!take()) return;
+  let ok = false;
+  try { ok = await run(text); } finally { if (!ok) refund(); else if (S.left === 0) setTimeout(() => openGate('paywall'), 1400); }
+}
+async function run(text){
   if (S.pending) { const t = byId(S.pending); say('u', text ? `${t.n}: ${text}` : `Make a ${lc(t.n)}`); S.pending = null; paintPill(); return generate(t, text); }
-  if (!text) return;
   say('u', text); S.busy = true; busyUI();
   S.chat.push({r:'a', t:'Thinking', wait:true}); paintChat();
   try {
@@ -474,13 +511,13 @@ async function send(text){
     if (!raw) throw {message:'I could not read my own answer, please ask again'};
     if (raw.action === 'create' || raw.action === 'convert') {
       const to = byName(raw.type || raw.to);
-      if (!to) { say('a', 'I could not match that to a format. Pick one below.', {card:'pick'}); return; }
+      if (!to) { say('a', 'I could not match that to a format. Pick one below.', {card:'pick'}); return false; }
       if (raw.reply) say('a', raw.reply);
-      return raw.action === 'convert' ? generate(to, S.piece.topic || '', 'Adapt this source content:\n' + plain()) : generate(to, raw.topic || text);
+      return await (raw.action === 'convert' ? generate(to, S.piece.topic || '', 'Adapt this source content:\n' + plain()) : generate(to, raw.topic || text));
     }
     if (raw.action === 'edit' && raw.content && T()) { pushHist(); S.piece.content = normalize(T(), raw.content); S.piece.at = Date.now(); paintCanvas(); setTab('content'); }
-    say('a', raw.reply || 'Done.');
-  } catch (e) { S.busy = false; unwait(); say('a', errMsg(e)); }
+    say('a', raw.reply || 'Done.'); return true;
+  } catch (e) { S.busy = false; unwait(); say('a', errMsg(e)); return false; }
   finally { busyUI(); save(); }
 }
 async function generate(t, topic, notes){
@@ -494,7 +531,8 @@ async function generate(t, topic, notes){
     S.busy = false; S.gen = null; unwait();
     const n = overCount();
     say('a', `Here's your ${lc(t.n)}. ${n ? `${n} item${n > 1 ? 's are' : ' is'} over the limit, marked in red. Say "fix" or click the red badge.` : 'Everything fits its limits.'}` + (raw._assumed ? `\nAssumed: ${raw._assumed}` : ''));
-  } catch (e) { S.busy = false; S.gen = null; unwait(); say('a', ctrl && ctrl.signal.aborted ? 'Stopped.' : errMsg(e)); }
+    return true;
+  } catch (e) { S.busy = false; S.gen = null; unwait(); say('a', ctrl && ctrl.signal.aborted ? 'Stopped.' : errMsg(e)); return false; }
   finally { busyUI(); paintCanvas(); save(); }
 }
 function busyUI(){ $('#send').disabled = !!S.busy; }
@@ -584,17 +622,60 @@ async function copy(text){ try { await navigator.clipboard.writeText(text); toas
 function setTab(t){ S.tab = t; $('#aw').dataset.tab = t; document.querySelectorAll('.tabs [data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === t)); }
 function pick(id){ S.pending = id; closeModal(); paintPill(); setTab('chat'); $('#ci').focus(); }
 
+/* ---------- account, free prompts, theme ---------- */
+const MOON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
+const SUN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8z M12 2v2 M12 20v2 M4.9 4.9l1.4 1.4 M17.7 17.7l1.4 1.4 M2 12h2 M20 12h2 M4.9 19.1l1.4-1.4 M17.7 6.3l1.4-1.4"/></svg>';
+function theme(t){
+  S.theme = t; document.documentElement.dataset.theme = t;
+  document.querySelectorAll('[data-a=theme]').forEach(b => { b.innerHTML = t === 'dark' ? SUN : MOON; b.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'); });
+  try { localStorage.setItem('techne-theme', t); } catch (e) {}
+}
+function saveUser(){ try { localStorage.setItem('techne-user', JSON.stringify({email:S.user, left:S.left, news:S.news})); } catch (e) {} }
+function paintLeft(){ const b = $('#left'); if (!b) return; b.textContent = S.left > 0 ? `${S.left} free prompt${S.left === 1 ? '' : 's'} left` : 'Upgrade'; b.classList.toggle('low', S.left <= 2); }
+function take(){ if (S.left <= 0) { openGate('paywall'); return false; } S.left--; saveUser(); paintLeft(); return true; }
+function refund(){ S.left = Math.min(FREE, S.left + 1); saveUser(); paintLeft(); }
+function openGate(kind){
+  S.gate = kind; $('#gate').hidden = false;
+  const g = $('#gatec'); g.parentElement.classList.toggle('wide', kind === 'paywall');
+  if (kind === 'paywall') {
+    g.innerHTML = `<h3>${S.left > 0 ? 'Plans' : `You've used your ${FREE} free prompts`}</h3><p>Pick a plan to keep creating. Everything you made stays in your library.</p>
+    <div class="gplans">${PLANS.slice(1).map(p => `<div class="gp ${p[5] ? 'hot' : ''}"><b>${p[0]}</b><p class="pr">${p[1]}<small> ${p[2]}</small></p><ul>${p[3].map(x => `<li>${x}</li>`).join('')}</ul>${CHECKOUT[p[0]] ? `<a class="btn ${p[5] ? 'p' : ''}" href="${esc(CHECKOUT[p[0]])}" target="_blank" rel="noopener">${p[4]}</a>` : `<button class="btn ${p[5] ? 'p' : ''}" data-a="buy" data-v="${p[0]}">${p[4]}</button>`}</div>`).join('')}</div>
+    <div class="gx"><span class="spec">Done with you: we review and edit every piece. $490 / month.</span><button class="lnk" data-a="gclose">Not now</button></div>`;
+    return;
+  }
+  const login = kind === 'login';
+  g.innerHTML = `<h3>${login ? 'Log in' : 'Start free'}</h3><p>${login ? 'Enter your email to open your workspace.' : `${FREE} free prompts to try any format. No card needed.`}</p>
+  <form id="gform" novalidate><input type="email" id="gemail" placeholder="you@company.com" autocomplete="email" aria-label="Email" value="${esc(S.user || '')}"><p class="err" id="gerr" hidden></p>
+  ${login ? '' : `<label class="ck"><input type="checkbox" id="gnews" ${S.news ? 'checked' : ''}> Send me occasional product news</label>`}
+  <button class="btn p">${login ? 'Continue' : `Start with ${FREE} free prompts`}</button></form>
+  <small>We use your email to run your account. Content is generated with AI.</small>
+  <button class="lnk" data-a="gclose" style="margin-top:6px">Cancel</button>`;
+  setTimeout(() => { const e = $('#gemail'); if (e) e.focus(); }, 30);
+}
+function closeGate(){ S.gate = null; $('#gate').hidden = true; }
+$('#gate').addEventListener('submit', ev => {
+  ev.preventDefault();
+  const email = $('#gemail').value.trim(), er = $('#gerr');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { er.hidden = false; er.textContent = 'Please enter a valid email.'; return; }
+  const nb = $('#gnews'); if (nb) S.news = nb.checked;
+  S.user = email; if (typeof S.left !== 'number') S.left = FREE; saveUser();
+  if (SIGNUP_API) fetch(SIGNUP_API, {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({email, news:!!S.news})}).catch(() => {});
+  closeGate(); location.hash = 'app';
+});
+$('#gate').addEventListener('click', ev => { if (ev.target.id === 'gate') closeGate(); });
+
 /* ---------- views ---------- */
 function route(){
+  if (location.hash === '#app' && !S.user) { location.hash = ''; openGate('start'); return; }
   const app = location.hash === '#app';
   $('#app').hidden = !app; document.body.style.overflow = app ? 'hidden' : '';
-  if (app) { if (!S.chat.length) welcome(); paintChat(); paintCanvas(); paintPill(); $('#brandBtn').textContent = S.co.name || 'Your business'; setTab(S.tab || 'chat'); }
+  if (app) { if (!S.chat.length) welcome(); paintChat(); paintCanvas(); paintPill(); $('#brandBtn').textContent = S.co.name || 'Your business'; setTab(S.tab || 'chat'); paintLeft(); }
 }
 function landing(){
   $('#tiles').innerHTML = GROUPS.map(g => { const n = TYPES.filter(t => t.g === g[0]).length, open = S.tile === g[0];
     return `<button class="tile" data-tile="${g[0]}" aria-expanded="${open}">${gIcon(g[0])}<b>${esc(g[1])}</b><span>${n}</span></button>`; }).join('');
   $('#tlist').innerHTML = S.tile ? TYPES.filter(t => t.g === S.tile).map(t => `<button data-start="${t.id}">${esc(t.n)}</button>`).join('') : '';
-  $('#plans').innerHTML = PLANS.map(p => `<article class="pl ${p[5] ? 'hot' : ''}"><h3>${p[0]}${p[5] ? '<em>Popular</em>' : ''}</h3><p class="pr">${p[1]}<small> ${p[2]}</small></p><ul>${p[3].map(x => `<li>${x}</li>`).join('')}</ul><a class="btn ${p[5] ? 'p' : ''}" href="#app">${p[4]}</a></article>`).join('');
+  $('#plans').innerHTML = PLANS.map(p => `<article class="pl ${p[5] ? 'hot' : ''}"><h3>${p[0]}${p[5] ? '<em>Popular</em>' : ''}</h3><p class="pr">${p[1]}<small> ${p[2]}</small></p><ul>${p[3].map(x => `<li>${x}</li>`).join('')}</ul><button class="btn ${p[5] ? 'p' : ''}" data-a="start">${p[4]}</button></article>`).join('');
 }
 
 /* ---------- events ---------- */
@@ -611,6 +692,11 @@ document.addEventListener('click', ev => {
   if (b.dataset.tab && !b.dataset.a) { setTab(b.dataset.tab); return; }
   const a = b.dataset.a, v = b.dataset.v, k = b.dataset.f, t = S.piece ? T() : null, f = k && t && t.fields.find(x => x.k === k), c = S.piece && S.piece.content;
   switch (a) {
+    case 'theme': return theme(S.theme === 'dark' ? 'light' : 'dark');
+    case 'start': case 'login': if (S.user) { location.hash = 'app'; return; } return openGate(a);
+    case 'paywall': return openGate('paywall');
+    case 'gclose': return closeGate();
+    case 'buy': return toast(`Checkout opens at launch. We'll email ${S.user || 'you'}.`);
     case 'voice': { const on = S.co.voice.includes(v); if (!on && S.co.voice.length >= 3) return toast('Up to three'); S.co.voice = on ? S.co.voice.filter(x => x !== v) : [...S.co.voice, v]; b.setAttribute('aria-pressed', !on); save(); return; }
     case 'sample': S.co = JSON.parse(JSON.stringify(SAMPLE)); paintChat(); return;
     case 'brief-save': if (!hasBrief()) return toast('Add company, what you sell and who buys it'); S.briefDone = true; $('#brandBtn').textContent = S.co.name; say('a', `Got it. What should we make for ${S.co.name}? Pick a format or just describe it.`, {card:'pick'}); return;
@@ -653,7 +739,7 @@ $('#ci').addEventListener('keydown', ev => { if (ev.key === 'Enter' && !ev.shift
 $('#ci').addEventListener('input', ev => { const e = ev.target; e.style.height = 'auto'; e.style.height = Math.min(160, e.scrollHeight) + 'px'; });
 $('#modal').addEventListener('input', ev => { if (ev.target.id === 'mq') { S.q = ev.target.value; paintList(); } });
 $('#modal').addEventListener('click', ev => { if (ev.target.id === 'modal') closeModal(); });
-document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && S.modal) closeModal(); });
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape') { if (S.gate) closeGate(); else if (S.modal) closeModal(); } });
 addEventListener('hashchange', route);
 
 function start(d){
@@ -664,6 +750,10 @@ function start(d){
   if (d && d.co) Object.assign(S, d, {busy:false, gen:null, modal:null});
   if (!Array.isArray(S.co.voice)) S.co.voice = [];
   S.chat = S.chat.filter(m => !m.wait);
+  let u = null, th = null; try { u = JSON.parse(localStorage.getItem('techne-user') || 'null'); th = localStorage.getItem('techne-theme'); } catch (e) {}
+  if (!(d && d.co)) { S.user = u && u.email || null; S.left = u && typeof u.left === 'number' ? u.left : FREE; S.news = !!(u && u.news); }
+  if (typeof S.left !== 'number') S.left = FREE;
+  theme(S.theme || th || 'light'); S.gate = null;
   landing(); route();
   window.claude?.hot?.snapshot?.(() => S);
 }
