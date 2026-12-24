@@ -44,6 +44,12 @@ GitHub Pages only serves files, and an API key in a public page can be copied by
 3. Wrangler prints a URL such as `https://techne-api.<your-name>.workers.dev`.
 4. In `index.html`, set `const TECHNE_API = 'https://techne-api.<your-name>.workers.dev';`, commit and push.
 
+## Web research
+
+- **Look up online** in the business details searches the web for the company (its own site first), fills in the empty fields and saves a list of facts that every piece then uses.
+- The chat searches the web when a request needs it: a link, the company's news or products, competitors, anything recent. Sources are shown as links under the answer.
+- On the backend the worker uses the `web_search_20260209` tool (needs a Claude 4.6 or later model; set `WEB_TOOL = "web_search_20250305"` for older ones) and sends the sources back to the page. Each search adds cost, so count look-ups against credits.
+
 ## Images
 
 Every piece with a visual gets its first image automatically. Each image also has **New image**, **Upload** (use your own photo) and **Download** buttons. Logos can be uploaded in the business details and appear in every preview.

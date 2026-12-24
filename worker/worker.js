@@ -31,9 +31,9 @@ export default {
       stream: true,
       messages: [{ role: 'user', content: prompt }]
     };
-    // Web research for types that need current sources (battlecards, news digests, competitor snapshots).
-    // Check the current web search tool version in the Anthropic docs before launch.
-    if (body.web) payload.tools = [{ type: 'web_search_20250305', name: 'web_search', max_uses: 5 }];
+    // Web research: company look-ups, links the user pastes, news, competitors.
+    // web_search_20260209 adds dynamic filtering and needs a Claude 4.6 or later model; use web_search_20250305 for older models.
+    if (body.web) payload.tools = [{ type: env.WEB_TOOL || 'web_search_20260209', name: 'web_search', max_uses: 6 }];
 
     const upstream = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
@@ -48,6 +48,7 @@ export default {
       const w = writable.getWriter(), enc = new TextEncoder(), dec = new TextDecoder();
       const rd = upstream.body.getReader();
       let buf = '';
+      const sources = [];
       try {
         for (;;) {
           const { done, value } = await rd.read();
@@ -60,9 +61,13 @@ export default {
             try {
               const ev = JSON.parse(line.slice(5));
               if (ev.type === 'content_block_delta' && ev.delta?.type === 'text_delta') await w.write(enc.encode(ev.delta.text));
+              if (ev.type === 'content_block_start' && ev.content_block?.type === 'web_search_tool_result' && Array.isArray(ev.content_block.content))
+                for (const r of ev.content_block.content) if (r?.url && sources.length < 12) sources.push({ url: r.url, title: r.title || r.url });
             } catch { /* keep-alives */ }
           }
         }
+        // The page reads the sources after this marker and keeps them out of the text.
+        if (sources.length) await w.write(enc.encode('\n<<<sources>>>' + JSON.stringify(sources)));
       } finally { await w.close(); }
     })();
 

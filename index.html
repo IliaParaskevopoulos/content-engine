@@ -336,6 +336,8 @@ html[data-mode=dark] .pv{--pc:#1d1a1d;--pi:#efe9ee;--pm:#a59ca3;--pl:#36303a}
 .dg{display:grid;grid-template-columns:24px 1fr;gap:8px;margin-bottom:8px}.dg>span{width:22px;height:22px;border-radius:50%;background:var(--bc);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center}.dg p{margin:0 0 3px}.brief{font-style:italic;color:var(--pm)}
 .trow{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;border-bottom:1px solid var(--pl);padding:4px 0;margin:0}
 .exp{position:relative}.exp>div{position:absolute;right:0;top:calc(100% + 4px);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px;display:none;z-index:5;min-width:140px;box-shadow:0 8px 24px -10px var(--sh)}.exp.on>div{display:grid}.exp>div button{border:0;background:none;text-align:left;padding:8px 10px;border-radius:6px;cursor:pointer;font-size:13px;font-weight:600}.exp>div button:hover{background:var(--tint)}
+.look{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:10px;background:var(--tint)}.look span{font-size:12.5px;color:var(--mu);flex:1 1 180px}.look .mini{border-color:var(--pa);color:var(--pa)}
+.srcs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;white-space:normal}.srcs span{width:100%;font-size:11.5px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.05em}.srcs a{font-size:12.5px;color:var(--pa);border:1px solid var(--line);border-radius:999px;padding:3px 10px;text-decoration:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.srcs a:hover{border-color:var(--pa)}
 .tips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .tips button{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:6px 11px;font-size:13px;text-align:left;cursor:pointer;color:var(--ink);line-height:1.35}
 .tips button:hover{border-color:var(--pa)}.tips button::before{content:"→ ";color:var(--pa);font-weight:700}
@@ -496,7 +498,9 @@ function brief(){
 - Voice: ${voice(c)}
 - Competitors and alternatives: ${c.rivals || 'not given'}
 - Proof points (use only these):
-${p.length ? p.map(x => '  - ' + x).join('\n') : '  - none given'}`;
+${p.length ? p.map(x => '  - ' + x).join('\n') : '  - none given'}${String(c.facts || '').trim() ? `
+- Facts found online about the company (use where relevant; do not add claims beyond these):
+${String(c.facts).split('\n').map(x => x.trim()).filter(Boolean).map(x => '  - ' + x.replace(/^[-•]\s*/, '')).join('\n')}` : ''}`;
 }
 const KHELP = {i:'Each creative brief: subject, composition, colours and text on the image (6 words max), then a line starting "Prompt:" with a ready-to-paste image-generator prompt.', v:'Write it as lines in the form: time | visual | voiceover | on-screen text.', m:'Markdown with headings.'};
 function schema(t){
@@ -552,11 +556,12 @@ ${S.chat.filter(m => m.t && !m.wait).slice(-6).map(m => (m.r === 'u' ? 'User: ' 
 "${msg}"
 
 ## Answer with one JSON object only, no code fences
-- To create new content: {"action":"create","type":"<exact name from the list>","topic":"<the topic or goal in a few words>","reply":"<one short sentence>"}
+- To create new content: {"action":"create","type":"<exact name from the list>","topic":"<the topic or goal in a few words>","reply":"<one short sentence>","notes":"<facts you found online, or empty>"}
 ${t ? `- To change the current piece: {"action":"edit","reply":"<one or two short sentences on what changed>","content":{<the full content, same keys>}}. Change only what the request touches.
 - To turn the current piece into another type: {"action":"convert","to":"<exact name from the list>","reply":"<one short sentence>"}
 ` : ''}- To answer a question, or ask one short clarifying question: {"action":"answer","reply":"<text>"}
 If the user names a platform or format, pick that type.
+You can search the web. Do it when the request needs current or company-specific facts you don't have: a link or website the user mentions, the company's products or news, competitors, prices, events, market data. Read the pages, then use what you found. For "create", put the facts you found in "notes" (a few short lines with the source names), so the writer can use them. Never search for general marketing advice.
 When the user asks how to do something, or what the best approach is, answer like a senior marketer: current best practice for that platform in 3 to 6 short points, then offer to apply it.
 Every answer may also include "tips": an array of up to 3 short next steps the user could ask for (each under 100 characters), such as adding a UTM link, a test variant or a follow-up piece.
 
@@ -577,20 +582,23 @@ async function cap(name, wait){
   return caps[name];
 }
 const PREVIEW = () => !TECHNE_API && !!window.claude?.use;
-let ctrl = null;
+let ctrl = null, lastSources = [];
 async function ai(prompt, onText, web, own){
-  const ctl = own || (ctrl = new AbortController());
+  const ctl = own || (ctrl = new AbortController()); if (!own) lastSources = [];
   if (TECHNE_API) {
     const r = await fetch(TECHNE_API, {method:'POST', headers:{'content-type':'application/json'}, signal:ctl.signal, body:JSON.stringify({prompt, web:!!web})});
     if (!r.ok) throw {message:'the server said no (' + r.status + ')'};
     const rd = r.body.getReader(), dec = new TextDecoder(); let out = '';
-    for (;;) { const {done, value} = await rd.read(); if (done) break; out += dec.decode(value, {stream:true}); onText && onText(out); }
-    return out;
+    const MK = '\n<<<sources>>>';
+    for (;;) { const {done, value} = await rd.read(); if (done) break; out += dec.decode(value, {stream:true}); onText && onText(out.split(MK)[0]); }
+    const [txt, src] = out.split(MK); if (!own && src) { try { lastSources = JSON.parse(src); } catch (e) {} }
+    return txt;
   }
   const sample = await Promise.race([cap('sample', 6000), new Promise(r => setTimeout(() => r(null), 12000))]);
   if (!sample) throw {code:'off'};
   let ws = false; if (web) { try { ws = !!(await sample.limits()).webSearch; } catch (e) {} }
   const res = await sample(prompt, {signal:ctl.signal, modelTier:'default', webSearch:ws || undefined, onText:({text}) => onText && onText(text)});
+  if (!own && Array.isArray(res.sources)) lastSources = res.sources;
   return res.text || '';
 }
 function parseJSON(txt){
@@ -612,6 +620,49 @@ function normalize(t, raw){
 }
 const errMsg = e => e && e.code === 'off' ? 'Generation is not switched on for this copy of techne yet.' : e && e.code === 'not_granted' ? 'I need your permission to write. Try again and allow it.' : e && e.code === 'rate_limited' ? 'Too many requests right now. Try again in a minute.' : 'Something went wrong: ' + ((e && e.message) || 'please try again') + '.';
 
+/* ---------- company research on the web ---------- */
+const srcList = () => (lastSources || []).filter(x => x && /^https:\/\//.test(x.url || '')).filter((x, i, a) => a.findIndex(y => y.url === x.url) === i).slice(0, 6).map(x => ({url:String(x.url), title:String(x.title || x.url).slice(0, 90)}));
+function researchPrompt(){
+  const c = S.co;
+  return `You are techne, a marketing researcher. Search the web for this company and read its own website first, then reliable public sources.
+
+Company: ${c.name || 'unknown'}${c.site ? `\nWebsite: ${c.site}` : ''}${c.cat ? `\nCategory: ${c.cat}` : ''}
+
+Return only one JSON object, no code fences, with these keys:
+- "found": true if you found the company, false if not.
+- "site": its website domain, like acme.com.
+- "cat": its category in a few words.
+- "sells": what it sells and for whom, one or two plain sentences.
+- "aud": who buys it (roles, company size or type, region), one line.
+- "voice": array of 1 to 3 words from this list that match how the website writes: ${VOICES.join(', ')}.
+- "lang": the main language of the website, one of: ${LANGS.join(', ')}.
+- "proof": array of up to 5 proof points stated on its site or in the press (results, customers, certifications, awards), each short. Only real ones.
+- "rivals": array of up to 5 competitors or alternatives.
+- "facts": array of 6 to 10 short facts useful for marketing content: products and features, prices or plans if public, markets, founding year and location, recent news or launches with month and year.
+Never invent anything. Leave a value empty when you could not find it.`;
+}
+async function research(){
+  if (S.busy) return; if (!S.co.name.trim() && !S.co.site.trim()) return toast('Add the company name or website first');
+  if (!TECHNE_API) await cap('sample', 3000); if (!take()) return;
+  S.busy = true; busyUI(); S.chat.push({r:'a', t:`Looking up ${S.co.name || S.co.site} online`, wait:true}); paintChat();
+  let ok = false;
+  try {
+    const raw = parseJSON(await ai(researchPrompt(), null, true)); unwait();
+    if (!raw || raw.found === false) { say('a', `I could not find ${S.co.name || S.co.site} online. Fill in the details yourself, or add the website and try again.`, {card:'brief'}); return; }
+    const c = S.co, arr = v => Array.isArray(v) ? v.map(String).map(x => x.trim()).filter(Boolean) : String(v || '').trim() ? [String(v).trim()] : [];
+    let n = 0; const fill = (k, v) => { v = String(v || '').trim(); if (v && !String(c[k] || '').trim()) { c[k] = v; n++; } };
+    fill('site', raw.site); fill('cat', raw.cat); fill('sells', raw.sells); fill('aud', raw.aud);
+    fill('proof', arr(raw.proof).join('\n')); fill('rivals', arr(raw.rivals).join(', '));
+    const vs = arr(raw.voice).map(v => VOICES.find(x => x.toLowerCase() === v.toLowerCase())).filter(Boolean).slice(0, 3); if (vs.length && (!c.voice.length || (c.voice.length === 1 && c.voice[0] === 'Plain-spoken'))) { c.voice = vs; n++; }
+    const lg = LANGS.find(x => x.toLowerCase() === String(raw.lang || '').toLowerCase()); if (lg && lg !== c.lang && !S.briefDone) { c.lang = lg; n++; }
+    const f = arr(raw.facts); if (f.length) c.facts = f.join('\n');
+    S.briefDone = false; ok = true;
+    say('a', `I read up on ${c.name || c.site} online${n ? ` and filled in ${n} field${n > 1 ? 's' : ''}` : ''}${f.length ? `, plus ${f.length} facts I'll use in everything I write` : ''}. Check them, change anything, then Save.`, {card:'brief', src:srcList()});
+  } catch (e) { unwait(); say('a', errMsg(e), {card:'brief'}); }
+  finally { S.busy = false; if (!ok) refund(); busyUI(); save(); }
+}
+const NEEDS_WEB = /https?:\/\/|www\.|\b[a-z0-9-]+\.[a-z]{2,}\/|\.(com|ch|de|gr|io|co|net|org|eu|ai|app|uk|fr|it|es|nl|at)\b|latest|news|this (week|month|year)|today|current|recent|announce|competitor|look up|search|online|website/i;
+
 /* ---------- chat ---------- */
 function briefCard(){
   const c = S.co;
@@ -619,11 +670,13 @@ function briefCard(){
   const inp = (k, l, ph, area) => `<label>${l}${area ? `<textarea data-k="${k}" rows="2" placeholder="${esc(ph)}">${esc(c[k])}</textarea>` : `<input data-k="${k}" value="${esc(c[k])}" placeholder="${esc(ph)}" autocomplete="off">`}</label>`;
   return `<div class="card" id="briefCard">
     ${inp('name','Company','Acme Analytics')}
+    ${inp('site','Website','acme.com')}
+    <div class="look"><button type="button" class="mini" data-a="research" ${S.busy ? 'disabled' : ''}>${S.busy ? 'Searching…' : 'Look up online'}</button><span>Fill in the rest from the web.</span></div>
     ${inp('sells','What you sell','What it does, and for whom',1)}
     ${inp('aud','Who buys it','e.g. HR leads at 50–500 person firms')}
     <label>Voice<div class="chips" id="voices">${VOICES.map(v => `<button type="button" class="chip" data-a="voice" data-v="${v}" aria-pressed="${c.voice.includes(v)}">${v}</button>`).join('')}</div></label>
     ${inp('proof','Proof points, one per line','Real results, customers, certifications',1)}
-    <details><summary>More details</summary>${inp('site','Website','acme.com')}${inp('cat','Category','e.g. payroll software')}${inp('rivals','Competitors','Separate with commas')}<label>Logo<span class="lgrow">${c.logo ? `<img src="${esc(c.logo)}" alt="">` : ''}<button type="button" class="mini" data-a="logo">${c.logo ? 'Change' : 'Upload'}</button>${c.logo ? '<button type="button" class="lnk" data-a="logox">Remove</button>' : ''}</span></label><label>Brand colour<input type="color" data-k="color" value="${/^#[0-9a-f]{6}$/i.test(c.color || '') ? c.color : '#702963'}" style="padding:2px;height:40px"></label><label>Language<select data-k="lang">${LANGS.map(l => `<option ${l === c.lang ? 'selected' : ''}>${l}</option>`).join('')}</select></label></details>
+    <details><summary>More details</summary>${inp('cat','Category','e.g. payroll software')}${inp('facts','Facts found online, one per line','Filled in by Look up online',1)}${inp('rivals','Competitors','Separate with commas')}<label>Logo<span class="lgrow">${c.logo ? `<img src="${esc(c.logo)}" alt="">` : ''}<button type="button" class="mini" data-a="logo">${c.logo ? 'Change' : 'Upload'}</button>${c.logo ? '<button type="button" class="lnk" data-a="logox">Remove</button>' : ''}</span></label><label>Brand colour<input type="color" data-k="color" value="${/^#[0-9a-f]{6}$/i.test(c.color || '') ? c.color : '#702963'}" style="padding:2px;height:40px"></label><label>Language<select data-k="lang">${LANGS.map(l => `<option ${l === c.lang ? 'selected' : ''}>${l}</option>`).join('')}</select></label></details>
     <div class="row"><button type="button" class="lnk" data-a="sample">Try a sample business</button><button type="button" class="btn p" data-a="brief-save">Save</button></div>
   </div>`;
 }
@@ -633,7 +686,8 @@ function msgHtml(m, i){
   const live = i === S.chat.length - 1 || !S.chat.slice(i + 1).some(x => x.card === m.card);
   const card = m.card === 'brief' && live ? briefCard() : m.card === 'pick' && live ? pickCard() : '';
   const L = S.chat.length - 1, tips = m.tips && m.tips.length && (i === L || (i === L - 1 && S.chat[L].ck)) ? `<div class="tips">${m.tips.map(x => `<button type="button" data-a="${m.ck ? 'ckask' : 'tip'}" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>` : '';
-  return `<div class="m a ${m.wait ? 'wait' : ''}"><span class="av"><i></i></span><div><div class="tx ${m.wait ? 'dots' : ''}">${esc(m.t)}</div>${card}${tips}</div></div>`;
+  const src = m.src && m.src.length ? `<div class="srcs"><span>Sources</span>${m.src.filter(x => /^https:\/\//.test(x.url)).map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a>`).join('')}</div>` : '';
+  return `<div class="m a ${m.wait ? 'wait' : ''}"><span class="av"><i></i></span><div><div class="tx ${m.wait ? 'dots' : ''}">${esc(m.t)}</div>${src}${card}${tips}</div></div>`;
 }
 function paintChat(){ $('#msgs').innerHTML = S.chat.map(msgHtml).join(''); $('#msgs').scrollTop = 1e6; }
 function say(r, t, extra){ S.chat.push(Object.assign({r, t}, extra || {})); paintChat(); save(); }
@@ -664,17 +718,18 @@ async function run(text){
   say('u', text); S.busy = true; busyUI();
   S.chat.push({r:'a', t:'Thinking', wait:true}); paintChat();
   try {
-    const raw = parseJSON(await ai(routePrompt(text)));
+    const raw = parseJSON(await ai(routePrompt(text), null, NEEDS_WEB.test(text)));
     S.busy = false; unwait();
     if (!raw) throw {message:'I could not read my own answer, please ask again'};
     if (raw.action === 'create' || raw.action === 'convert') {
       const to = byName(raw.type || raw.to);
       if (!to) { say('a', 'I could not match that to a format. Pick one below.', {card:'pick'}); return false; }
       if (raw.reply) say('a', raw.reply);
-      return await (raw.action === 'convert' ? generate(to, S.piece.topic || '', 'Adapt this source content:\n' + plain()) : generate(to, raw.topic || text));
+      const found = raw.notes ? 'What you found online:\n' + raw.notes : '';
+      return await (raw.action === 'convert' ? generate(to, S.piece.topic || '', 'Adapt this source content:\n' + plain()) : generate(to, raw.topic || text, found || (NEEDS_WEB.test(text) ? 'The user asked: ' + text : '')));
     }
     if (raw.action === 'edit' && raw.content && T()) { pushHist(); S.piece.content = normalize(T(), raw.content); S.view = 'preview'; S.piece.at = Date.now(); paintCanvas(); setTab('content'); }
-    say('a', raw.reply || 'Done.', {tips:Array.isArray(raw.tips) ? raw.tips.slice(0, 3).map(String) : null});
+    say('a', raw.reply || 'Done.', {tips:Array.isArray(raw.tips) ? raw.tips.slice(0, 3).map(String) : null, src:srcList()});
     if (raw.action === 'edit') suggestChecks(); return true;
   } catch (e) { S.busy = false; unwait(); say('a', errMsg(e)); return false; }
   finally { busyUI(); save(); }
@@ -684,14 +739,15 @@ async function generate(t, topic, notes){
   S.chat.push({r:'a', t:`Writing your ${lc(t.n)}`, wait:true}); paintChat(); paintCanvas();
   try {
     S.live = null;
-    const raw = parseJSON(await ai(genPrompt(t, topic, notes), txt => liveText(t, txt), t.w));
+    const raw = parseJSON(await ai(genPrompt(t, topic, notes), txt => liveText(t, txt), t.w || NEEDS_WEB.test(String(topic || '') + ' ' + String(notes || '').slice(0, 300))));
     if (!raw) throw {message:'the draft came back in the wrong format, please try again'};
     pushHist();
     S.piece = {id:'p' + Date.now(), type:t.id, co:S.co.name, topic:topic || '', at:Date.now(), content:normalize(t, raw)}; S.view = 'preview'; S.rot = 0; S.more = false;
     S.busy = false; S.gen = null; S.live = null; unwait();
     const n = overCount();
     setTimeout(() => autoImages(), 60);
-    say('a', `Here's your ${lc(t.n)}. ${n ? `${n} item${n > 1 ? 's are' : ' is'} over the limit, marked in red. Say "fix" or click the red badge.` : 'Everything fits its limits.'} Switch to Edit to change any word.` + (t.fields.some(f => f.kind === 'i') ? ' The image is on its way; you can also upload your own photo.' : '') + (raw._assumed ? `\nAssumed: ${raw._assumed}` : ''), {tips:Array.isArray(raw._tips) ? raw._tips.slice(0, 3).map(String) : null});
+    const src = srcList();
+    say('a', `Here's your ${lc(t.n)}. ${n ? `${n} item${n > 1 ? 's are' : ' is'} over the limit, marked in red. Say "fix" or click the red badge.` : 'Everything fits its limits.'} Switch to Edit to change any word.` + (t.fields.some(f => f.kind === 'i') ? ' The image is on its way; you can also upload your own photo.' : '') + (raw._assumed ? `\nAssumed: ${raw._assumed}` : ''), {tips:Array.isArray(raw._tips) ? raw._tips.slice(0, 3).map(String) : null, src});
     return true;
   } catch (e) { S.busy = false; S.gen = null; S.live = null; unwait(); say('a', ctrl && ctrl.signal.aborted ? 'Stopped.' : errMsg(e)); return false; }
   finally { busyUI(); paintCanvas(); save(); }
@@ -992,6 +1048,7 @@ document.addEventListener('click', ev => {
     case 'view': S.view = v; return paintCanvas();
     case 'shuffle': S.rot = (S.rot || 0) + 1; return paintCanvas();
     case 'more': S.more = true; return paintCanvas();
+    case 'research': return research();
     case 'mkimg': return makeImage(v);
     case 'upimg': { const [k2, i2] = v.split(':'); return pickFile(k2 + ':' + i2); }
     case 'dlimg': return downloadImage(v);
