@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>techne — your business's content engine</title>
-<meta name="claude:search" content="techne is a content engine for marketers. A short landing page with a demo video, 198 content types grouped into 17 channels and pricing leads into a two-panel workspace: a chat on the left where the user describes their business and asks for content, and a canvas on the right where each asset appears as an editable field with live character counters against the platform's limits. Byzantine purple, white and gold, Montserrat. Similar to ChatGPT or an AI copywriting app.">
+<meta name="claude:search" content="techne is a content engine for marketers. A short landing page with a demo video, 238 content types grouped into 23 channels and pricing leads into a two-panel workspace: a chat on the left where the user describes their business and asks for content, and a canvas on the right where each asset appears as an editable field with live character counters against the platform's limits. Byzantine purple, white and gold, Montserrat. Similar to ChatGPT or an AI copywriting app.">
 <meta name="description" content="Posts, ads, reels and sales kits in your voice, with every platform limit built in.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -122,30 +122,60 @@ a{color:inherit}
 .foot a{color:var(--mu);text-decoration:none;margin-left:16px}.foot a:hover{color:var(--pa)}
 </style>
 <section class="w sec" id="types">
-  <h2>198 content types. 17 channels.</h2>
+  <h2>238 content types. 23 channels.</h2>
   <p class="k">Every field and limit, ready for the ad manager.</p>
   <div class="tiles" id="tiles"></div>
   <div class="tlist" id="tlist"></div>
 </section>
 
-<section class="w sec" style="padding-top:0">
+<style>
+.how3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.5vw,28px)}
+@media(max-width:760px){.how3{grid-template-columns:minmax(0,1fr)}}
+.hw{display:grid;gap:12px;align-content:start;animation:hwlit 12s infinite}
+.hw:nth-child(2){animation-delay:4s}.hw:nth-child(3){animation-delay:8s}
+@keyframes hwlit{0%,30%{opacity:1}36%,94%{opacity:.45}100%{opacity:1}}
+.stage{position:relative;height:190px;border-radius:16px;background:var(--tint);border:1px solid var(--line);overflow:hidden;padding:18px}
+.hw h3{font-size:18px}.hw p{margin:0;color:var(--mu);font-size:15px}
+.hw .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--p);color:#fff;font-size:13px;font-weight:700;margin-right:8px;vertical-align:2px}
+.fl{height:30px;border-radius:8px;background:var(--card);border:1px solid var(--line);margin-bottom:10px;position:relative;overflow:hidden}
+.fl i{position:absolute;left:10px;top:12px;height:6px;border-radius:3px;background:var(--pa);width:0;animation:typew 12s infinite}
+.fl:nth-child(2) i{animation-delay:.5s}.fl:nth-child(3) i{animation-delay:1s}
+@keyframes typew{0%{width:0}10%{width:62%}30%{width:62%}34%,100%{width:0}}
+.ok{position:absolute;right:16px;bottom:14px;background:var(--p);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:6px 14px;opacity:0;animation:pop1 12s infinite}
+@keyframes pop1{0%,12%{opacity:0;transform:scale(.8)}16%,30%{opacity:1;transform:scale(1)}34%,100%{opacity:0}}
+.bub{position:absolute;max-width:78%;font-size:13px;padding:8px 12px;border-radius:14px;opacity:0}
+.bub.u{right:16px;top:20px;background:var(--p);color:#fff;border-bottom-right-radius:4px;animation:in2 12s infinite 4s}
+.bub.a{left:16px;top:86px;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:4px;animation:in2 12s infinite 5.2s}
+@keyframes in2{0%{opacity:0;transform:translateY(8px)}5%,22%{opacity:1;transform:none}27%,100%{opacity:0}}
+.row3{display:flex;align-items:center;gap:8px;height:30px;border-radius:8px;background:var(--card);border:1px solid var(--line);margin-bottom:8px;padding:0 10px;font-size:12px}
+.row3 b{flex:1;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row3 em{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums}
+.row3.bad{animation:fixb 12s infinite 8s}.row3.bad em::after{content:"39/30";animation:fixc 12s infinite 8s}
+@keyframes fixb{0%,8%{border-color:var(--red)}12%,100%{border-color:var(--line)}}
+@keyframes fixc{0%,8%{content:"39/30";color:var(--red)}12%,100%{content:"21/30";color:var(--mu)}}
+.ticks{display:flex;gap:6px;margin-top:10px}
+.ticks span{width:22px;height:22px;border-radius:6px;border:1.5px solid var(--pa);position:relative}
+.ticks span::after{content:"";position:absolute;inset:4px;border-radius:3px;background:var(--pa);transform:scale(0);animation:tk 12s infinite 8s}
+.ticks span:nth-child(2)::after{animation-delay:8.4s}.ticks span:nth-child(3)::after{animation-delay:8.8s}.ticks span:nth-child(4)::after{animation-delay:9.2s}.ticks span:nth-child(5)::after{animation-delay:9.6s}
+@keyframes tk{0%{transform:scale(0)}4%,24%{transform:scale(1)}28%,100%{transform:scale(0)}}
+</style>
+<section class="w sec" style="padding-top:0" id="how">
   <h2>How it works</h2>
   <p class="k">Three steps, one screen.</p>
-  <div class="steps3">
-    <div><span class="dot"><svg class="ic" viewBox="0 0 24 24"><path d="M4 21V5h10v16 M14 9h6v12 M7 9h2 M7 13h2 M7 17h2 M2 21h20"/></svg></span><h3>Describe your business</h3><p>Once. Every piece starts from it.</p></div>
-    <div><span class="dot"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h12v8H8l-4 3z M10 15v1h6l4 3v-9h-2"/></svg></span><h3>Ask in the chat</h3><p>"Google ads for our spring sale."</p></div>
-    <div><span class="dot"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z M13 7l4 4"/></svg></span><h3>Edit and export</h3><p>Every asset in its own field, with live limits.</p></div>
+  <div class="how3">
+    <div class="hw"><div class="stage" aria-hidden="true"><div class="fl"><i></i></div><div class="fl"><i></i></div><div class="fl"><i></i></div><span class="ok">Saved</span></div><h3><span class="n">1</span>Tell us about your business</h3><p>What you sell, who buys it, how you like to sound. Two minutes, once.</p></div>
+    <div class="hw"><div class="stage" aria-hidden="true"><span class="bub u">Google ads for our spring sale</span><span class="bub a">Here are 15 headlines and 4 descriptions. One is too long, want me to fix it?</span></div><h3><span class="n">2</span>Ask like you'd brief a colleague</h3><p>Name the format, or just say what you need. It suggests what's missing as you go.</p></div>
+    <div class="hw"><div class="stage" aria-hidden="true"><div class="row3"><b>Stop Over-Ordering Stock</b><em>24/30</em></div><div class="row3 bad"><b>Smarter Spring Buying</b><em></em></div><div class="row3"><b>Live in Two Weeks</b><em>17/30</em></div><div class="ticks"><span></span><span></span><span></span><span></span><span></span></div></div><h3><span class="n">3</span>Polish, tick, publish</h3><p>Every headline and caption in its own box, with a counter and a checklist, so nothing gets missed.</p></div>
   </div>
 </section>
 
 <section class="w sec" id="pricing" style="padding-top:0">
   <h2>Pricing</h2>
-  <p class="k">Every plan: all 198 types, the studio and the assistant.</p>
+  <p class="k">Every plan includes all 238 formats, the editor and the checklists.</p>
   <div class="plans" id="plans"></div>
   <div class="dwy"><div><b>Done with you</b><span>We review and edit every piece. $490 / month.</span></div><a class="btn gd" href="https://iliaparaskevopoulos.com">Book a call</a></div>
   <p class="fine">USD, excl. VAT. Short piece 1 credit, long-form 3. Annual billing: 2 months free.</p>
 </section>
-<footer class="w foot"><span>techne · AI Lab of Ilia Paraskevopoulos · Content is generated with AI</span><span><a href="https://iliaparaskevopoulos.github.io/topoi/">Topoi</a><a href="https://iliaparaskevopoulos.github.io/hexis/">Hexis</a><a href="https://iliaparaskevopoulos.com">iliaparaskevopoulos.com</a></span></footer>
+<footer class="w foot"><span>techne · AI Lab of Ilia Paraskevopoulos · Drafts are written with AI and checked by you</span><span><a href="https://iliaparaskevopoulos.github.io/topoi/">Topoi</a><a href="https://iliaparaskevopoulos.github.io/hexis/">Hexis</a><a href="https://iliaparaskevopoulos.com">iliaparaskevopoulos.com</a></span></footer>
 </div>
 
 <style>
@@ -161,7 +191,7 @@ a{color:inherit}
 .aw{display:grid;grid-template-columns:minmax(320px,420px) minmax(0,1fr);min-height:0}
 .chat{display:grid;grid-template-rows:minmax(0,1fr) auto;border-right:1px solid var(--line);background:var(--tint);min-height:0}
 .canvas{overflow:auto;min-height:0}
-@media(max-width:860px){.aw{grid-template-columns:minmax(0,1fr)}.aw[data-tab=chat] .canvas,.aw[data-tab=content] .chat{display:none}.tabs{display:flex}.ab .hide-s{display:none}}
+@media(max-width:860px){.ab .brand span,.abtn .lt{display:none}.ab .abtn,.ab .thm{flex:none}.ab{gap:6px;padding:0 10px}.aw{grid-template-columns:minmax(0,1fr)}.aw[data-tab=chat] .canvas,.aw[data-tab=content] .chat{display:none}.tabs{display:flex}.ab .hide-s{display:none}}
 .msgs{overflow:auto;padding:20px 18px 8px;display:flex;flex-direction:column;gap:14px;overscroll-behavior:contain}
 .m{font-size:14.5px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
 .m.u{align-self:flex-end;max-width:88%;background:var(--p);color:#fff;padding:9px 14px;border-radius:18px 18px 4px 18px}
@@ -225,6 +255,26 @@ a{color:inherit}
 .gi{border:1px dashed var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:6px}
 .gih{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;color:var(--mu)}
 .gl{font-size:12px;font-weight:600;color:var(--mu)}
+.ckl{border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.ckl summary{display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;list-style:none;min-height:48px}
+.ckl summary::-webkit-details-marker{display:none}
+.ckl summary b{flex:1;font-size:14.5px}.ckl summary span{font-size:12.5px;font-weight:700;color:var(--pa);background:var(--tint);border-radius:999px;padding:3px 10px}
+.ckl summary span.done{background:var(--p);color:#fff}
+.cki{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px;padding:0 14px 12px}
+@media(max-width:700px){.cki{grid-template-columns:minmax(0,1fr)}}
+.ci{display:flex;align-items:flex-start;gap:8px;font-size:13.5px;padding:5px 0}
+.ci input{width:18px;height:18px;margin-top:1px;accent-color:var(--p);flex:none}
+.ci label{flex:1;cursor:pointer}.ci.auto label{color:var(--mu)}
+.ci .ask{border:0;background:none;color:var(--pa);font-size:12.5px;font-weight:700;cursor:pointer;padding:0 2px;min-height:24px;text-decoration:underline;text-underline-offset:2px}
+.utm{border-top:1px solid var(--line);padding:12px 14px 14px;display:grid;gap:8px}
+.utm h5{margin:0;font-size:13px}
+.ug{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:6px}
+@media(max-width:700px){.ug{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.ug input,.uo input{width:100%;font-size:14px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);min-height:38px}
+.uo{display:flex;gap:6px}.uo input{flex:1;font-family:ui-monospace,monospace;font-size:12.5px;color:var(--pa)}
+.tips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tips button{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:6px 11px;font-size:13px;text-align:left;cursor:pointer;color:var(--ink);line-height:1.35}
+.tips button:hover{border-color:var(--pa)}.tips button::before{content:"→ ";color:var(--pa);font-weight:700}
 .add{justify-self:start;border:1px dashed var(--pa);color:var(--pa);background:none;border-radius:8px;padding:5px 12px;font-weight:600;font-size:13px;cursor:pointer;min-height:34px}
 .skel{display:grid;gap:12px}.skel i{display:block;height:44px;border-radius:10px;background:linear-gradient(90deg,var(--tint),var(--line),var(--tint));background-size:200% 100%;animation:sh 1.3s linear infinite}
 @keyframes sh{to{background-position:-200% 0}}
@@ -329,11 +379,39 @@ const GI = g => GROUPS.findIndex(x => x[0] === g);
 TYPES.sort((a, b) => GI(a.g) - GI(b.g));
 const byId = id => TYPES.find(t => t.id === id);
 const lc = n => /^(LinkedIn|Google|Meta|Instagram|TikTok|YouTube|Facebook|Microsoft|Amazon|Apple|Snapchat|Pinterest|Reddit|X |Threads|Bluesky|Performance|Demand|SEO|SMS|WhatsApp|RFP|ROI|Advantage|FAQ)/.test(n) ? n : n[0].toLowerCase() + n.slice(1);
-const byName = n => { n = String(n || '').toLowerCase().trim(); return TYPES.find(t => lc(t.n) === n) || TYPES.find(t => n && (lc(t.n).includes(n) || n.includes(lc(t.n)))); };
-const POPULAR = ['meta-single-image-ad','linkedin-company-post','sales-one-pager','responsive-search-ad','performance-max-asset-group','instagram-or-facebook-reel','blog-post','newsletter'];
+const byName = n => { n = String(n || '').toLowerCase().trim(); return TYPES.find(t => t.n.toLowerCase() === n) || TYPES.find(t => n && (t.n.toLowerCase().includes(n) || n.includes(t.n.toLowerCase()))); };
+const POPULAR = ['linkedin-single-image-ad','meta-single-image-ad','responsive-search-ad','linkedin-company-post','sales-one-pager','performance-max-asset-group','instagram-or-facebook-reel','blog-post'];
 const gIcon = g => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${(GROUPS.find(x => x[0] === g) || GROUPS[0])[2]}"/></svg>`;
 const tag = k => `<span class="tg ${KIND[k][1]}">${KIND[k][0]}</span>`;
 const specOf = f => { const a = []; if (f.kind === 'g') a.push(f.min === f.max ? `${f.max} items` : `${f.min}–${f.max} items`); else if (f.max > 1) a.push(f.min === f.max ? `${f.max}` : `up to ${f.max}`); if (f.mx) a.push(`max ${f.mx}`); if (f.rec) a.push(`aim ${f.rec}`); return a.join(' · '); };
+/* Best-practice checks per channel: shown under every draft so nothing is missed */
+const CHECKS = {
+ liads:['Objective and audience match the ad format','Hook in the first 150 characters of the intro','One clear call to action','UTM link on the destination URL','Image or video sized 1:1 or 4:5','A second variant ready to A/B test','Lead form or landing page matches the offer'],
+ meta:['Offer in the first line of the primary text','Works with the sound off','Sizes for feed 4:5 and Stories and Reels 9:16','UTM link on the destination URL','Pixel or Conversions API event set for the goal','At least three creative variants to test'],
+ google:['Main keyword in at least three headlines','At least one headline of 15 characters or fewer','Sitelinks, callouts and snippets added','Final URL matches what the ad promises','Auto-tagging or UTM links on','Negative keywords listed','Conversion action set'],
+ ms:['Imported or matched to your Google Ads campaign','Main keyword in at least three headlines','Assets (sitelinks, callouts) added','UTM links or auto-tagging on','Conversion goal set with the UET tag'],
+ linkedin:['Hook earns the see-more click (first 140 characters)','One idea, short lines','A question or call to action at the end','UTM link in the first comment, not the post','Three relevant hashtags at most','Image, document or video attached','Posted when your buyers are online'],
+ sales:['Written for one buyer role','Every claim backed by a proof point','One clear next step','Matches current messaging and pricing','Checked by a sales rep','Saved where the team can find it'],
+ ig:['Hook in the first line of the caption','Visual sized 4:5 or 9:16','Alt text written','Link in bio or link sticker with a UTM','Three to eight relevant hashtags','Cover readable on the grid'],
+ email:['Subject under 45 characters, preheader adds to it','One main call to action','UTM links on every link','Checked on mobile and in dark mode','Unsubscribe link and consent in place','Send time and segment chosen'],
+ web:['One page, one goal','Headline says what it is and who it is for','Proof close to the call to action','Meta title and description written','Fast and readable on mobile','Analytics and conversion tracking set'],
+ seo:['Target keyword and search intent chosen','Answers the question in the first 100 words','H2 and H3 headings for skimming','Internal links to and from related pages','Meta title under 60, description under 155','FAQ or schema markup for rich results','Author and date shown'],
+ lead:['A clear promise in the title','Gate decided: short form or ungated','Landing page and thank-you email ready','Follow-up nurture emails planned','UTM links on every promotion','Design brief sent for the PDF or tool'],
+ short:['Hook in the first two seconds','Captions on for sound-off viewing','Vertical 9:16 with text inside safe zones','Clear call to action at the end','UTM link in bio or ad destination','Sound chosen: trending or original'],
+ video:['Clear goal and audience','Script timed to the length','Captions or transcript','Title and thumbnail tested','Plan for where it will be posted','Call to action with a tracked link'],
+ ecom:['Benefits before features','Specs, sizes and variants complete','Product images listed','Price, shipping and returns clear','SEO title and description','Reviews or proof shown'],
+ pr:['News angle in the headline','Who, what, when, where and why in the first paragraph','Quotes approved','Boilerplate and media contact included','Embargo or timing set','Journalist list ready'],
+ social:['Written for the platform, not cross-posted','Within the character limits','Visual sized for the platform','Tracked link','Plan for replying to comments'],
+ amazon:['Brand and product type lead the title','Bullets focus on benefits','Backend search terms filled in','Main image on a white background','A+ content planned','No prices or promo claims in the title'],
+ apps:['Keywords in the name and subtitle','First three screenshots tell the story','Promotional text updated for the season','Release notes written for users','Localised for your main markets'],
+ print:['One message per piece','Readable from the intended distance','QR code or short URL with tracking','Size and bleed confirmed with the printer','Claims checked'],
+ cx:['Answers the question in the first line','Matches your support policy','Friendly, human tone','Links to the next helpful step'],
+ brand:['Signed off by leadership','Shared with sales and marketing','Summarised in a one-page brand brief','Review date set (every 6 to 12 months)'],
+ plan:['A goal and KPI for each item','An owner and date for each task','Budget noted','Channels match where your buyers are','Review date set'],
+ hr:['Salary range or benefits stated','Inclusive language','Clear steps to apply','Shared by your team']
+};
+/* UTM defaults per channel: [source, medium] */
+const UTM = {liads:['linkedin','paid_social'], meta:['facebook','paid_social'], google:['google','cpc'], ms:['bing','cpc'], linkedin:['linkedin','social'], ig:['instagram','social'], email:['newsletter','email'], web:['website','referral'], seo:['blog','organic'], lead:['website','content'], short:['tiktok','social'], video:['youtube','video'], ecom:['website','referral'], pr:['press','pr'], social:['x','social'], print:['print','qr'], sales:['sales','email'], hr:['linkedin','social']};
 const PLANS = [['Free','$0','',['10 credits / month','1 brand'],'Start free'],['Starter','$19','/ mo',['100 credits / month','1 brand'],'Choose Starter'],['Growth','$49','/ mo',['400 credits / month','3 brands · 3 seats'],'Choose Growth',1],['Agency','$149','/ mo',['1,500 credits / month','15 brands · 10 seats'],'Choose Agency']];
 
 let S;
@@ -384,6 +462,7 @@ ${t.d}. ${t.x}
 Return only one JSON object, with no code fences and no text before or after it, with exactly these keys:
 ${schema(t)}
 - "_assumed": string. One short sentence on anything you had to assume, or "".
+- "_tips": array of 3 strings. Specific, practical ways to make this piece work better on ${t.p}: tracking (such as UTM links), testing, timing, visuals or follow-up. Each under 140 characters, written as advice to the marketer.
 
 ${RULES()}`;
 }
@@ -412,6 +491,8 @@ ${t ? `- To change the current piece: {"action":"edit","reply":"<one or two shor
 - To turn the current piece into another type: {"action":"convert","to":"<exact name from the list>","reply":"<one short sentence>"}
 ` : ''}- To answer a question, or ask one short clarifying question: {"action":"answer","reply":"<text>"}
 If the user names a platform or format, pick that type.
+When the user asks how to do something, or what the best approach is, answer like a senior marketer: current best practice for that platform in 3 to 6 short points, then offer to apply it.
+Every answer may also include "tips": an array of up to 3 short next steps the user could ask for (each under 100 characters), such as adding a UTM link, a test variant or a follow-up piece.
 
 Content types: ${TYPES.map(x => x.n).join('; ')}
 
@@ -471,12 +552,13 @@ function briefCard(){
     <div class="row"><button type="button" class="lnk" data-a="sample">Try a sample business</button><button type="button" class="btn p" data-a="brief-save">Save</button></div>
   </div>`;
 }
-const pickCard = () => `<div class="card"><div class="chips">${POPULAR.map(id => `<button type="button" class="chip" data-a="pick" data-v="${id}">${esc(byId(id).n)}</button>`).join('')}<button type="button" class="chip" data-a="browse">All 198 →</button></div></div>`;
+const pickCard = () => `<div class="card"><div class="chips">${POPULAR.map(id => `<button type="button" class="chip" data-a="pick" data-v="${id}">${esc(byId(id).n)}</button>`).join('')}<button type="button" class="chip" data-a="browse">All 238 →</button></div></div>`;
 function msgHtml(m, i){
   if (m.r === 'u') return `<div class="m u">${esc(m.t)}</div>`;
   const live = i === S.chat.length - 1 || !S.chat.slice(i + 1).some(x => x.card === m.card);
   const card = m.card === 'brief' && live ? briefCard() : m.card === 'pick' && live ? pickCard() : '';
-  return `<div class="m a ${m.wait ? 'wait' : ''}"><span class="av"><i></i></span><div><div class="tx ${m.wait ? 'dots' : ''}">${esc(m.t)}</div>${card}</div></div>`;
+  const tips = m.tips && m.tips.length && i === S.chat.length - 1 ? `<div class="tips">${m.tips.map(x => `<button type="button" data-a="tip" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>` : '';
+  return `<div class="m a ${m.wait ? 'wait' : ''}"><span class="av"><i></i></span><div><div class="tx ${m.wait ? 'dots' : ''}">${esc(m.t)}</div>${card}${tips}</div></div>`;
 }
 function paintChat(){ $('#msgs').innerHTML = S.chat.map(msgHtml).join(''); $('#msgs').scrollTop = 1e6; }
 function say(r, t, extra){ S.chat.push(Object.assign({r, t}, extra || {})); paintChat(); save(); }
@@ -516,7 +598,7 @@ async function run(text){
       return await (raw.action === 'convert' ? generate(to, S.piece.topic || '', 'Adapt this source content:\n' + plain()) : generate(to, raw.topic || text));
     }
     if (raw.action === 'edit' && raw.content && T()) { pushHist(); S.piece.content = normalize(T(), raw.content); S.piece.at = Date.now(); paintCanvas(); setTab('content'); }
-    say('a', raw.reply || 'Done.'); return true;
+    say('a', raw.reply || 'Done.', {tips:Array.isArray(raw.tips) ? raw.tips.slice(0, 3).map(String) : null}); return true;
   } catch (e) { S.busy = false; unwait(); say('a', errMsg(e)); return false; }
   finally { busyUI(); save(); }
 }
@@ -527,10 +609,10 @@ async function generate(t, topic, notes){
     const raw = parseJSON(await ai(genPrompt(t, topic, notes), null, t.w));
     if (!raw) throw {message:'the draft came back in the wrong format, please try again'};
     pushHist();
-    S.piece = {id:'p' + Date.now(), type:t.id, co:S.co.name, topic:topic || '', at:Date.now(), content:normalize(t, raw)};
+    S.piece = {id:'p' + Date.now(), type:t.id, co:S.co.name, topic:topic || '', at:Date.now(), content:normalize(t, raw), checks:[], utm:null};
     S.busy = false; S.gen = null; unwait();
     const n = overCount();
-    say('a', `Here's your ${lc(t.n)}. ${n ? `${n} item${n > 1 ? 's are' : ' is'} over the limit, marked in red. Say "fix" or click the red badge.` : 'Everything fits its limits.'}` + (raw._assumed ? `\nAssumed: ${raw._assumed}` : ''));
+    say('a', `Here's your ${lc(t.n)}. ${n ? `${n} item${n > 1 ? 's are' : ' is'} over the limit, marked in red. Say "fix" or click the red badge.` : 'Everything fits its limits.'} The checklist under the title shows what's left before you publish.` + (raw._assumed ? `\nAssumed: ${raw._assumed}` : ''), {tips:Array.isArray(raw._tips) ? raw._tips.slice(0, 3).map(String) : null});
     return true;
   } catch (e) { S.busy = false; S.gen = null; unwait(); say('a', ctrl && ctrl.signal.aborted ? 'Stopped.' : errMsg(e)); return false; }
   finally { busyUI(); paintCanvas(); save(); }
@@ -570,9 +652,23 @@ function paintCanvas(){
   c.innerHTML = `<div class="ch"><div class="tt"><b>${esc(t.n)}</b><span>${esc(t.p)} · ${esc(S.piece.co || S.co.name)}</span></div>
     <button class="stat ${n ? 'bad' : ''}" id="stat" data-a="fix">${n ? n + ' over limit · Fix' : 'All within limits'}</button>
     <button class="mini" data-a="undo" ${S.hist.length ? '' : 'disabled'}>Undo</button><button class="mini" data-a="copyall">Copy all</button><button class="mini" data-a="csv">CSV</button><button class="mini" data-a="md">Markdown</button></div>
-    <div class="flds">${t.fields.map(fieldHtml).join('')}</div>`;
+    <div class="flds">${checklist(t)}${t.fields.map(fieldHtml).join('')}</div>`;
 }
-function status(){ const n = overCount(), st = $('#stat'); if (!st) return; st.textContent = n ? n + ' over limit · Fix' : 'All within limits'; st.classList.toggle('bad', !!n); }
+const slug = s => String(s || '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
+function utmLink(u){ if (!u.url) return ''; let base = u.url.trim(); if (!/^https?:\/\//i.test(base)) base = 'https://' + base; if (/^https?:\/\/[^/?#]+$/i.test(base)) base += '/'; const q = [['utm_source', u.src], ['utm_medium', u.med], ['utm_campaign', u.camp]].filter(x => x[1]).map(x => x[0] + '=' + encodeURIComponent(x[1].trim())).join('&'); return base + (base.includes('?') ? '&' : '?') + q; }
+function checklist(t){
+  const list = CHECKS[t.g] || [], done = S.piece.checks || [], n = overCount();
+  const total = list.length + 1, got = done.filter(i => i < list.length).length + (n ? 0 : 1);
+  const d = UTM[t.g];
+  if (d && !S.piece.utm) S.piece.utm = {url:S.co.site ? 'https://' + S.co.site.replace(/^https?:\/\//, '') : '', src:d[0], med:d[1], camp:slug(S.piece.topic) || slug(t.n)};
+  const u = S.piece.utm;
+  return `<details class="ckl" open><summary><b>Before you publish</b><span class="${got === total ? 'done' : ''}" id="ckc">${got} of ${total} done</span></summary>
+  <div class="cki"><div class="ci auto"><input type="checkbox" disabled ${n ? '' : 'checked'} id="ck-auto" aria-label="Every asset fits its limit"><label for="ck-auto">Every asset fits its limit</label></div>
+  ${list.map((c, i) => `<div class="ci"><input type="checkbox" id="ck-${i}" data-ck="${i}" ${done.includes(i) ? 'checked' : ''}><label for="ck-${i}">${esc(c)}</label><button type="button" class="ask" data-a="ask" data-v="${i}">Help</button></div>`).join('')}</div>
+  ${d ? `<div class="utm"><h5>Tracking link (UTM)</h5><div class="ug"><input data-u="url" value="${esc(u.url)}" placeholder="https://yoursite.com/page" aria-label="Destination URL"><input data-u="src" value="${esc(u.src)}" aria-label="Source"><input data-u="med" value="${esc(u.med)}" aria-label="Medium"><input data-u="camp" value="${esc(u.camp)}" aria-label="Campaign"></div><div class="uo"><input id="utmout" readonly value="${esc(utmLink(u))}" placeholder="Add your page URL" aria-label="Tracked link"><button type="button" class="mini" data-a="utmcopy">Copy</button></div></div>` : ''}</details>`;
+}
+function paintChecks(){ const t = T(), list = CHECKS[t.g] || [], n = overCount(), got = (S.piece.checks || []).filter(i => i < list.length).length + (n ? 0 : 1), el = $('#ckc'); if (el) { el.textContent = `${got} of ${list.length + 1} done`; el.classList.toggle('done', got === list.length + 1); } const a = $('#ck-auto'); if (a) a.checked = !n; }
+function status(){ const n = overCount(), st = $('#stat'); if (!st) return; st.textContent = n ? n + ' over limit · Fix' : 'All within limits'; st.classList.toggle('bad', !!n); paintChecks(); }
 const plain = () => { const t = T(), c = S.piece.content; return t.fields.map(f => { const v = c[f.k]; const items = f.kind === 'g' ? v.map((o, i) => `${i + 1}. ` + f.sub.map(s => `${s.l}: ${o[s.k]}`).join(' | ')) : f.max === 1 ? [v] : v.map((x, i) => `${i + 1}. ${x}`); return `${f.l}\n${items.join('\n')}`; }).join('\n\n'); };
 function pushHist(){ if (!S.piece) return; S.hist.push(JSON.stringify(S.piece)); if (S.hist.length > 30) S.hist.shift(); }
 function undo(){ const h = S.hist.pop(); if (!h) return; S.piece = JSON.parse(h); paintCanvas(); save(); toast('Undone'); }
@@ -594,7 +690,7 @@ function openModal(kind){
   S.modal = kind; $('#modal').hidden = false;
   if (kind === 'browse') {
     $('#mt').textContent = 'All formats';
-    $('#mf').innerHTML = `<input type="search" id="mq" placeholder="Search 198 formats" aria-label="Search formats" value="${esc(S.q)}"><div class="chips">${[['all','All']].concat(GROUPS.map(g => [g[0], g[1]])).map(g => `<button type="button" class="chip" data-a="mg" data-v="${g[0]}" aria-pressed="${S.g === g[0]}">${esc(g[1])}</button>`).join('')}</div>`;
+    $('#mf').innerHTML = `<input type="search" id="mq" placeholder="Search 238 formats" aria-label="Search formats" value="${esc(S.q)}"><div class="chips">${[['all','All']].concat(GROUPS.map(g => [g[0], g[1]])).map(g => `<button type="button" class="chip" data-a="mg" data-v="${g[0]}" aria-pressed="${S.g === g[0]}">${esc(g[1])}</button>`).join('')}</div>`;
     paintList(); setTimeout(() => $('#mq').focus(), 30);
   } else if (kind === 'lib') {
     $('#mt').textContent = 'Library'; $('#mf').innerHTML = '';
@@ -631,7 +727,7 @@ function theme(t){
   try { localStorage.setItem('techne-theme', t); } catch (e) {}
 }
 function saveUser(){ try { localStorage.setItem('techne-user', JSON.stringify({email:S.user, left:S.left, news:S.news})); } catch (e) {} }
-function paintLeft(){ const b = $('#left'); if (!b) return; b.textContent = S.left > 0 ? `${S.left} free prompt${S.left === 1 ? '' : 's'} left` : 'Upgrade'; b.classList.toggle('low', S.left <= 2); }
+function paintLeft(){ const b = $('#left'); if (!b) return; b.innerHTML = S.left > 0 ? `${S.left}<span class="lt"> free prompt${S.left === 1 ? '' : 's'}</span> left` : 'Upgrade'; b.classList.toggle('low', S.left <= 2); }
 function take(){ if (S.left <= 0) { openGate('paywall'); return false; } S.left--; saveUser(); paintLeft(); return true; }
 function refund(){ S.left = Math.min(FREE, S.left + 1); saveUser(); paintLeft(); }
 function openGate(kind){
@@ -692,6 +788,9 @@ document.addEventListener('click', ev => {
   if (b.dataset.tab && !b.dataset.a) { setTab(b.dataset.tab); return; }
   const a = b.dataset.a, v = b.dataset.v, k = b.dataset.f, t = S.piece ? T() : null, f = k && t && t.fields.find(x => x.k === k), c = S.piece && S.piece.content;
   switch (a) {
+    case 'tip': setTab('chat'); return send('Apply this suggestion: ' + v);
+    case 'ask': { const it = (CHECKS[t.g] || [])[+v]; setTab('chat'); return send(`What's the best way to do this for my ${t.n}: "${it}"? Keep it short, then offer to do it.`); }
+    case 'utmcopy': { const o = $('#utmout'); if (o && o.value) copy(o.value); else toast('Add your page URL first'); return; }
     case 'theme': return theme(S.theme === 'dark' ? 'light' : 'dark');
     case 'start': case 'login': if (S.user) { location.hash = 'app'; return; } return openGate(a);
     case 'paywall': return openGate('paywall');
@@ -724,7 +823,14 @@ document.addEventListener('click', ev => {
 $('#msgs').addEventListener('input', ev => { const k = ev.target.dataset.k; if (k) { S.co[k] = ev.target.value; save(); } });
 $('#msgs').addEventListener('change', ev => { const k = ev.target.dataset.k; if (k) { S.co[k] = ev.target.value; save(); } });
 $('#canvas').addEventListener('focusin', ev => { if (ev.target.dataset.f && !ev.target.dataset.snap) { pushHist(); ev.target.dataset.snap = 1; } });
+$('#canvas').addEventListener('change', ev => {
+  const c = ev.target.dataset.ck; if (c == null) return;
+  const i = +c, arr = S.piece.checks || (S.piece.checks = []);
+  if (ev.target.checked) { if (!arr.includes(i)) arr.push(i); } else S.piece.checks = arr.filter(x => x !== i);
+  paintChecks(); save();
+});
 $('#canvas').addEventListener('input', ev => {
+  const u = ev.target.dataset.u; if (u) { S.piece.utm[u] = ev.target.value; $('#utmout').value = utmLink(S.piece.utm); save(); return; }
   const el = ev.target, k = el.dataset.f; if (!k) return;
   const f = T().fields.find(x => x.k === k), i = +el.dataset.i, s = el.dataset.s, c = S.piece.content;
   if (s) c[k][i][s] = el.value; else if (i < 0) c[k] = el.value; else c[k][i] = el.value;

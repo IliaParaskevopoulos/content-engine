@@ -35,6 +35,12 @@ async def main():
             state['x'], state['y'] = tx, ty
         async def click(sel, frames=16):
             await move(sel, frames); await pg.mouse.down(); await snap(2); await pg.mouse.up(); await snap(3)
+        async def scroll_to(sel, frames=22, off=70):
+            js = f"""(() => {{ const c = document.querySelector('#canvas'), e = document.querySelector('{sel}'); return [c.scrollTop, e.getBoundingClientRect().top - c.getBoundingClientRect().top + c.scrollTop - {off}]; }})()"""
+            a, b2 = await pg.evaluate(js)
+            for k in range(1, frames + 1):
+                t = k / frames; e = t * t * (3 - 2 * t)
+                await pg.evaluate(f"document.querySelector('#canvas').scrollTop = {a + (b2 - a) * e}"); await snap(1)
         async def typ(text, per=2):
             for ch in text: await pg.keyboard.type(ch); await snap(per)
         await pg.mouse.move(state['x'], state['y'])
@@ -44,8 +50,8 @@ async def main():
         await click('#ci', 14)
         await typ('Google ads for our spring promo: 20% off annual plans')
         await hold(0.3); await pg.keyboard.press('Enter'); await hold(1.0); await key('2-writing')
-        await hold(2.2); await key('3-ads')
-        await hold(1.6)
+        await hold(2.4); await key('3-ads')
+        await scroll_to('#fb-h'); await hold(1.2)
         await click('#stat'); await hold(1.6); await key('4-fixed')
         await hold(0.6)
         await click('[data-f=h][data-i="1"]')
@@ -54,8 +60,10 @@ async def main():
         await click('#ci', 18)
         await typ('Turn this into a LinkedIn post')
         await hold(0.3); await pg.keyboard.press('Enter'); await hold(3.2); await key('6-post')
-        await hold(1.2)
-        await click('[data-a=copyall]'); await hold(1.6); await key('7-end')
+        await hold(0.8)
+        await click('#ck-3'); await hold(0.4); await click('#ck-1'); await hold(0.4)
+        await click('[data-a=utmcopy]'); await hold(1.4); await key('7-checks')
+        await click('[data-a=copyall]'); await hold(1.6); await key('8-end')
         print('frames', state['i'], 'seconds', round(state['i'] / 30, 1), errs)
         await b.close()
 asyncio.run(main())

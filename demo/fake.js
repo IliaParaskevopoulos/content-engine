@@ -5,7 +5,8 @@
     h: ["Stop Over-Ordering Stock", "Forecast Every Store's Sales", "Inventory Forecasting Software", "Smarter Spring Buying Starts Here Today", "Live in Two Weeks", "No Data Team Needed", "Spring Offer: 20% Off Annual", "Cut Overstock This Quarter", "Built for Mid-Size Retailers", "Ditch the Spreadsheets", "See Next Month's Demand", "Forecasts Per Store and SKU", "Plan Orders With Confidence", "Book a 20-Minute Demo", "Lumio Forecasting"],
     d: ["Lumio forecasts what each store will sell next month, so you order only what moves.", "Retailers cut overstock by about a fifth in the first quarter. Live in two weeks.", "No data team needed. See next month's demand for every store and product.", "Spring offer: 20% off annual plans until 31 March. Book a 20-minute demo today."],
     path: ["forecasting", "spring-offer"],
-    _assumed: "The spring offer runs until 31 March."
+    _assumed: "The spring offer runs until 31 March.",
+    _tips: ["Turn on auto-tagging so every click shows up in Google Analytics.", "Pin the offer headline to position 1 while the promo runs.", "Add the 31 March end date to one headline for urgency."]
   };
   const POST = {
     post: "Most retailers don't have a stock problem.\nThey have a forecasting problem.\n\nOrders get placed on last year's numbers and a gut feeling. Then the spring range sits in the back room until markdown.\n\nLumio forecasts what each store will sell next month. Retailers using it cut overstock by about a fifth in the first quarter, and they were live in two weeks, with no data team.\n\nThis spring, annual plans are 20% off.\n\nHow does your team plan orders today?",
@@ -13,7 +14,8 @@
     fc: "Spring offer details and a 20-minute demo: lumio.example/spring-offer",
     ht: ["#Retail", "#InventoryManagement", "#Forecasting"],
     img: "A tidy store stockroom: overstocked boxes on the left, neat right-sized stock on the right. Soft daylight, purple accents. Text on image: Order what will sell.\nPrompt: photo of a retail stockroom, split composition, overstock left, right-sized stock right, soft daylight, purple accent, editorial style",
-    _assumed: ""
+    _assumed: "",
+    _tips: ["Put the UTM link in the first comment, not in the post.", "Post Tuesday to Thursday between 8 and 10 am, when ops leads scroll.", "Turn the overstock result into a carousel next week."]
   };
   async function sample(prompt, o) {
     let out;

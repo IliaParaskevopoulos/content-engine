@@ -1,6 +1,6 @@
 # techne — your business's content engine
 
-A website where a marketer describes their business once, picks one of 198 content types across 16 channels (every Google Ads format with all its assets, LinkedIn, Meta, TikTok, YouTube, email, sales, PR, print and more) and generates the piece. A full-screen studio shows every asset as its own field with a live character counter against the platform's limit. The marketer edits by hand or asks the assistant to rewrite, shorten, translate or convert the piece into another content type.
+A website where a marketer describes their business once, picks one of 238 content types across 23 channels (every LinkedIn, Meta and Google Ads format with all its assets, LinkedIn, Meta, TikTok, YouTube, email, sales, PR, print and more) and generates the piece. A full-screen studio shows every asset as its own field with a live character counter against the platform's limit. The marketer edits by hand or asks the assistant to rewrite, shorten, translate or convert the piece. Every draft comes with a best-practice checklist for its channel, a UTM link builder and suggested next steps.
 
 Part of Ilia Paraskevopoulos's AI Lab, next to [Topoi](https://iliaparaskevopoulos.github.io/topoi/) and [Hexis](https://iliaparaskevopoulos.github.io/hexis/).
 
