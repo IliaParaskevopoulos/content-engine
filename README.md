@@ -11,6 +11,7 @@ Part of Ilia Paraskevopoulos's AI Lab, next to [Topoi](https://iliaparaskevopoul
 | `index.html` | Landing page (`/`) and the app (`/#app`): chat on the left, content canvas on the right. No build step. |
 | `demo.mp4` | The 31-second demo video in the hero |
 | `demo/` | Script that re-records the demo video (see below) |
+| `preview.js` | Live preview: draws each piece as it will look on its platform (feed post, search ad, phone, email, web page, listing, document) |
 | `types.js` | The content library: every type with its fields, counts and character limits. Add or change types here. |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are |
 | `worker/worker.js` | The generation backend (Cloudflare Worker) |

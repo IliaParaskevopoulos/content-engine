@@ -1,20 +1,20 @@
 import asyncio, sys, os, math, shutil
 from playwright.async_api import async_playwright
 CHECK = len(sys.argv) > 1 and sys.argv[1] == 'check'
-OUT = 'demo/frames'; KEYS = 'demo/keys'
-FAKE = open('demo/fake.js').read()
+OUT = '/home/claude/rec/frames'; KEYS = '/home/claude/rec/keys'
+FAKE = open('/home/claude/rec/fake.js').read()
 state = {'i': 0, 'x': 900, 'y': 500}
 async def main():
     shutil.rmtree(OUT, ignore_errors=True); os.makedirs(OUT); os.makedirs(KEYS, exist_ok=True)
     async with async_playwright() as p:
-        b = await p.chromium.launch()
+        b = await p.chromium.launch(executable_path='/usr/bin/google-chrome')
         ctx = await b.new_context(viewport={'width':1280,'height':720}, device_scale_factor=1.5, permissions=['clipboard-read','clipboard-write'])
         await ctx.route('**/fonts.googleapis.com/**', lambda r: r.abort())
         pg = await ctx.new_page()
         errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
         await pg.add_init_script(FAKE)
         await pg.clock.install()
-        await pg.goto('file://' + os.path.abspath('index.html') + '#app')
+        await pg.goto('file:///home/claude/poiesis/index.html#app')
         await pg.clock.run_for(100)
         async def snap(n=1):
             for _ in range(n):
@@ -45,25 +45,23 @@ async def main():
             for ch in text: await pg.keyboard.type(ch); await snap(per)
         await pg.mouse.move(state['x'], state['y'])
         await hold(1.2)
-        await click('[data-a=sample]'); await hold(1.3); await key('1-brief')
-        await click('[data-a=brief-save]'); await hold(1.2)
+        await click('[data-a=sample]'); await hold(1.2); await key('1-brief')
+        await click('[data-a=brief-save]'); await hold(1.0)
         await click('#ci', 14)
         await typ('Google ads for our spring promo: 20% off annual plans')
-        await hold(0.3); await pg.keyboard.press('Enter'); await hold(1.0); await key('2-writing')
-        await hold(2.4); await key('3-ads')
-        await scroll_to('#fb-h'); await hold(1.2)
-        await click('#stat'); await hold(1.6); await key('4-fixed')
-        await hold(0.6)
-        await click('[data-f=h][data-i="1"]')
-        await pg.keyboard.press('Control+a'); await snap(4)
-        await typ('Forecast Sales for Every Store', 2); await hold(1.0); await key('5-edit')
+        await hold(0.3); await pg.keyboard.press('Enter'); await hold(2.0); await key('2-streaming')
+        await hold(1.6); await key('3-search-ad')
+        await click('[data-a=shuffle]'); await hold(1.2); await click('[data-a=shuffle]'); await hold(1.0)
+        await click('#stat'); await hold(1.8); await key('4-fixed-checks')
+        await click('[data-a=view][data-v=edit]'); await hold(1.4); await key('5-edit')
+        await click('[data-a=view][data-v=preview]'); await hold(0.6)
         await click('#ci', 18)
         await typ('Turn this into a LinkedIn post')
-        await hold(0.3); await pg.keyboard.press('Enter'); await hold(3.2); await key('6-post')
-        await hold(0.8)
-        await click('#ck-3'); await hold(0.4); await click('#ck-1'); await hold(0.4)
-        await click('[data-a=utmcopy]'); await hold(1.4); await key('7-checks')
-        await click('[data-a=copyall]'); await hold(1.6); await key('8-end')
+        await hold(0.3); await pg.keyboard.press('Enter'); await hold(2.2); await key('6-post-streaming')
+        await hold(1.6); await key('7-post')
+        await click('.mkimg'); await hold(1.2); await key('8-drawing')
+        await hold(1.6); await key('9-image')
+        await hold(2.4)
         print('frames', state['i'], 'seconds', round(state['i'] / 30, 1), errs)
         await b.close()
 asyncio.run(main())
