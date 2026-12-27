@@ -12,6 +12,9 @@ Part of Ilia Paraskevopoulos's AI Lab, next to [Topoi](https://iliaparaskevopoul
 | `demo.mp4` | The 31-second demo video in the hero |
 | `demo/` | Script that re-records the demo video (see below) |
 | `preview.js` | Live preview: draws each piece as it will look on its platform (feed post, search ad, phone, email, web page, listing, document) |
+| `privacy.html`, `terms.html`, `imprint.html`, `legal.css` | Legal pages |
+| `fonts/` | Montserrat, served from the site itself (no Google Fonts, for GDPR) |
+| `supabase/waitlist.sql` | Creates the waitlist table |
 | `types.js` | The content library: every type with its fields, counts and character limits. Add or change types here. |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are |
 | `worker/worker.js` | The generation backend (Cloudflare Worker) |
@@ -43,6 +46,21 @@ GitHub Pages only serves files, and an API key in a public page can be copied by
    ```
 3. Wrangler prints a URL such as `https://techne-api.<your-name>.workers.dev`.
 4. In `index.html`, set `const TECHNE_API = 'https://techne-api.<your-name>.workers.dev';`, commit and push.
+
+## Waitlist (live now)
+
+While `WAITLIST = true` in `index.html`, every Start button opens "Join the waitlist" and the app only opens inside the Claude preview. Emails need a consent tick and go to a Supabase table in the EU.
+
+1. Create a free project at supabase.com. Region: **Frankfurt (eu-central-1)**.
+2. SQL Editor > New query > paste `supabase/waitlist.sql` > Run.
+3. Project Settings > API: copy the **Project URL** and the **anon public** key into `WAITLIST_DB` in `index.html`. The anon key is meant to be public: the table only lets the website add an email, never read the list.
+4. Read or export the list in Supabase: Table Editor > waitlist > Export CSV.
+
+When you launch, set `WAITLIST = false` and fill `TECHNE_API`.
+
+## Legal pages
+
+`privacy.html`, `terms.html` and `imprint.html` cover Swiss law (FADP, UWG) and the EU GDPR for the waitlist stage. Fill in the yellow placeholders (address, contact email, UID number) before the site goes public, and update the privacy policy when accounts and payments go live. Have a lawyer review them before paid launch.
 
 ## Web research
 

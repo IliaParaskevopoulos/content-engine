@@ -1,0 +1,28 @@
+@font-face{font-family:Montserrat;font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/montserrat-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:Montserrat;font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/montserrat-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-024F,U+1E00-1EFF}
+:root{color-scheme:light;--p:#702963;--pa:#702963;--bg:#fff;--ink:#1f1a1e;--mu:#6b6168;--line:#e8e3e0;--tint:#f7f3f6}
+html[data-mode=dark]{color-scheme:dark;--pa:#dc9bd0;--bg:#141015;--ink:#f3edf2;--mu:#b5a9b2;--line:#352b32;--tint:#1f181e}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Montserrat,Arial,sans-serif;font-size:16px;line-height:1.65}
+header{background:#702963;color:#fff}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 24px;max-width:860px;margin:0 auto}
+header a{color:#fff;text-decoration:none;font-weight:700;font-size:20px;letter-spacing:-.01em}
+header nav a{font-size:14px;font-weight:600;opacity:.9;margin-left:18px}
+main{max-width:760px;margin:0 auto;padding:40px 24px 64px}
+h1{font-size:clamp(28px,5vw,38px);line-height:1.15;letter-spacing:-.02em;margin:0 0 6px}
+.upd{color:var(--mu);font-size:14px;margin:0 0 28px}
+h2{font-size:20px;margin:34px 0 8px;letter-spacing:-.01em}
+h3{font-size:16px;margin:20px 0 6px}
+p,li{max-width:68ch}
+ul{padding-left:22px}
+a{color:var(--pa)}
+.box{background:var(--tint);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:18px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+th,td{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:10px 8px}
+th{font-weight:700;color:var(--mu);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.todo{background:#fff3c4;color:#5c4500;border-radius:4px;padding:0 4px}
+html[data-mode=dark] .todo{background:#4a3b10;color:#ffe08a}
+footer{border-top:1px solid var(--line);color:var(--mu);font-size:13px}
+footer .w{max-width:860px;margin:0 auto;padding:20px 24px;display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
+footer a{color:var(--mu);margin-left:14px}
+@media(max-width:560px){header nav a{margin-left:12px}table,thead,tbody,tr,th,td{display:block}thead{display:none}td{border:0;padding:4px 0}tr{border-bottom:1px solid var(--line);padding:8px 0}}
