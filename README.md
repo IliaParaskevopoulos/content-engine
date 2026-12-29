@@ -49,12 +49,16 @@ GitHub Pages only serves files, and an API key in a public page can be copied by
 
 ## Waitlist (live now)
 
-While `WAITLIST = true` in `index.html`, every Start button opens "Join the waitlist" and the app only opens inside the Claude preview. Emails need a consent tick and go to a Supabase table in the EU.
+While `WAITLIST = true` in `index.html`, every Start button opens "Join the waitlist" and the app only opens inside the Claude preview. People must tick a consent box.
 
-1. Create a free project at supabase.com. Region: **Frankfurt (eu-central-1)**.
-2. SQL Editor > New query > paste `supabase/waitlist.sql` > Run.
-3. Project Settings > API: copy the **Project URL** and the **anon public** key into `WAITLIST_DB` in `index.html`. The anon key is meant to be public: the table only lets the website add an email, never read the list.
-4. Read or export the list in Supabase: Table Editor > waitlist > Export CSV.
+Each sign-up is saved as a row in a Google Sheet in your account, and Gmail sends you an email for it:
+
+1. Create a Google Sheet called "techne waitlist".
+2. In the sheet: Extensions > Apps Script. Paste `waitlist/apps-script.gs`, Save.
+3. Deploy > New deployment > Web app. Execute as: **Me**. Who has access: **Anyone**. Deploy and allow access.
+4. Put the Web app URL (ends in `/exec`) into `WAITLIST_SHEET` in `index.html`.
+
+Duplicates are skipped, formulas are stripped, and the website can only add rows, never read them. Gmail allows about 100 script emails a day; past that, sign-ups are still saved. When you outgrow the sheet, `supabase/waitlist.sql` sets up a proper database (`WAITLIST_DB`).
 
 When you launch, set `WAITLIST = false` and fill `TECHNE_API`.
 

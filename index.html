@@ -431,8 +431,10 @@ const TECHNE_API = '';
 const FREE = 10;
 const SIGNUP_API = '';
 /* Waitlist: while WAITLIST is true, every Start button opens the waitlist and the app only opens inside the Claude preview.
-   Emails go to the Supabase table "waitlist" (EU region). Put the project URL and the public anon key here (see README). */
+   WAITLIST_SHEET: the web app address of the Google Apps Script in waitlist/apps-script.gs. Each sign-up becomes a row in your Google Sheet and an email to your Gmail.
+   WAITLIST_DB (optional, later): a Supabase table instead, see supabase/waitlist.sql. */
 const WAITLIST = true;
+const WAITLIST_SHEET = '';
 const WAITLIST_DB = {url:'', key:''};
 const CHECKOUT = {Starter:'', Growth:'', Agency:''};
 
@@ -1033,7 +1035,13 @@ async function joinWaitlist(){
   const bot = $('#gco').value || Date.now() - (S.gateAt || 0) < 1500;
   const done = m => { S.waitMsg = m; openGate('waitdone'); };
   if (bot) return done('');
-  if (!WAITLIST_DB.url) return done(PREVIEW() ? 'Preview only: this email is not stored yet. Connect the waitlist database (see README) and every sign-up lands there.' : "Thanks! The waitlist opens in a few days. Please come back soon.");
+  const meta = {source:(new URLSearchParams(location.search).get('ref') || document.referrer || 'direct').slice(0, 200), lang:(navigator.language || '').slice(0, 12)};
+  if (WAITLIST_SHEET) {
+    const b = $('#wbtn'); b.disabled = true; b.textContent = 'Joining…';
+    try { await fetch(WAITLIST_SHEET, {method:'POST', mode:'no-cors', headers:{'content-type':'text/plain;charset=utf-8'}, body:JSON.stringify(Object.assign({email, consent:true}, meta))}); return done("We'll email you when your spot opens."); }
+    catch (e) { b.disabled = false; b.textContent = 'Join the waitlist'; return bad("That didn't go through. Please try again in a minute."); }
+  }
+  if (!WAITLIST_DB.url) return done(PREVIEW() ? 'Preview only: this email is not stored yet. Once the Google Sheet is connected (see README), every sign-up lands there and in your Gmail.' : "Thanks! The waitlist opens in a few days. Please come back soon.");
   const b = $('#wbtn'); b.disabled = true; b.textContent = 'Joining…';
   try {
     const r = await fetch(WAITLIST_DB.url.replace(/\/$/, '') + '/rest/v1/waitlist', {method:'POST', headers:{apikey:WAITLIST_DB.key, authorization:'Bearer ' + WAITLIST_DB.key, 'content-type':'application/json', prefer:'return=minimal'},
